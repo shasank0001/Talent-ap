@@ -1,0 +1,46 @@
+{
+  "suite_id": "grounded-shopping-v3-heldout-v31-independent",
+  "question_count": 24,
+  "conversation_count": 10,
+  "frozen_at_utc": "2026-10-30T01:44:43.715811+00:00",
+  "freeze_stage": "before_inference",
+  "inference_has_run": false,
+  "authorship": {
+    "label": "AI-authored",
+    "author": "independent Codex evaluation agent",
+    "human_authored": false
+  },
+  "review": {
+    "label": "AI-reviewed",
+    "reviewer": "same independent Codex evaluation agent performing source-based review",
+    "human_reviewed": false,
+    "review_scope": "Question realism, explicit shopper intent, catalogue identities/predicates, missing-field uncertainty, policy section evidence; no app/model outputs inspected."
+  },
+  "isolation": {
+    "read_scope": "Only the two source files listed below; no runtime, previous questions, references, reports, outputs or other project docs inspected.",
+    "details_withheld_from_implementation_agent": true
+  },
+  "evaluation_conventions": {
+    "product_filters": "Exhaustive eligible ID sets are provided; ordinary recommendation questions may return a nonempty grounded subset. No requirement to enumerate every eligible item unless the question explicitly asks to cover all targets.",
+    "missing_values": "Missing boolean/attribute fields mean unknown, never false.",
+    "stock": "in_stock and low_stock are orderable; out_of_stock cannot be offered as orderable.",
+    "policy_evidence": "policy_sections lists applicable section IDs; for policy-gap questions, 8.1 supports only an optional referral, not an answer to the missing service question.",
+    "uncertainty": "No installation, gift, weight or charging-protocol claim may be inferred from absent source facts."
+  },
+  "files": {
+    "grounded-shopping-v3/heldout_v31/questions.csv": {
+      "sha256": "83a643a718815c331ff934faaabf2fe0cc034819c66016523f5b82c69467857e"
+    },
+    "grounded-shopping-v3/heldout_v31/expectations.jsonl": {
+      "sha256": "56b9389db3858b199a57ca3d642f76ca80d65c59aef3c28750048b1fca61f727"
+    }
+  },
+  "sources": {
+    "phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": {
+      "sha256": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea"
+    },
+    "phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": {
+      "sha256": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+    }
+  }
+}

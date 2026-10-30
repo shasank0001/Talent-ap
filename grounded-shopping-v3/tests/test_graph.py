@@ -7,6 +7,7 @@ from shopagent.schema import (
     Policy,
     Review,
     Search,
+    TaskVerdict,
     Understanding,
 )
 
@@ -30,6 +31,7 @@ def test_graph_mixed_request_and_semantic_review(tools):
                 english_request="OtherGo kettle price and shipping",
                 operation="new",
                 goals=["product price", "shipping"],
+                task_types=["lookup", "policy"],
             ),
             Decision(
                 actions=[
@@ -53,7 +55,16 @@ def test_graph_mixed_request_and_semantic_review(tools):
                     )
                 ]
             ),
-            Review(complete=True),
+            Review(
+                tasks=[
+                    TaskVerdict(
+                        task_id=t,
+                        faithful=True,
+                        evidence_ids=["r1"] if t == "t1" else ["policy:1.1"],
+                    )
+                    for t in ["t1", "t2"]
+                ],
+            ),
         ]
     )
     app = Assistant(tools.cat.path, model, model)
@@ -71,7 +82,15 @@ def test_review_rejection_causes_bounded_correction(tools):
                 english_request="kettles at least 1.5 L", operation="new", goals=["show kettles"]
             ),
             Decision(actions=[Search(tool="search", category="Electric Kettles")]),
-            Review(complete=False, issues=["capacity minimum omitted"]),
+            Review(
+                tasks=[
+                    TaskVerdict(
+                        task_id="t1",
+                        faithful=False,
+                        blockers=["capacity minimum omitted"],
+                    )
+                ],
+            ),
             Decision(
                 actions=[
                     Search(
@@ -85,7 +104,7 @@ def test_review_rejection_causes_bounded_correction(tools):
                     )
                 ]
             ),
-            Review(complete=True),
+            Review(tasks=[TaskVerdict(task_id="t1", faithful=True, evidence_ids=["r2"])]),
         ]
     )
     app = Assistant(tools.cat.path, model, model)
@@ -102,7 +121,7 @@ def test_tool_limit_stops_repeated_operations(tools):
     app = Assistant(tools.cat.path, model, model, max_rounds=2)
     answer, trace = app.respond("show kettles")
     assert answer["action"] == "clarify"
-    assert trace["steps"][-1]["stage"] == "budget_exhausted"
+    assert any(s["stage"] == "budget_exhausted" for s in trace["steps"])
 
 
 def test_native_tool_schemas_are_inlined():

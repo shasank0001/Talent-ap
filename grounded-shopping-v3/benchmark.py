@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from run import PACK, ROOT
+from run import CONFIGS, PACK, ROOT
 
 
 def main():
@@ -14,10 +14,10 @@ def main():
     p.add_argument(
         "--configs",
         nargs="+",
-        choices=["gemma", "lfm", "hybrid"],
+        choices=list(CONFIGS),
         default=["gemma", "lfm", "hybrid"],
     )
-    p.add_argument("--run-id", default="v3_initial")
+    p.add_argument("--run-id", default="v31_contracts")
     p.add_argument("--pack", type=Path, default=PACK)
     p.add_argument(
         "--reference",

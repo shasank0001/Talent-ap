@@ -1,6 +1,7 @@
 """Read-only deterministic tools, result handles, pending tasks and factual rendering."""
 
 import json
+import math
 from dataclasses import dataclass, field
 
 from .catalogue import norm, quote_present, value
@@ -15,6 +16,11 @@ class Session:
     history: list = field(default_factory=list)
     requirements: list = field(default_factory=list)
     counter: int = 0
+    observed_products: set = field(default_factory=set)
+    constraints: dict = field(default_factory=dict)
+    constraint_counter: int = 0
+    tasks: list = field(default_factory=list)
+    task_counter: int = 0
 
 
 class Tools:
@@ -32,8 +38,34 @@ class Tools:
         )
         self.selected = None
 
+    def record(self, result_id):
+        if result_id not in self.session.results:
+            raise ValueError(
+                f"Unknown result handle {result_id!r}. Use a result_id, not a product SKU. "
+                f"Valid handles: {list(self.session.results)[-12:]}"
+            )
+        return self.session.results[result_id]
+
+    def validate_goal(self, goal):
+        if not 0 <= goal < len(self.u.goals):
+            raise ValueError(
+                f"Invalid goal {goal}; valid goal indices: {list(range(len(self.u.goals)))}"
+            )
+
+    def current_goals(self, record):
+        """Remap persisted evidence by stable task ID, never stale turn indices."""
+        if self.session.tasks:
+            matched = [
+                i
+                for i, task in enumerate(self.session.tasks)
+                if task["id"] in record.get("task_ids", [])
+            ]
+            return matched or [0]
+        return [g for g in record.get("goals", [record["goal"]]) if g < len(self.u.goals)] or [0]
+
     def add(self, kind, rows, query=None, fields=None, goal=0, **extra):
         s = self.session
+        self.validate_goal(goal)
         s.counter += 1
         rid = f"r{s.counter}"
         data = {
@@ -45,7 +77,13 @@ class Tools:
             "goal": goal,
             **extra,
         }
+        goal_indices = data.get("goals", [goal])
+        data["goals"] = goal_indices
+        data["task_ids"] = [s.tasks[g]["id"] for g in goal_indices] if s.tasks else []
         s.results[rid] = data
+        # Only displayed records were exposed to the actor/shopper. Complete set
+        # membership remains available through the result handle, not guessed SKUs.
+        s.observed_products.update(r["product_id"] for r in rows[:5])
         self.used.append(rid)
         return self.view(data)
 
@@ -64,7 +102,9 @@ class Tools:
             for r in rows[:5]
         ]
         out["unknown_fields"] = [f for f in fields if any(value(r, f) is None for r in rows)]
-        if not rows:
+        if result.get("missing_target"):
+            out["status"] = "comparison_target_missing"
+        elif not rows:
             out["status"] = "no_matches"
         elif result.get("ambiguous"):
             out["status"] = "ambiguous_target"
@@ -97,6 +137,8 @@ class Tools:
             result = {
                 "error": str(exc),
                 "instruction": "Correct the tool argument without relaxing a real requirement.",
+                "valid_result_ids": list(self.session.results)[-12:],
+                "observed_product_ids": sorted(self.session.observed_products)[-20:],
             }
             self.observations.append(
                 {
@@ -109,6 +151,8 @@ class Tools:
 
     def _execute(self, a):
         s = self.session
+        if hasattr(a, "goal"):
+            self.validate_goal(a.goal)
         if a.tool == "schema":
             return self.cat.schema(a.category)
         if a.tool == "discover":
@@ -119,21 +163,28 @@ class Tools:
         if a.tool == "policy":
             self.policy_read = True
             self.policy_goals.add(a.goal)
-            return {"complete_policy": self.cat.policy_text}
+            return {
+                "complete_policy": self.cat.policy_text,
+                "valid_section_ids": list(self.cat.policy),
+                "instruction": "Now final_answer with relevant policy_sections, or unsupported_policy=true only for a genuine gap. Reading alone does not answer a task.",
+            }
         if a.tool == "search":
             return self.search(a)
         if a.tool == "details":
-            r = s.results[a.result_id]
+            r = self.record(a.result_id)
+            goals = self.current_goals(r)
             return self.add(
                 "details",
                 [self.cat.by_id[p] for p in r["ids"]],
                 r.get("query"),
                 a.fields,
-                r["goal"],
+                goals[0],
                 parents=[a.result_id],
+                goals=goals,
             )
         if a.tool == "rank":
-            r = s.results[a.result_id]
+            r = self.record(a.result_id)
+            goals = self.current_goals(r)
             rows = [self.cat.by_id[p] for p in r["ids"]]
             known = [row for row in rows if value(row, a.field) is not None]
             if not rows:
@@ -142,10 +193,11 @@ class Tools:
                     [],
                     r.get("query"),
                     r["fields"],
-                    r["goal"],
+                    goals[0],
                     parents=[a.result_id],
                     rank_field=a.field,
                     rank_order=a.order,
+                    goals=goals,
                 )
             if not known:
                 raise ValueError("Ranking value is unknown for all matching products")
@@ -156,31 +208,40 @@ class Tools:
                 winners,
                 r.get("query"),
                 list(dict.fromkeys([a.field] + r["fields"])),
-                r["goal"],
+                goals[0],
                 parents=[a.result_id],
                 rank_field=a.field,
                 rank_order=a.order,
                 source_count=len(rows),
+                goals=goals,
             )
         if a.tool == "compare":
             if len(set(a.result_ids)) < 2:
                 raise ValueError("A comparison requires at least two independent targets")
-            records = [s.results[rid] for rid in a.result_ids]
+            records = [self.record(rid) for rid in a.result_ids]
             if any(r["kind"] == "compare" for r in records):
                 raise ValueError("Compare individual target searches, not previous comparisons")
             rows = []
             ambiguous = []
             for r in records:
                 rs = [self.cat.by_id[p] for p in r["ids"]]
-                if len({value(x, a.field) for x in rs}) > 1:
+                if (
+                    len(
+                        {
+                            json.dumps([value(x, f) for f in [a.field] + a.fields], sort_keys=True)
+                            for x in rs
+                        }
+                    )
+                    > 1
+                ):
                     ambiguous.append(r["id"])
                 rows.extend(rs)
             if not all(r["ids"] for r in records):
                 return self.add(
                     "compare",
-                    [],
+                    list({r["product_id"]: r for r in rows}.values()),
                     None,
-                    [a.field],
+                    list(dict.fromkeys([a.field, "stock_status"] + a.fields)),
                     a.goal,
                     parents=a.result_ids,
                     missing_target=True,
@@ -196,7 +257,7 @@ class Tools:
                 "compare",
                 list({r["product_id"]: r for r in rows}.values()),
                 None,
-                [a.field, "stock_status"],
+                list(dict.fromkeys([a.field, "stock_status"] + a.fields)),
                 a.goal,
                 parents=a.result_ids,
                 ambiguous=ambiguous,
@@ -206,6 +267,8 @@ class Tools:
 
     def search(self, a):
         s = self.session
+        for goal in a.additional_goals:
+            self.validate_goal(goal)
         if self.u.operation == "new" and not self.used:
             s.pending = ""
             s.compare_ids = []
@@ -216,10 +279,10 @@ class Tools:
                 old = s.results[candidate].get("query")
                 if old and (not a.category or norm(a.category) == norm(old["category"])):
                     base = candidate
-        old = s.results[base].get("query") if base else None
+        old = self.record(base).get("query") if base else None
         if base and not old:
             raise ValueError("base must reference a product search")
-        query = a.model_dump(exclude={"tool", "base", "goal", "remove_fields"})
+        query = a.model_dump(exclude={"tool", "base", "goal", "remove_fields", "additional_goals"})
         if query["intent"] == "browse":
             query["fields"] = list(dict.fromkeys(["price_inr", "stock_status"] + query["fields"]))
         if not any(query[k] for k in ["category", "brand", "line", "product_id"]) and not old:
@@ -240,12 +303,17 @@ class Tools:
                 query["fields"] = old["fields"]
         elif a.remove_fields:
             raise ValueError("Cannot remove constraints without an active search")
+        evidence_warnings = []
         for f in a.filters:
-            if not quote_present(f.evidence, self.evidence):
-                raise ValueError(
-                    f"Filter {f.field} needs an exact source quote from original or English request"
+            if f.evidence and not quote_present(f.evidence, self.evidence):
+                evidence_warnings.append(
+                    {"field": f.field, "warning": "quote_not_literal; semantic review required"}
                 )
             spec = self.cat.specs.get(query["category"], {}).get(f.field)
+            if not spec:
+                raise ValueError(
+                    f"Unknown filter field {f.field!r} for {query['category']!r}. Inspect schema; unsupported facts belong in fields, not filters."
+                )
             if spec and spec["type"] == "number" and isinstance(f.value, str):
                 try:
                     f.value = float(f.value)
@@ -264,11 +332,58 @@ class Tools:
                 and (isinstance(f.value, bool) or not isinstance(f.value, (float, int)))
             ):
                 raise ValueError(f"{f.field} needs a numeric JSON value")
+            if spec["type"] == "number" and not math.isfinite(f.value):
+                raise ValueError(f"{f.field} requires a finite number")
             if spec and spec["type"] == "boolean" and not isinstance(f.value, bool):
                 raise ValueError(f"{f.field} needs boolean true/false")
+            if f.op in {"lt", "lte", "gt", "gte"} and spec["type"] != "number":
+                raise ValueError(f"{f.field} does not support numeric ordering")
+            if spec["type"] == "number" and f.op not in {"eq", "ne", "lt", "lte", "gt", "gte"}:
+                raise ValueError(f"{f.field} requires a numeric comparison operator")
+            if spec["type"] == "boolean" and f.op not in {"eq", "ne"}:
+                raise ValueError(f"{f.field} requires eq/ne with true/false")
+            if spec["type"] in {"string", "list"} and not isinstance(f.value, (str, list)):
+                raise ValueError(f"{f.field} requires a string or list of strings")
+        if s.tasks:
+            task_id = s.tasks[a.goal]["id"]
+            for cid, constraint in s.constraints.items():
+                field_name = constraint.get("field")
+                relation = constraint.get("relation")
+                if (
+                    constraint.get("task_id") != task_id
+                    or not field_name
+                    or not relation
+                    or field_name not in self.cat.specs.get(query["category"], {})
+                ):
+                    continue
+                expected = {"field": field_name, "op": relation, "value": constraint["value"]}
+                spec = self.cat.specs[query["category"]][field_name]
+
+                def same_value(raw_value):
+                    wanted = expected["value"]
+                    if spec["type"] == "number":
+                        try:
+                            return not isinstance(wanted, bool) and float(raw_value) == float(
+                                wanted
+                            )
+                        except (TypeError, ValueError):
+                            return False
+                    if isinstance(raw_value, str) and isinstance(wanted, str):
+                        return norm(raw_value) == norm(wanted)
+                    return raw_value == wanted
+
+                if not any(
+                    raw["field"] == field_name
+                    and raw["op"] == relation
+                    and same_value(raw["value"])
+                    for raw in query["filters"]
+                ):
+                    raise ValueError(
+                        f"Task contract {cid} requires filter {expected}; preserve its meaning or explicitly resolve the conflicting interpretation."
+                    )
         # An explicit ID must have been supplied by the shopper or already observed.
         if a.product_id and a.product_id not in self.question:
-            observed = {p for rid in self.used for p in s.results[rid]["ids"]}
+            observed = set(s.observed_products)
             if s.pending:
                 observed.update(s.results[s.pending]["ids"])
             if a.product_id not in observed:
@@ -287,7 +402,16 @@ class Tools:
             rows.sort(key=lambda r: (r["price_inr"], r["product_id"]))
         else:
             rows.sort(key=lambda r: r["product_id"])
-        result = self.add("search", rows, query, query["fields"], a.goal, resolution=resolution)
+        result = self.add(
+            "search",
+            rows,
+            query,
+            query["fields"],
+            a.goal,
+            resolution=resolution,
+            goals=list(dict.fromkeys([a.goal] + a.additional_goals)),
+            evidence_warnings=evidence_warnings,
+        )
         s.active = result["id"]
         if base in s.compare_ids:
             s.compare_ids = [result["id"] if rid == base else rid for rid in s.compare_ids]
@@ -307,16 +431,20 @@ class Tools:
             "pending_result": s.pending,
             "pending_comparison_targets": s.compare_ids,
             "requirements": s.requirements,
+            "constraints": s.constraints,
+            "tasks": s.tasks,
+            "known_result_ids": list(s.results)[-12:],
+            "observed_product_ids": sorted(s.observed_products)[-20:],
             "recent_questions": s.history[-3:],
         }
 
-    def finalize(self, a):
+    def finalize(self, a, pending_review=False):
         goals = set(range(len(self.u.goals)))
         if a.tool == "clarify":
             ids = a.result_ids or ([self.session.pending] if self.session.pending else [])
             rows = []
             for rid in ids:
-                r = self.session.results[rid]
+                r = self.record(rid)
                 rows.extend(self.cat.by_id[p] for p in r["ids"])
             if ids and not self.session.pending:
                 r = self.session.results[ids[0]]
@@ -344,12 +472,20 @@ class Tools:
             raise ValueError("Finish needs tool evidence; use search even to establish no match")
         if len(set(a.result_ids)) != len(a.result_ids):
             raise ValueError("Duplicate final result IDs")
-        records = [self.session.results[r] for r in a.result_ids]
+        records = [self.record(r) for r in a.result_ids]
         if self.session.compare_ids and not any(r["kind"] == "compare" for r in records):
             raise ValueError("The pending comparison must be completed with compare, or clarified")
-        coverage = {r["goal"] for r in records} | self.policy_goals
-        if not goals <= coverage:
+        # Reading policy is not evidence coverage until actual sections or a gap
+        # have been selected for those policy tasks.
+        coverage = {g for r in records for g in r.get("goals", [r["goal"]])}
+        if a.policy_sections or a.unsupported_policy:
+            coverage |= self.policy_goals
+        if not goals <= coverage and not pending_review:
             raise ValueError("Missing tool evidence for one or more goals")
+        if self.policy_goals and not (a.policy_sections or a.unsupported_policy):
+            raise ValueError(
+                "Policy was read but no supporting sections or explicit gap were selected"
+            )
         parts = []
         for r in records:
             rows = [self.cat.by_id[p] for p in r["ids"]]
@@ -382,7 +518,7 @@ class Tools:
             part = self.render(
                 rows,
                 fields,
-                "refuse" if unknown else "answer",
+                "refuse" if unknown or r.get("missing_target") else "answer",
                 "Matching options:" if (r.get("query") or {}).get("intent") == "browse" else "",
             )
             if unknown:
@@ -391,7 +527,11 @@ class Tools:
                     + ", ".join(unknown)
                     + ", so I cannot confirm that information."
                 )
-            if r["kind"] == "compare" and not unknown:
+            if r.get("missing_target"):
+                part["answer_text"] += (
+                    "\nAt least one requested comparison target has no catalogue match; these are the supported facts for the remaining target(s)."
+                )
+            if r["kind"] == "compare" and not unknown and not r.get("missing_target"):
                 fld = r["comparison_field"]
                 best = (min if fld == "price_inr" else max)(value(row, fld) for row in rows)
                 winners = [row["product_id"] for row in rows if value(row, fld) == best]

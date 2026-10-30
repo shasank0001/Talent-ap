@@ -1,7 +1,10 @@
 """Local JSON-schema inference with bounded transport retry and usage logging."""
 
+import copy
 import json
 import time
+import uuid
+from datetime import datetime, timezone
 
 import requests
 from pydantic import BaseModel
@@ -44,6 +47,20 @@ class Model:
         self.session = requests.Session()
 
     def structured(self, system, payload, schema: type[BaseModel], stage="agent"):
+        output_schema = required_objects(schema.model_json_schema())
+        if stage == "review":
+            task_ids = [t["id"] for t in payload.get("proposed_task_contract", [])]
+            if task_ids:
+                verdict = output_schema["$defs"]["TaskVerdict"]
+                verdict["properties"]["task_id"]["enum"] = task_ids
+                output_schema["properties"]["tasks"]["minItems"] = len(task_ids)
+                output_schema["properties"]["tasks"]["maxItems"] = len(task_ids)
+                evidence_ids = [r["id"] for r in payload.get("effective_results", [])]
+                evidence_ids += ["policy:" + p for p in payload.get("selected_policy", {})]
+                if payload.get("unsupported_policy"):
+                    evidence_ids += ["policy:gap"]
+                if evidence_ids:
+                    verdict["properties"]["evidence_ids"]["items"]["enum"] = evidence_ids
         body = {
             "model": self.name,
             "messages": [
@@ -61,7 +78,7 @@ class Model:
                 "json_schema": {
                     "name": schema.__name__,
                     "strict": True,
-                    "schema": required_objects(schema.model_json_schema()),
+                    "schema": output_schema,
                 },
             },
         }
@@ -73,6 +90,9 @@ class Model:
                 "attempt": attempt + 1,
                 "tokens_in": 0,
                 "tokens_out": 0,
+                "event_id": uuid.uuid4().hex,
+                "utc": datetime.now(timezone.utc).isoformat(),
+                "request": copy.deepcopy(body),
             }
             try:
                 r = self.session.post(
@@ -80,6 +100,7 @@ class Model:
                 )
                 r.raise_for_status()
                 data = r.json()
+                call["response"] = data
                 choice = data["choices"][0]
                 content = choice["message"]["content"]
                 call.update(
@@ -109,7 +130,7 @@ class Model:
                 self.calls.append(call)
         raise ModelError("No valid response")
 
-    def choose(self, messages, actions):
+    def choose(self, messages, actions, context=None):
         """Use native function schemas and chat templates, not a union JSON grammar."""
         from .schema import Decision
 
@@ -126,8 +147,23 @@ class Model:
             "clarify": "Ask shopper to resolve genuine ambiguity using candidate result IDs. Multiple browse options alone are not ambiguity.",
         }
         classes = {}
+        context = context or {}
         for cls in actions:
             schema = inline_schema(cls.model_json_schema())
+            props = schema["properties"]
+            if "filters" in props and context.get("fields"):
+                props["filters"]["items"]["properties"]["field"]["enum"] = context["fields"]
+            if "result_id" in props and context.get("result_ids"):
+                props["result_id"]["enum"] = context["result_ids"]
+            if "base" in props:
+                props["base"]["enum"] = [""] + context.get("result_ids", [])
+            if "result_ids" in props and context.get("result_ids"):
+                props["result_ids"]["items"]["enum"] = context["result_ids"]
+            if "policy_sections" in props:
+                if context.get("policy_sections"):
+                    props["policy_sections"]["items"]["enum"] = context["policy_sections"]
+                else:
+                    props["policy_sections"]["maxItems"] = 0
             internal_name = schema["properties"]["tool"]["const"]
             name = "final_answer" if internal_name == "finish" else internal_name
             classes[name] = (cls, internal_name)
@@ -166,6 +202,9 @@ class Model:
                 "protocol": "native_tools",
                 "tokens_in": 0,
                 "tokens_out": 0,
+                "event_id": uuid.uuid4().hex,
+                "utc": datetime.now(timezone.utc).isoformat(),
+                "request": copy.deepcopy(body),
             }
             try:
                 r = self.session.post(
@@ -173,6 +212,7 @@ class Model:
                 )
                 r.raise_for_status()
                 data = r.json()
+                call["response"] = data
                 choice = data["choices"][0]
                 msg = choice["message"]
                 call.update(

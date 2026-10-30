@@ -20,6 +20,7 @@ CONFIGS = {
     "gemma": (("gemma4-e2b-q4_0", 8091), ("gemma4-e2b-q4_0", 8091)),
     "lfm": (("lfm3-1.7b-q8_0", 8092), ("lfm3-1.7b-q8_0", 8092)),
     "hybrid": (("gemma4-e2b-q4_0", 8091), ("lfm3-1.7b-q8_0", 8092)),
+    "hybrid_gemma_review": (("gemma4-e2b-q4_0", 8091), ("lfm3-1.7b-q8_0", 8092)),
 }
 
 
@@ -27,7 +28,9 @@ def make_app(config, data_dir=PACK / "data", **options):
     (un, up), (an, ap) = CONFIGS[config]
     u = Model(un, f"http://127.0.0.1:{up}/v1")
     a = u if un == an else Model(an, f"http://127.0.0.1:{ap}/v1")
-    return Assistant(Path(data_dir), u, a, **options)
+    return Assistant(
+        Path(data_dir), u, a, reviewer=u if config == "hybrid_gemma_review" else a, **options
+    )
 
 
 def fingerprints(data_dir):
@@ -54,7 +57,7 @@ def main():
         args.config, args.data_dir, max_rounds=args.max_rounds, review=not args.no_review
     )
     if not args.questions:
-        print(f"V3 {args.config}. /reset or /quit")
+        print(f"V3.1 {args.config}. /reset or /quit")
         while True:
             try:
                 q = input("You: ")
@@ -80,7 +83,9 @@ def main():
     start = time.time()
     with args.out.open("x") as pf, args.out.with_suffix(".traces.jsonl").open("x") as tf:
         for i, row in enumerate(rows, 1):
-            out, trace = app.respond(row["question_text"], row["conversation_id"])
+            out, trace = app.respond(
+                row.get("question_text", row.get("question", "")), row["conversation_id"]
+            )
             out = {"question_id": row["question_id"], **out}
             pf.write(json.dumps(out, ensure_ascii=False) + "\n")
             pf.flush()
@@ -94,7 +99,7 @@ def main():
             )
     changed = freeze != fingerprints(args.data_dir)
     meta = {
-        "version": "3.0",
+        "version": "3.1",
         "config": args.config,
         "questions_sha256": hashlib.sha256(args.questions.read_bytes()).hexdigest(),
         "source_and_data_sha256": freeze,

@@ -40,7 +40,7 @@ def test_unsupported_value_not_relaxed(tools):
         Search(
             tool="search",
             category="Electric Kettles",
-            filters=[Filter(field="colour", op="eq", value="sapphire", evidence="sapphire")],
+            filters=[Filter(field="material", op="eq", value="sapphire", evidence="sapphire")],
         )
     )
     assert r["count"] == 0

@@ -1,0 +1,25 @@
+question_id,conversation_id,turn,question
+HC01,HCC01,1,"I need an induction-compatible frying pan under ₹1,000, with a lid included. What can I order?"
+HC02,HCC01,2,"Actually, I already have lids at home. Please show pans sold without a lid instead; keep the induction requirement and budget."
+HC03,HCC01,3,"Forget the lid requirement altogether. Dishwasher-safe is important now; induction and the ₹1,000 budget stay the same."
+HC04,HCC02,1,"Tulsiya ka cordless beard trimmer chahiye, ₹1,100 tak, kam se kam 60 minute runtime. Micro-USB nahi, USB-C charging wala dikhana."
+HC05,HCC02,2,"Ruko, mere paas purana cable hai: USB-C nahi chahiye, Micro-USB wala chahiye. Baaki conditions wahi."
+HC06,HCC02,3,"Charging port ki condition hata do, dono chalenge. Tulsiya, cordless, 60 minute aur budget same rakhna."
+HC07,HCC03,1,"Show me Packwell backpacks under ₹1,500 with no laptop compartment. I want one I can order now."
+HC08,HCC03,2,"For the Packwell AmberPrime navy 35 L one specifically, what is its empty weight in grams, and what material is it made of?"
+HC09,HCC04,1,मेरे sunscreen की seal खुल चुकी है और एक बार लगाया भी है। Delivery को 10 दिन हुए हैं। पसंद नहीं आया तो क्या वापस कर सकता हूँ?
+HC10,HCC04,2,"अगर वह delivery पर ही टूटा हुआ pump लेकर आया हो, तब भी seal खुलने की वजह से return नहीं होगा?"
+HC11,HCC05,1,"Compare these three beard trimmers for runtime and warranty: Mistique VistaNeo silver, Groomex QuillRun black, and Silkara GlideZip silver."
+HC12,HCC05,2,Which of those can be washed? Please cover all three.
+HC13,HCC05,3,"For the washable Silkara one, does that warranty cover liquid damage too?"
+HC14,HCC06,1,"I am thinking of ordering an induction cooktop. Do you arrange a home installation visit, and what would it cost?"
+HC15,HCC06,2,It would be a gift. Can you gift-wrap the cooktop and add a handwritten note?
+HC16,HCC07,1,I have very little counter space. Is there an air fryer with capacity 2 litres or less available to order?
+HC17,HCC07,2,"Okay, 2.5 litres is fine after all. What can I order in that size?"
+HC18,HCC08,1,"My prepaid order has not been dispatched yet. Can I cancel without a fee, and where does the refund go?"
+HC19,HCC08,2,Update: I just got the dispatch message. Can I still cancel it now?
+HC20,HCC09,1,"मुझे Threadcraft की cotton कुर्ती चाहिए, size M, ₹700 से कम। कढ़ाई वाली नहीं चाहिए। कौन सी मिल सकती है?"
+HC21,HCC09,2,"मन बदल गया, कढ़ाई वाली ही दिखाओ। Threadcraft, cotton, M और वही budget रखना।"
+HC22,HCC09,3,कढ़ाई की शर्त हटा दो। बस machine wash वाली चाहिए; बाकी शर्तें वही हैं।
+HC23,HCC10,1,What is the price of the Sonique TerraAir 700 charger?
+HC24,HCC10,2,"The white one. Does it support USB Power Delivery, and is a charging cable included?"

@@ -27,7 +27,7 @@ def diagnose(folder, split):
             stage = "model/API/schema error"
             if "context" in t["error"].lower() or "exceed" in t["error"].lower():
                 stage = "context budget error"
-        elif steps and steps[-1]["stage"] == "budget_exhausted":
+        elif any(s["stage"] == "budget_exhausted" for s in steps):
             stage = "agent budget exhausted"
         elif any(s["stage"] == "review" and not s["output"]["complete"] for s in steps):
             stage = "completion review/correction"
@@ -83,20 +83,20 @@ def diagnose(folder, split):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--run-id", default="v3_initial")
+    p.add_argument("--run-id", default="v31_contracts")
     a = p.parse_args()
     run = ROOT / "results" / a.run_id
     lines = [
-        "# V3 measured results and failure review",
+        "# V3.1 measured results and failure review",
         "",
-        "V2.1 remains preserved. These are results for the frozen V3 tool-agent implementation; Gemma, LFM Q8 and the Gemma-understanding/LFM-agent hybrid share tools and execution limits. Dev and the 150 provisional-reference questions informed earlier development and are regression measurements. The 150 reference is not official hidden truth. No reference key enters runtime inference.",
+        "V2.1 remains preserved. These are results for the frozen V3.1 tool-agent implementation; Gemma, LFM Q8 and the Gemma-understanding/LFM-agent hybrid share tools and execution limits. Dev and the 150 provisional-reference questions informed earlier development and are regression measurements. The 150 reference is not official hidden truth. No reference key enters runtime inference.",
         "",
         "| Config | Split | Score | Exact actions | Full credit | Unsupported prices | Mean / p95 seconds | Calls/question | Mean input/output tokens |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     summaries = []
     sections = []
-    for config in ["gemma", "lfm", "hybrid"]:
+    for config in ["gemma", "lfm", "hybrid", "hybrid_gemma_review"]:
         for split in ["dev", "test"]:
             folder = run / config
             if not (folder / split / "score.json").exists():
@@ -130,8 +130,9 @@ def main():
                     sections += ["Error: " + f["error"], ""]
                 if f["feedback"]:
                     sections += ["Feedback: " + json.dumps(f["feedback"], ensure_ascii=False), ""]
-    (ROOT / "results/V3_METRICS.json").write_text(json.dumps(summaries, indent=2) + "\n")
-    (ROOT / "results/V3_MEASURED_FAILURES.md").write_text("\n".join(lines + sections) + "\n")
+    # Never overwrite the frozen V3.0 reports when reviewing a new run.
+    (run / "METRICS.json").write_text(json.dumps(summaries, indent=2) + "\n")
+    (run / "MEASURED_FAILURES.md").write_text("\n".join(lines + sections) + "\n")
     print(
         json.dumps(
             [
