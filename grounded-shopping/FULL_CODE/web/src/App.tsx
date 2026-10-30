@@ -40,8 +40,9 @@ export default function App() {
   }, [messages, pending]);
 
   function choose(option: QuickReply) {
-    // A product option is resolved exactly by ID; a suggestion is sent as text.
+    // Products resolve by ID and refinements apply exactly; plain suggestions are sent as text.
     if (option.product_id) send(option.label, option.product_id);
+    else if (option.adjust) send(option.message, undefined, option.adjust);
     else send(option.message);
   }
 

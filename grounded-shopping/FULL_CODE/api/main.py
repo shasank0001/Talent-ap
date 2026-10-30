@@ -16,6 +16,7 @@ from shopping.engine import ShoppingAssistant
 from shopping.llm import LocalModel
 from shopping.presentation import ChatService, browse_catalogue
 from shopping.responder import Responder
+from shopping.schema import Adjustment
 
 LOG = logging.getLogger(__name__)
 WEB_DIST = Path(__file__).resolve().parents[1] / "web" / "dist"
@@ -29,6 +30,8 @@ class ChatRequest(BaseModel):
     natural: bool = True
     # A product picked from a clarification's options; resolved exactly, not re-parsed.
     product_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{1,40}$")
+    # A refinement tapped from a suggestion (add or drop one requirement), applied exactly.
+    adjust: Adjustment | None = None
 
 
 class ResetRequest(BaseModel):
@@ -86,6 +89,7 @@ def create_app(service: ChatService | None = None, settings: Settings | None = N
                 request.message.strip(),
                 request.natural,
                 request.product_id,
+                request.adjust,
             )
         except ValueError as exc:
             # The verifier refused an unsupported claim; never send it to the shopper.

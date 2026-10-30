@@ -24,11 +24,20 @@ export interface PolicyCitation {
   text: string;
 }
 
+/** Add or drop one requirement exactly, without re-reading text. */
+export interface Adjustment {
+  kind: "refine" | "relax";
+  field: string;
+  op?: "eq" | "lt" | "lte" | "gte" | "in";
+  value?: string | number | boolean;
+}
+
 export interface QuickReply {
   label: string;
   message: string;
   /** Set when the option is a specific product; empty for suggestions like a category. */
   product_id: string;
+  adjust?: Adjustment;
 }
 
 export interface ChatResponse {
@@ -86,12 +95,14 @@ export function sendMessage(
   message: string,
   natural: boolean,
   productId?: string,
+  adjust?: Adjustment,
 ) {
   return post<ChatResponse>("/api/chat", {
     conversation_id: conversationId,
     message,
     natural,
     product_id: productId,
+    adjust,
   });
 }
 

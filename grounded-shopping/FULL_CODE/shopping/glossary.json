@@ -674,5 +674,69 @@
   ],
   "unlisted_fields": [
     "country_of_origin"
+  ],
+  "recipient_terms": {
+    "men": [
+      "papa",
+      "father",
+      "dad",
+      "daddy",
+      "pitaji",
+      "bhai",
+      "brother",
+      "husband",
+      "pati",
+      "boyfriend",
+      "nana",
+      "dada",
+      "uncle",
+      "mama",
+      "chacha"
+    ],
+    "women": [
+      "mummy",
+      "mom",
+      "mother",
+      "maa",
+      "mata",
+      "wife",
+      "patni",
+      "sister",
+      "behen",
+      "didi",
+      "girlfriend",
+      "nani",
+      "dadi",
+      "aunty",
+      "bhabhi"
+    ],
+    "boys": [
+      "beta",
+      "son",
+      "bhatija",
+      "nephew"
+    ],
+    "girls": [
+      "beti",
+      "daughter",
+      "bhatiji",
+      "niece"
+    ]
+  },
+  "show_all_terms": [
+    "just show",
+    "show all",
+    "show me all",
+    "bas dikha",
+    "bas dikhao",
+    "sab dikhao",
+    "sab dikha",
+    "kuch bhi",
+    "koi bhi",
+    "any is fine",
+    "doesn't matter",
+    "no preference",
+    "chalega",
+    "whatever"
   ]
 }

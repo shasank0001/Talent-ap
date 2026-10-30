@@ -72,6 +72,8 @@ class ReplyFacts:
     match_count: int
     fields: list[str]
     situation: str = ""
+    # Earlier shopper messages: the reply keeps the conversation's language after a tap.
+    earlier: str = ""
 
     def payload(self) -> dict:
         return {
@@ -96,7 +98,8 @@ class ReplyFacts:
         }
 
     def language(self) -> str:
-        return "Hinglish (Latin script)" if len(HINGLISH.findall(self.question)) >= 1 else "English"
+        recent = f"{self.earlier} {self.question}"
+        return "Hinglish (Latin script)" if HINGLISH.search(recent) else "English"
 
     def product_numbers(self) -> list[str]:
         """Exact verified values of cited products: price, MRP, discount, numeric facts."""
@@ -142,8 +145,10 @@ class Responder:
             raise ReplyRejected("malformed placeholder")
         if re.search(r"\bsku-", free_text, re.I):
             raise ReplyRejected("product IDs must come from cards, not prose")
+        counted = {int(n) for n in NUMBER.findall(facts.situation) if n.isdigit()}
         for claimed in COUNT_CLAIM.findall(free_text):
-            if int(claimed) != facts.match_count:
+            # Counts are either the match total or ones code computed into the situation.
+            if int(claimed) != facts.match_count and int(claimed) not in counted:
                 raise ReplyRejected(f"claims {claimed} matches; there are {facts.match_count}")
         allowed = facts.allowed_numbers()
         stray = [n for n in NUMBER.findall(free_text) if n.replace(",", "") not in allowed]

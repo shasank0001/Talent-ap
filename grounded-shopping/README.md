@@ -17,7 +17,9 @@ It keeps conversation state, so budgets, colours and materials carry over betwee
   - out-of-stock products are clearly marked as not orderable, and replies mention stock;
   - one-tap choices when it asks which variant you mean;
   - it asks back instead of refusing when a request names no product type ("kuch accha gift chahiye 1000 ke andar"), then reads the answer together with the original request;
-  - it replies to greetings and help questions, and offers budget chips when a search returns many matches;
+  - it replies to greetings and help questions;
+  - for broad searches it talks like a shop assistant. It recommends two picks with real reasons (best rated, lowest price, biggest discount) and asks one useful question at a time, in a natural order (who it's for → budget → style). Options carry real counts, and a tap applies them exactly. It stops asking after two questions, once few results remain, or when told "bas dikha do". "papa ke liye" selects men's without asking. In-stock items come first;
+  - when nothing matches, it offers the closest alternatives ("Without colour · 2");
   - a **Products** panel listing the whole catalogue as searchable cards;
   - a **`</>`** switch revealing developer details: per-reply trace, latency, tokens, session report and the wording toggle;
 - an interactive CLI chat;
@@ -77,7 +79,7 @@ cd FULL_CODE && python -m pytest -q && ruff check . && ruff format --check .
 cd web && npm test && npm run lint && npm run format:check
 ```
 
-The 96 Python tests use a fake model and synthetic catalogues, so they run in under a second with no server. They cover:
+The 110 Python tests use a fake model and synthetic catalogues, so they run in under a second with no server. They cover:
 
 - exact filters (navy is not blue, cotton is not cotton blend);
 - budget boundaries and minimum/maximum bounds;
@@ -113,6 +115,7 @@ shopper text ──► interpretation.py ──► validation.py ──► norma
 | `situations.py` | States in code-chosen words what was decided and why ("the catalogue does not state water resistance", "the store does not sell phones"). |
 | `responder.py` | Natural wording, verified. Gemma writes the reply using placeholders (`{P1}`, `{P1.price}`); code fills them from the catalogue. Any free-typed number that isn't a cited fact, a wrong match count, an uncited brand or a product ID rejects the wording, and the exact template is shown instead. |
 | `dialogue.py` | Web-only follow-ups. When the engine can't tell what the shopper wants, a small model call classifies the message (greeting, help, shopping without a product type, off-topic, unclear) and suggests catalogue categories. Code writes the question back and remembers the request so the next answer completes it. Unsold items are still refused. |
+| `guide.py` | Web-only shop-assistant logic, computed from catalogue records. Picks the most useful next question (the field that best splits the current matches, after who-it's-for and budget), builds option chips with counts, picks highlighted products with reasons, and finds the closest alternatives by dropping one requirement. The model only words the reply. |
 | `presentation.py` | Builds what the UI shows: reply, product cards, policy citations and clarification choices. |
 | `api/main.py` | FastAPI adapter: validated input (length, ID format), restricted CORS, health check; serves the built React app. |
 | `web/` | React + TypeScript (Vite) chat UI. It only displays API data and never computes facts. |

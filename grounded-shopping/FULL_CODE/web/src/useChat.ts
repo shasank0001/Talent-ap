@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { resetConversation, sendMessage, type ChatResponse } from "./api";
+import { resetConversation, sendMessage, type Adjustment, type ChatResponse } from "./api";
 import { usePreference } from "./usePreference";
 
 export interface ChatMessage {
@@ -22,13 +22,19 @@ export function useChat() {
   const conversationId = useRef(newId());
 
   const send = useCallback(
-    async (text: string, productId?: string) => {
+    async (text: string, productId?: string, adjust?: Adjustment) => {
       const message = text.trim();
       if (!message || pending) return;
       setMessages((current) => [...current, { id: newId(), role: "user", text: message }]);
       setPending(true);
       try {
-        const response = await sendMessage(conversationId.current, message, natural, productId);
+        const response = await sendMessage(
+          conversationId.current,
+          message,
+          natural,
+          productId,
+          adjust,
+        );
         setMessages((current) => [
           ...current,
           { id: newId(), role: "assistant", text: response.text, response },

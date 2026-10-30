@@ -12,7 +12,7 @@ from .config import Settings
 from .interpretation import InterpretationError, Interpreter
 from .llm import LocalModel, ModelError
 from .prompts import POLICY_SYSTEM
-from .schema import Constraint, Conversation, PolicySelection, QueryPlan
+from .schema import Adjustment, Constraint, Conversation, PolicySelection, QueryPlan
 
 
 def empty_answer(text: str) -> dict:
@@ -60,10 +60,14 @@ class ShoppingAssistant:
         return sections
 
     def respond(
-        self, text: str, conversation_id: str = "interactive", selected_id: str | None = None
+        self,
+        text: str,
+        conversation_id: str = "interactive",
+        selected_id: str | None = None,
+        adjust: Adjustment | None = None,
     ) -> tuple[dict, dict]:
-        """Answer one turn. `selected_id` is a variant the shopper picked from a clarification;
-        it is resolved exactly against the pending candidates instead of being re-parsed."""
+        """Answer one turn. `selected_id` (a picked variant) and `adjust` (a tapped refinement)
+        are applied exactly to the conversation instead of being re-parsed from text."""
         started = time.perf_counter()
         call_start = len(self.model.calls)
         conversation = self.conversations.setdefault(conversation_id, Conversation())
@@ -74,8 +78,10 @@ class ShoppingAssistant:
                 trace["reason"] = "empty_question"
             else:
                 previous_pending = list(conversation.pending_ids)
-                delta = self.selection(conversation, selected_id, trace) or (
-                    self.interpreter.extract(text, conversation, trace)
+                delta = (
+                    self.selection(conversation, selected_id, trace)
+                    or self.adjustment(conversation, adjust, trace)
+                    or self.interpreter.extract(text, conversation, trace)
                 )
                 comparison = self.resolve_comparison_target(conversation, delta)
                 if comparison is not None:
@@ -142,6 +148,27 @@ class ShoppingAssistant:
         trace["selected_product"] = selected_id
         picked = Constraint(field="product_id", value=selected_id, evidence="picked option")
         return QueryPlan(operation="resolve_variant", follow_up=True, constraints=[picked])
+
+    def adjustment(
+        self, conversation: Conversation, adjust: Adjustment | None, trace: dict
+    ) -> QueryPlan | None:
+        plan = conversation.plan
+        if adjust is None or plan is None or adjust.field not in self.catalogue.filterable:
+            return None
+        trace["adjustment"] = adjust.model_dump()
+        keep = {
+            "operation": "refine_search",
+            "follow_up": True,
+            "route": "product",
+            "intent": plan.intent,
+            "requested_fields": list(plan.requested_fields),
+        }
+        if adjust.kind == "relax":
+            return QueryPlan(**keep, remove_constraints=[adjust.field])
+        picked = Constraint(
+            field=adjust.field, op=adjust.op, value=adjust.value, evidence="picked option"
+        )
+        return QueryPlan(**keep, constraints=[picked])
 
     @staticmethod
     def resolve_comparison_target(conversation: Conversation, delta: QueryPlan) -> QueryPlan | None:

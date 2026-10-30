@@ -87,6 +87,15 @@ class QueryPlan(StrictModel):
     remove_constraints: list[str] = Field(default_factory=list)
 
 
+class Adjustment(StrictModel):
+    """A requirement the shopper added or dropped by tapping an option, applied exactly."""
+
+    kind: Literal["refine", "relax"]
+    field: str = Field(pattern=r"^[a-z_]{1,40}$")
+    op: Literal["eq", "lt", "lte", "gte", "in"] = "eq"
+    value: str | float | bool | None = None
+
+
 class PolicySelection(StrictModel):
     unsupported: bool = False
     sections: list[str] = Field(default_factory=list)

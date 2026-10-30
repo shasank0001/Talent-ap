@@ -190,3 +190,19 @@ def test_situation_warns_about_out_of_stock_products(settings):
     text = describe(result, {"reason": "matching_options"}, rows, [])
     assert "{P1} is out of stock" in text
     assert "{P2}" not in text
+
+
+def test_reply_language_follows_the_conversation_not_one_tap(settings):
+    cat = Catalogue(settings.data_dir)
+    facts_ = ReplyFacts("Men", "answer", [cat.by_id["A"]], {}, 1, [], "", "tshirt chahiye")
+    assert facts_.language().startswith("Hinglish")
+
+
+def test_counts_computed_into_the_situation_may_be_stated(settings):
+    cat = Catalogue(settings.data_dir)
+    situation = "Nothing matches. Without colour there are 2."
+    facts_ = ReplyFacts("red shoes", "refuse", [], {}, 0, [], situation)
+    responder = Responder(
+        cat, FakeModel([Reply(reply="Red nahi hai, colour hatao toh 2 options hain.")])
+    )
+    assert "2 options" in responder.write(facts_)

@@ -11,9 +11,17 @@ from collections import OrderedDict
 
 from .dialogue import Dialogue, combine, price_chips, unanchored_refusal
 from .engine import ShoppingAssistant
+from .guide import (
+    SearchState,
+    ShoppingGuide,
+    alternatives_situation,
+    plain_alternatives,
+    plain_reply,
+    situation,
+)
 from .normalization import VARIANT_FIELDS
-from .responder import ReplyFacts, Responder, natural_or_template
-from .schema import Conversation
+from .responder import HINGLISH, ReplyFacts, Responder, natural_or_template
+from .schema import Adjustment, Constraint, Conversation
 from .situations import describe
 
 MAX_CONVERSATIONS = 200
@@ -124,12 +132,15 @@ class ChatService:
         self.recent: OrderedDict[str, None] = OrderedDict()
         # The request a follow-up question was about, completed by the shopper's next answer.
         self.awaiting: dict[str, str] = {}
+        self.guide = ShoppingGuide(assistant.catalogue) if dialogue else None
+        self.searches: dict[str, SearchState] = {}
 
     def reset(self, conversation_id: str) -> None:
         with self.lock:
             self.assistant.conversations.pop(conversation_id, None)
             self.recent.pop(conversation_id, None)
             self.awaiting.pop(conversation_id, None)
+            self.searches.pop(conversation_id, None)
 
     def _touch(self, conversation_id: str) -> None:
         self.recent[conversation_id] = None
@@ -138,6 +149,7 @@ class ChatService:
             old, _ = self.recent.popitem(last=False)
             self.assistant.conversations.pop(old, None)
             self.awaiting.pop(old, None)
+            self.searches.pop(old, None)
 
     def reply(
         self,
@@ -145,27 +157,34 @@ class ChatService:
         message: str,
         natural: bool = True,
         selected_id: str | None = None,
+        adjust: Adjustment | None = None,
     ) -> dict:
         with self.lock:
             self._touch(conversation_id)
             remembered = self.awaiting.pop(conversation_id, None)
-            effective = combine(remembered, message) if remembered and not selected_id else message
-            result, trace = self.assistant.respond(effective, conversation_id, selected_id)
+            exact = selected_id or adjust
+            effective = combine(remembered, message) if remembered and not exact else message
+            result, trace = self.assistant.respond(effective, conversation_id, selected_id, adjust)
             if effective != message:
                 trace["combined_with_previous_request"] = effective
             options = self.follow_up(conversation_id, effective, result, trace)
+            options = options or self.guide_turn(conversation_id, message, result, trace, adjust)
             rows = [self.assistant.catalogue.by_id[p] for p in result["cited_product_ids"]]
             sections = {
                 s: self.assistant.policy_sections[s] for s in result["cited_policy_sections"]
             }
-            text, source, note = result["answer_text"], "template", ""
+            text, source, note = (
+                trace.get("guide_fallback") or result["answer_text"],
+                "template",
+                "",
+            )
             reply_ms, tokens = 0.0, (0, 0)
             if natural and self.responder and result["answer_text"]:
                 started, before = time.perf_counter(), len(self.assistant.model.calls)
-                facts = self.facts(message, result, trace, rows, sections)
-                text, source, note = natural_or_template(
-                    self.responder, facts, result["answer_text"]
-                )
+                history = self.assistant.conversations[conversation_id].history[:-1]
+                facts = self.facts(message, result, trace, rows, sections, history)
+                fallback = trace.get("guide_fallback") or result["answer_text"]
+                text, source, note = natural_or_template(self.responder, facts, fallback)
                 calls = self.assistant.model.calls[before:]
                 tokens = (
                     sum(c.get("tokens_in", 0) for c in calls),
@@ -204,8 +223,84 @@ class ChatService:
             self.awaiting[conversation_id] = message
         return options
 
+    def search_state(self, conversation_id: str, plan) -> SearchState:
+        key = f"{plan.sub_category}|{plan.brand}|{plan.product_line}"
+        state = self.searches.get(conversation_id)
+        if state is None or state.key != key or plan.operation == "new_search":
+            state = self.searches[conversation_id] = SearchState(key=key)
+        return state
+
+    def guide_turn(self, conversation_id, message, result, trace, adjust) -> list[dict]:
+        """Shop-assistant layer: narrow broad results with one question, recommend with
+        reasons, and offer the closest alternatives when nothing matches (result in place)."""
+        plan = self.assistant.conversations[conversation_id].plan
+        if not self.guide or plan is None or plan.route == "policy":
+            return []
+        reason = trace.get("reason")
+        if reason == "no_matching_product" and plan.constraints and not plan.unsupported_product:
+            options = self.guide.alternatives(plan)
+            if options:
+                trace["guide_situation"] = alternatives_situation(options)
+                trace["guide_fallback"] = plain_alternatives(
+                    self.hinglish(conversation_id, message)
+                )
+            return [
+                {k: o[k] for k in ("label", "message", "product_id", "adjust")} for o in options
+            ]
+        if reason != "matching_options":
+            return []
+        state = self.search_state(conversation_id, plan)
+        if adjust:
+            state.asked.add(adjust.field)
+        state.quiet = state.quiet or self.guide.wants_everything(message)
+        note = self.apply_recipient(plan, message, trace, state)
+        by_id = self.assistant.catalogue.by_id
+        rows = [by_id[p] for p in trace.get("candidate_ids", []) if p in by_id]
+        if not rows:
+            return []
+        question = self.guide.question(rows, plan, state)
+        if question:
+            state.questions += 1
+            state.asked.add(question.field)
+        curated, reasons = self.guide.curate(rows)
+        fields = list(dict.fromkeys(plan.requested_fields or ["price_inr"]))
+        if "best rated" in reasons.values():
+            fields.append("rating")
+        rendered = self.assistant.render(curated, fields, "answer", "Matching options:")
+        self.assistant.verify(rendered)
+        for key in ("action", "answer_text", "cited_product_ids", "stated_prices", "stated_facts"):
+            result[key] = rendered[key]
+        trace["guide_situation"] = situation(question, reasons, note)
+        hinglish = self.hinglish(conversation_id, message)
+        trace["guide_fallback"] = plain_reply(len(rows), question, hinglish)
+        return question.options if question else []
+
+    def hinglish(self, conversation_id: str, message: str) -> bool:
+        history = self.assistant.conversations[conversation_id].history[-3:]
+        return bool(HINGLISH.search(" ".join([*history, message])))
+
+    def apply_recipient(self, plan, message: str, trace: dict, state: SearchState) -> str:
+        """'for my father' selects men's products when the category records gender."""
+        gender = self.guide.recipient(message)
+        if not gender or any(c.field == "gender" for c in plan.constraints):
+            return ""
+        by_id = self.assistant.catalogue.by_id
+        values = {by_id[p]["attributes"].get("gender") for p in trace.get("candidate_ids", [])}
+        if gender not in values:
+            return ""
+        plan.constraints.append(Constraint(field="gender", value=gender, evidence="who it is for"))
+        rerun: dict = {}
+        self.assistant.answer_products(plan, rerun)
+        trace.update(
+            search=rerun["search"],
+            candidate_ids=rerun["candidate_ids"],
+            effective_plan=plan.model_dump(),
+        )
+        state.asked.add("gender")
+        return f"Showing {gender}'s options because the shopper said who it is for."
+
     @staticmethod
-    def facts(message, result, trace, rows, sections) -> ReplyFacts:
+    def facts(message, result, trace, rows, sections, history=None) -> ReplyFacts:
         plan = trace.get("effective_plan") or {}
         asked = [f for f in plan.get("requested_fields", []) if ":" not in f]
         stated = [f["field"] for f in result["stated_facts"]]
@@ -214,14 +309,17 @@ class ChatService:
         ]
         search = trace.get("search") if isinstance(trace.get("search"), dict) else {}
         count = search.get("match_count", len(rows)) if rows else 0
-        situation = trace.get("dialogue_situation") or describe(
-            result, trace, rows, differing_fields(rows)
+        wanted = (
+            trace.get("guide_situation")
+            or trace.get("dialogue_situation")
+            or describe(result, trace, rows, differing_fields(rows))
         )
-        return ReplyFacts(message, result["action"], rows, sections, count, fields, situation)
+        earlier = " ".join(history[-3:]) if history else ""
+        return ReplyFacts(message, result["action"], rows, sections, count, fields, wanted, earlier)
 
     def options(self, result: dict, trace: dict, rows: list[dict], extra: list) -> list[dict]:
-        if extra:
-            return extra
+        if extra or trace.get("guide_situation"):
+            return extra  # The guide decided this turn's suggestions, including none.
         if result["action"] == "clarify" and rows:
             return clarify_options(rows)
         if trace.get("reason") == "matching_options":

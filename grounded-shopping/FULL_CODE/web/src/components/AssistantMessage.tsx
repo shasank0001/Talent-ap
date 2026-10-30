@@ -67,6 +67,21 @@ export function AssistantMessage({ response, onOption, disabled, dev }: Props) {
       <span className={`label label-${response.action}`}>{ACTION_LABEL[response.action]}</span>
       <p className="reply">{response.text}</p>
 
+      {options.length > 0 && (
+        <div className="options" role="group" aria-label="Suggestions">
+          {options.map((option) => (
+            <button
+              key={option.label}
+              type="button"
+              disabled={disabled}
+              onClick={() => onOption(option)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {products.length > 0 && (
         <div className="product-grid" aria-label="Products">
           {products.map((product) => (
@@ -86,21 +101,6 @@ export function AssistantMessage({ response, onOption, disabled, dev }: Props) {
           <PolicyText text={citation.text} />
         </blockquote>
       ))}
-
-      {options.length > 0 && (
-        <div className="options" role="group" aria-label="Suggestions">
-          {options.map((option) => (
-            <button
-              key={option.label}
-              type="button"
-              disabled={disabled}
-              onClick={() => onOption(option)}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
-      )}
 
       {dev && <Trace response={response} />}
     </article>
