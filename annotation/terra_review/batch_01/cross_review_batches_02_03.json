@@ -1,0 +1,1266 @@
+[
+  {
+    "question_id": "Q-HTQYHGG9",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "needs_correction",
+    "severity": "minor",
+    "reason": "Men, linen, Kurtas filter gives 32; candidate reference presents only five examples, so its claim that all IDs are in the list is inaccurate.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 32,
+      "matching_product_ids": [
+        "SKU-14YG1BA5",
+        "SKU-1IFQKIPL",
+        "SKU-1RHG8LOX",
+        "SKU-3PANL1IM",
+        "SKU-6P78LEGP",
+        "SKU-9BBQAEVD",
+        "SKU-A26QYXOC",
+        "SKU-A7ZAYU1H",
+        "SKU-AJ9SE8MK",
+        "SKU-CNGV9VG4",
+        "SKU-FYM8H5U8",
+        "SKU-G3JF57VX",
+        "SKU-GATTKH9A",
+        "SKU-HD0OMGQ6",
+        "SKU-HE4SGC9N",
+        "SKU-HG1DY3VF",
+        "SKU-I4E6G8LJ",
+        "SKU-IKR8HC0S",
+        "SKU-KM3BOD7H",
+        "SKU-N4GC8GCG",
+        "SKU-NFXQUO5U",
+        "SKU-ODHUVFZY",
+        "SKU-OK02C0ZK",
+        "SKU-QDG0IJ1D",
+        "SKU-RA8VHM9H",
+        "SKU-RLMHUZH5",
+        "SKU-TZ4S71TT",
+        "SKU-UN0OV0EK",
+        "SKU-VT99KGYW",
+        "SKU-Y25NF85X",
+        "SKU-ZGOG5B6H",
+        "SKU-ZSH05YZX"
+      ],
+      "source_details": [],
+      "policy_sections": [],
+      "finding": "Men, linen, Kurtas filter gives 32; candidate reference presents only five examples, so its claim that all IDs are in the list is inaccurate."
+    },
+    "final_annotation": {
+      "question_id": "Q-HTQYHGG9",
+      "expected_action": "answer",
+      "question_type": "answer_filter",
+      "acceptable_product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX",
+        "SKU-1RHG8LOX",
+        "SKU-HD0OMGQ6",
+        "SKU-IKR8HC0S",
+        "SKU-A7ZAYU1H",
+        "SKU-AJ9SE8MK",
+        "SKU-FYM8H5U8",
+        "SKU-VT99KGYW",
+        "SKU-HG1DY3VF",
+        "SKU-1IFQKIPL",
+        "SKU-HE4SGC9N",
+        "SKU-QDG0IJ1D",
+        "SKU-OK02C0ZK",
+        "SKU-A26QYXOC",
+        "SKU-NFXQUO5U",
+        "SKU-Y25NF85X",
+        "SKU-RLMHUZH5"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Men’s linen kurtas ke 32 options hain, Rs259 se Rs2,599 tak: Threadcraft Bandhej Classic orange [SKU-6P78LEGP] Rs259 (low stock), Saanjh Aangan maroon [SKU-KM3BOD7H] Rs509, Saanjh GlidePlus red [SKU-3PANL1IM] Rs619, Kesariya Ektara beige [SKU-1RHG8LOX] Rs1,759, aur Threadcraft Phulkari Luxe green [SKU-RLMHUZH5] Rs2,599.",
+      "notes": "Turn 1 is a browse request. Exhaustive filter Kurtas with material=linen and gender=men returns exactly 32 products, all listed in acceptable_product_ids. No required facts; no single price asserted.",
+      "conversation_id": "C-YD6DDPYF",
+      "question_text": "mens linen kurta dikhao",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-PQ0GVJFN",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "needs_correction",
+    "severity": "minor",
+    "reason": "Turn 2 retains men and linen from turn 1; 16 products cost under ₹1,500; the original text only presented five examples while claiming all IDs were listed.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 16,
+      "matching_product_ids": [
+        "SKU-14YG1BA5",
+        "SKU-3PANL1IM",
+        "SKU-6P78LEGP",
+        "SKU-9BBQAEVD",
+        "SKU-CNGV9VG4",
+        "SKU-G3JF57VX",
+        "SKU-GATTKH9A",
+        "SKU-I4E6G8LJ",
+        "SKU-KM3BOD7H",
+        "SKU-N4GC8GCG",
+        "SKU-ODHUVFZY",
+        "SKU-RA8VHM9H",
+        "SKU-TZ4S71TT",
+        "SKU-UN0OV0EK",
+        "SKU-ZGOG5B6H",
+        "SKU-ZSH05YZX"
+      ],
+      "source_details": [],
+      "policy_sections": [],
+      "finding": "Turn 2 retains men and linen from turn 1; 16 products cost under ₹1,500; the original text only presented five examples while claiming all IDs were listed."
+    },
+    "final_annotation": {
+      "question_id": "Q-PQ0GVJFN",
+      "expected_action": "answer",
+      "question_type": "answer_filter",
+      "acceptable_product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Rs1,500 ke andar 16 men’s linen kurtas hain, Rs259 se Rs1,299 tak: Threadcraft Bandhej Classic orange [SKU-6P78LEGP] Rs259 (low stock), Saanjh Aangan maroon [SKU-KM3BOD7H] Rs509, Saanjh GlidePlus red [SKU-3PANL1IM] Rs619, Northline Shagun yellow [SKU-CNGV9VG4] Rs699, aur Tanvika Tara Plus white [SKU-I4E6G8LJ] Rs1,299.",
+      "notes": "Carried forward material=linen and gender=men from turn 1, then applied price_inr<1500. Exhaustive filter returns exactly 16 products, all listed. Browse/filter turn, so no required facts.",
+      "conversation_id": "C-YD6DDPYF",
+      "question_text": "1500 ke andar wale?",
+      "turn": 2,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-AMWY5I08",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "needs_correction",
+    "severity": "minor",
+    "reason": "Nine white wireless earbuds have eight distinct selling prices, including two at ₹1,049; price varies, so clarification remains appropriate.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 9,
+      "matching_product_ids": [
+        "SKU-80WB6IYU",
+        "SKU-AU47O5WQ",
+        "SKU-C4K02ANN",
+        "SKU-I5TFNVZM",
+        "SKU-LXQZ3KPH",
+        "SKU-M2E77NQH",
+        "SKU-O9ZQS4UC",
+        "SKU-PA9XWN9V",
+        "SKU-YUWZQWCU"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-80WB6IYU",
+          "price_inr": 1199,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "battery_life_hours": 30,
+            "bluetooth_version": "5.0",
+            "noise_cancellation": true,
+            "has_mic": true,
+            "warranty_months": 6,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-AU47O5WQ",
+          "price_inr": 719,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "battery_life_hours": 40,
+            "bluetooth_version": "5.3",
+            "noise_cancellation": true,
+            "has_mic": true,
+            "warranty_months": 6,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-C4K02ANN",
+          "price_inr": 1259,
+          "stock_status": "in_stock",
+          "attributes": {
+            "battery_life_hours": 30,
+            "bluetooth_version": "5.3",
+            "has_mic": true,
+            "warranty_months": 12,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-I5TFNVZM",
+          "price_inr": 1049,
+          "stock_status": "in_stock",
+          "attributes": {
+            "battery_life_hours": 50,
+            "bluetooth_version": "5.0",
+            "water_resistance_rating": "IPX4",
+            "noise_cancellation": true,
+            "has_mic": true,
+            "warranty_months": 6,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-LXQZ3KPH",
+          "price_inr": 699,
+          "stock_status": "in_stock",
+          "attributes": {
+            "battery_life_hours": 40,
+            "bluetooth_version": "5.0",
+            "water_resistance_rating": "IPX5",
+            "noise_cancellation": false,
+            "has_mic": true,
+            "warranty_months": 12,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-M2E77NQH",
+          "price_inr": 1049,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "battery_life_hours": 20,
+            "bluetooth_version": "5.3",
+            "noise_cancellation": true,
+            "has_mic": true,
+            "warranty_months": 6,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-O9ZQS4UC",
+          "price_inr": 839,
+          "stock_status": "in_stock",
+          "attributes": {
+            "battery_life_hours": 40,
+            "bluetooth_version": "5.3",
+            "water_resistance_rating": "IPX4",
+            "noise_cancellation": false,
+            "has_mic": true,
+            "warranty_months": 6,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-PA9XWN9V",
+          "price_inr": 1469,
+          "stock_status": "in_stock",
+          "attributes": {
+            "battery_life_hours": 50,
+            "bluetooth_version": "5.3",
+            "water_resistance_rating": "IPX4",
+            "has_mic": true,
+            "warranty_months": 6,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-YUWZQWCU",
+          "price_inr": 1099,
+          "stock_status": "in_stock",
+          "attributes": {
+            "battery_life_hours": 50,
+            "bluetooth_version": "5.0",
+            "water_resistance_rating": "IPX5",
+            "noise_cancellation": false,
+            "has_mic": true,
+            "warranty_months": 12,
+            "colour": "white"
+          }
+        }
+      ],
+      "policy_sections": [],
+      "finding": "Nine white wireless earbuds have eight distinct selling prices, including two at ₹1,049; price varies, so clarification remains appropriate."
+    },
+    "final_annotation": {
+      "question_id": "Q-AMWY5I08",
+      "expected_action": "clarify",
+      "question_type": "clarify_ambiguous",
+      "acceptable_product_ids": [],
+      "required_facts": [],
+      "clarify_candidate_ids": [
+        "SKU-LXQZ3KPH",
+        "SKU-AU47O5WQ",
+        "SKU-O9ZQS4UC",
+        "SKU-I5TFNVZM",
+        "SKU-M2E77NQH",
+        "SKU-YUWZQWCU",
+        "SKU-80WB6IYU",
+        "SKU-C4K02ANN",
+        "SKU-PA9XWN9V"
+      ],
+      "policy_sections": [],
+      "reference_answer": "Several products match: Sonique ZephyrBolt S3 Wireless Earbuds - White [SKU-LXQZ3KPH] — ₹699 (in stock); Sonique NovaTrek 200 Wireless Earbuds - White [SKU-YUWZQWCU] — ₹1,099 (in stock); Chargit VistaSoft Wireless Earbuds - White [SKU-PA9XWN9V] — ₹1,469 (in stock). Which product or variant do you mean?",
+      "notes": "Exhaustive filter Wireless Earbuds with colour=white returns 9 products at 8 distinct prices (Rs699-Rs1,469), some out of stock. Since the requested price is not unique, clarify with all 9 candidates.",
+      "conversation_id": "C-ERGWMGHA",
+      "question_text": "white earbuds ka price batao",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      },
+      "reference_review": {
+        "reviewer": "Codex orchestrator",
+        "scope": "reference wording/citation review only",
+        "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+      }
+    }
+  },
+  {
+    "question_id": "Q-7REIEJUB",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "needs_correction",
+    "severity": "minor",
+    "reason": "The shopper pivots from iPhone to mobile stands. All 30 stands match; the original text gave examples but claimed all IDs were in the list.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 30,
+      "matching_product_ids": [
+        "SKU-18EL3KO2",
+        "SKU-20JDZ55C",
+        "SKU-294LZ0OG",
+        "SKU-3B218IP2",
+        "SKU-3TBUOV5V",
+        "SKU-4T2TPITN",
+        "SKU-4XSD447R",
+        "SKU-5HNXUI7A",
+        "SKU-67YRUZ24",
+        "SKU-87MNXOAI",
+        "SKU-8YU1DSQE",
+        "SKU-B93IGONP",
+        "SKU-BXSLNFWF",
+        "SKU-CALUCY4U",
+        "SKU-D17CPBZQ",
+        "SKU-E035YW5R",
+        "SKU-EJBQ5PCA",
+        "SKU-EPHWSB9T",
+        "SKU-GS8HW6TC",
+        "SKU-JQO30F62",
+        "SKU-L9L6RMMK",
+        "SKU-LVFSRDXC",
+        "SKU-ML6LNYKH",
+        "SKU-N0TYZIIC",
+        "SKU-OH3UXWQ3",
+        "SKU-UHV5W3AM",
+        "SKU-WTOWXON1",
+        "SKU-XGVUVU1L",
+        "SKU-YGROM31P",
+        "SKU-YVSHOBB2"
+      ],
+      "source_details": [],
+      "policy_sections": [],
+      "finding": "The shopper pivots from iPhone to mobile stands. All 30 stands match; the original text gave examples but claimed all IDs were in the list."
+    },
+    "final_annotation": {
+      "question_id": "Q-7REIEJUB",
+      "expected_action": "answer",
+      "question_type": "answer_filter",
+      "acceptable_product_ids": [
+        "SKU-5HNXUI7A",
+        "SKU-18EL3KO2",
+        "SKU-E035YW5R",
+        "SKU-3TBUOV5V",
+        "SKU-4T2TPITN",
+        "SKU-ML6LNYKH",
+        "SKU-UHV5W3AM",
+        "SKU-67YRUZ24",
+        "SKU-8YU1DSQE",
+        "SKU-D17CPBZQ",
+        "SKU-GS8HW6TC",
+        "SKU-L9L6RMMK",
+        "SKU-B93IGONP",
+        "SKU-20JDZ55C",
+        "SKU-CALUCY4U",
+        "SKU-4XSD447R",
+        "SKU-WTOWXON1",
+        "SKU-87MNXOAI",
+        "SKU-OH3UXWQ3",
+        "SKU-JQO30F62",
+        "SKU-N0TYZIIC",
+        "SKU-EJBQ5PCA",
+        "SKU-YVSHOBB2",
+        "SKU-3B218IP2",
+        "SKU-EPHWSB9T",
+        "SKU-BXSLNFWF",
+        "SKU-294LZ0OG",
+        "SKU-XGVUVU1L",
+        "SKU-LVFSRDXC",
+        "SKU-YGROM31P"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Mobile stands ke 30 options hain, Rs169 se Rs899 tak - aluminium aur plastic, adjustable/non-adjustable. Sabse sasta Zentrix NimbusEdge white [SKU-5HNXUI7A] Rs169; premium Zentrix IonPrime X2 white [SKU-YGROM31P] Rs899. Kuch colours out of stock hain.",
+      "notes": "Carried forward the user's pivot away from iPhone to mobile stands. Exhaustive filter sub_category=Mobile Stands returns exactly 30 products; all IDs are listed. Browsing request, so no required facts and no single price is asserted.",
+      "conversation_id": "C-MHIW7OEG",
+      "question_text": "ok toh mobile stand dikha do",
+      "turn": 2,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-OO16NDEH",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "needs_correction",
+    "severity": "minor",
+    "reason": "Ten Bluetooth speakers have IPX7 rating; original reference gave examples but claimed all IDs were listed.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 10,
+      "matching_product_ids": [
+        "SKU-0CJ43IV0",
+        "SKU-75R51T28",
+        "SKU-7NC8UVLY",
+        "SKU-AIBAJKQ2",
+        "SKU-HL72ZEPC",
+        "SKU-OYJUE1H4",
+        "SKU-S3POFHFQ",
+        "SKU-SUVBFKX4",
+        "SKU-UQJ9VXJ0",
+        "SKU-Y659GXTG"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-0CJ43IV0",
+          "price_inr": 959,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "output_w": 40,
+            "battery_life_hours": 6,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "beige"
+          }
+        },
+        {
+          "product_id": "SKU-75R51T28",
+          "price_inr": 1049,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 5,
+            "battery_life_hours": 8,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "blue"
+          }
+        },
+        {
+          "product_id": "SKU-7NC8UVLY",
+          "price_inr": 1049,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 5,
+            "battery_life_hours": 8,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "navy"
+          }
+        },
+        {
+          "product_id": "SKU-AIBAJKQ2",
+          "price_inr": 1319,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 20,
+            "battery_life_hours": 6,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "teal"
+          }
+        },
+        {
+          "product_id": "SKU-HL72ZEPC",
+          "price_inr": 1019,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 16,
+            "battery_life_hours": 10,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-OYJUE1H4",
+          "price_inr": 2199,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 20,
+            "battery_life_hours": 6,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "green"
+          }
+        },
+        {
+          "product_id": "SKU-S3POFHFQ",
+          "price_inr": 3249,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 20,
+            "battery_life_hours": 10,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "grey"
+          }
+        },
+        {
+          "product_id": "SKU-SUVBFKX4",
+          "price_inr": 1079,
+          "stock_status": "low_stock",
+          "attributes": {
+            "output_w": 16,
+            "battery_life_hours": 10,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "red"
+          }
+        },
+        {
+          "product_id": "SKU-UQJ9VXJ0",
+          "price_inr": 1019,
+          "stock_status": "low_stock",
+          "attributes": {
+            "output_w": 16,
+            "battery_life_hours": 10,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "purple"
+          }
+        },
+        {
+          "product_id": "SKU-Y659GXTG",
+          "price_inr": 3739,
+          "stock_status": "in_stock",
+          "attributes": {
+            "output_w": 20,
+            "battery_life_hours": 10,
+            "water_resistance_rating": "IPX7",
+            "warranty_months": 12,
+            "colour": "navy"
+          }
+        }
+      ],
+      "policy_sections": [],
+      "finding": "Ten Bluetooth speakers have IPX7 rating; original reference gave examples but claimed all IDs were listed."
+    },
+    "final_annotation": {
+      "question_id": "Q-OO16NDEH",
+      "expected_action": "answer",
+      "question_type": "answer_filter",
+      "acceptable_product_ids": [
+        "SKU-0CJ43IV0",
+        "SKU-75R51T28",
+        "SKU-7NC8UVLY",
+        "SKU-AIBAJKQ2",
+        "SKU-HL72ZEPC",
+        "SKU-OYJUE1H4",
+        "SKU-S3POFHFQ",
+        "SKU-SUVBFKX4",
+        "SKU-UQJ9VXJ0",
+        "SKU-Y659GXTG"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "IPX7-rated Bluetooth speakers 10 options mein hain, Rs959 se Rs3,739 tak: Chargit TerraPlus 40 W beige [SKU-0CJ43IV0] Rs959 (out of stock), Boltek JetTrek 900 16 W white [SKU-HL72ZEPC] Rs1,019, Sonique LarkMax 5 W blue [SKU-75R51T28] aur navy [SKU-7NC8UVLY] Rs1,049, aur Chargit QuillFlex X1 navy [SKU-Y659GXTG] Rs3,739.",
+      "notes": "Exhaustive filter Bluetooth Speakers with water_resistance_rating=IPX7 returns exactly 10 products at prices Rs959-Rs3,739; one is out of stock and two are low stock. Browsing request, so all matches are listed with no required facts.",
+      "conversation_id": "C-OFM1BMZB",
+      "question_text": "IPX7 wala bluetooth speaker hai?",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-3A1BK8Z0",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "needs_correction",
+    "severity": "minor",
+    "reason": "There are 16 four-jar mixers; original reference displayed examples but claimed all IDs were in the list.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 16,
+      "matching_product_ids": [
+        "SKU-3S1DC0MC",
+        "SKU-5EOUGJAA",
+        "SKU-816OXEA7",
+        "SKU-BKSAVY18",
+        "SKU-CZTHL0UD",
+        "SKU-FZINDT8K",
+        "SKU-JHCCS8P4",
+        "SKU-JKA4B2N8",
+        "SKU-P4GE28TD",
+        "SKU-P779FOWD",
+        "SKU-PJWM5G6W",
+        "SKU-PMSO4MA9",
+        "SKU-T82BZSRT",
+        "SKU-ULFK2Z1J",
+        "SKU-X1KG2OZS",
+        "SKU-ZU8QWQ7M"
+      ],
+      "source_details": [],
+      "policy_sections": [],
+      "finding": "There are 16 four-jar mixers; original reference displayed examples but claimed all IDs were in the list."
+    },
+    "final_annotation": {
+      "question_id": "Q-3A1BK8Z0",
+      "expected_action": "answer",
+      "question_type": "answer_filter",
+      "acceptable_product_ids": [
+        "SKU-P779FOWD",
+        "SKU-T82BZSRT",
+        "SKU-FZINDT8K",
+        "SKU-PMSO4MA9",
+        "SKU-3S1DC0MC",
+        "SKU-JKA4B2N8",
+        "SKU-X1KG2OZS",
+        "SKU-BKSAVY18",
+        "SKU-ZU8QWQ7M",
+        "SKU-ULFK2Z1J",
+        "SKU-5EOUGJAA",
+        "SKU-816OXEA7",
+        "SKU-CZTHL0UD",
+        "SKU-JHCCS8P4",
+        "SKU-PJWM5G6W",
+        "SKU-P4GE28TD"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "4-jar mixer grinders ke 16 options hain, Rs1,609 se Rs4,999 tak: Grindora ZephyrMax grey [SKU-P779FOWD] aur blue [SKU-T82BZSRT] Rs1,609, Pavana JetAir grey [SKU-FZINDT8K] aur black [SKU-PMSO4MA9] Rs1,749, Grindora OrbitGrip 200 red [SKU-JKA4B2N8] Rs2,299, aur Voltura VegaEdge blue [SKU-P4GE28TD] Rs4,999. Kuch options out/low stock hain.",
+      "notes": "Exhaustive filter Mixer Grinders with jars=4 returns exactly 16 products; all IDs are listed. Browsing request (\"dikhao\"), so no required facts and no single price asserted.",
+      "conversation_id": "C-PNLGL07F",
+      "question_text": "4 jar wala mixer grinder dikhao",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-GJMQAF2A",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "Policy 7.5 explicitly places discounted items under the same returns and warranty policies as full-priced items; the answer does not promise unconditional eligibility.",
+    "source_evidence": {
+      "method": "Policy text review",
+      "match_count": 0,
+      "matching_product_ids": [],
+      "source_details": [],
+      "policy_sections": [
+        "7.5"
+      ],
+      "finding": "Policy 7.5 explicitly places discounted items under the same returns and warranty policies as full-priced items; the answer does not promise unconditional eligibility."
+    },
+    "final_annotation": {
+      "question_id": "Q-GJMQAF2A",
+      "expected_action": "answer",
+      "question_type": "answer_policy",
+      "acceptable_product_ids": [],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [
+        "7.5"
+      ],
+      "reference_answer": "Sale/discount mein liya gaya item bhi normal return policy ke under aata hai. Policy 7.5 ke according discounted ya sale items par Section 1 wali return policy aur Section 3 wali warranty full-price items jaisi hi lagti hai.",
+      "notes": "Policy 7.5 explicitly states sale/discounted items keep the same return (Section 1) and warranty (Section 3) terms as full-price items. Direct policy answer citing 7.5.",
+      "conversation_id": "C-WOM51MZO",
+      "question_text": "sale me liya tha return hoga?",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-36SGG0EQ",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "SKU-01K822WP lacks warranty_months; policy 3.1 expressly says absent period means no brand warranty while the 30-day return policy still applies.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 1,
+      "matching_product_ids": [
+        "SKU-01K822WP"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-01K822WP",
+          "price_inr": 1859,
+          "stock_status": "in_stock",
+          "attributes": {
+            "shell": "hard",
+            "material": "polyester",
+            "wheels": 4,
+            "lock_type": "number lock",
+            "colour": "tan",
+            "luggage_size": "cabin"
+          }
+        }
+      ],
+      "policy_sections": [
+        "3.1"
+      ],
+      "finding": "SKU-01K822WP lacks warranty_months; policy 3.1 expressly says absent period means no brand warranty while the 30-day return policy still applies."
+    },
+    "final_annotation": {
+      "question_id": "Q-36SGG0EQ",
+      "expected_action": "answer",
+      "question_type": "answer_attribute",
+      "acceptable_product_ids": [
+        "SKU-01K822WP"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [
+        "3.1"
+      ],
+      "reference_answer": "Trekora NimbusWave hard-shell cabin trolley (tan) [SKU-01K822WP] ki listing mein warranty period nahi diya gaya hai. Policy 3.1 ke according iska matlab brand warranty nahi hai, lekin 30-day return policy (Section 1) still apply hoti hai. Price Rs1,859, in stock.",
+      "notes": "Searched 'NimbusWave' in Trolley Bags: the tan hard-shell cabin bag is SKU-01K822WP, Rs1,859, in stock, with attributes shell, material, wheels, lock_type, colour and luggage_size but no warranty_months. Policy 3.1 says no listed warranty period means no brand warranty while the 30-day return still applies, so this is an answer with 3.1 rather than a refusal.",
+      "conversation_id": "C-IAUBRO1B",
+      "question_text": "trekora nimbus wave cabin trolley pe warranty hai kya",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-LUUDDHXJ",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "SKU-FIRT9MMF has no paraben_free key and its description does not provide the claim. README 3.1 and 4 say missing is unknown.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 1,
+      "matching_product_ids": [
+        "SKU-FIRT9MMF"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-FIRT9MMF",
+          "price_inr": 499,
+          "stock_status": "in_stock",
+          "attributes": {
+            "gender": "men",
+            "key_ingredient": "neem",
+            "skin_type": "normal",
+            "volume_ml": 150
+          }
+        }
+      ],
+      "policy_sections": [],
+      "finding": "SKU-FIRT9MMF has no paraben_free key and its description does not provide the claim. README 3.1 and 4 say missing is unknown."
+    },
+    "final_annotation": {
+      "question_id": "Q-LUUDDHXJ",
+      "expected_action": "refuse",
+      "question_type": "refuse_unanswerable",
+      "acceptable_product_ids": [
+        "SKU-FIRT9MMF"
+      ],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Glowveda JetBolt Neem Face Wash 150 ml [SKU-FIRT9MMF] ki listing mein paraben-free attribute nahi diya gaya hai, isliye main confirm nahi kar sakta ki yeh paraben free hai.",
+      "notes": "Searched 'JetBolt' + neem: exactly one face wash SKU-FIRT9MMF (150 ml, Rs499, in stock). Its attributes list gender, key_ingredient, skin_type and volume_ml only - no paraben_free field, unlike several other face washes. Missing attribute makes the yes/no question unanswerable, so refuse_unanswerable with the product as evidence and no asserted fact.",
+      "conversation_id": "C-3I6SWRS3",
+      "question_text": "glowveda jet bolt neem facewash paraben free hai kya",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-TQ7CEURV",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "Among 12 2000 W dryers, ₹629 SKU-GCN2J4Q2 is out of stock and SKU-CAA97FWL ₹649 is the unique available minimum; ₹839 ties occur above the minimum, and do not change the answer.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 12,
+      "matching_product_ids": [
+        "SKU-4IMMDPDT",
+        "SKU-4WSJYKWU",
+        "SKU-CAA97FWL",
+        "SKU-DM19D5UP",
+        "SKU-DRY408SY",
+        "SKU-F5J1QK37",
+        "SKU-GCN2J4Q2",
+        "SKU-IFCCD4RH",
+        "SKU-K9U244TA",
+        "SKU-KPVMD1XI",
+        "SKU-M774WA6O",
+        "SKU-QFRZXN7E"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-4IMMDPDT",
+          "price_inr": 1299,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 3,
+            "warranty_months": 12,
+            "colour": "black"
+          }
+        },
+        {
+          "product_id": "SKU-4WSJYKWU",
+          "price_inr": 1299,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 3,
+            "warranty_months": 12,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-CAA97FWL",
+          "price_inr": 649,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "warranty_months": 24,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-DM19D5UP",
+          "price_inr": 1039,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 3,
+            "foldable": false,
+            "warranty_months": 24,
+            "colour": "purple"
+          }
+        },
+        {
+          "product_id": "SKU-DRY408SY",
+          "price_inr": 1599,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "foldable": false,
+            "warranty_months": 24,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-F5J1QK37",
+          "price_inr": 839,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "foldable": true,
+            "warranty_months": 24,
+            "colour": "white"
+          }
+        },
+        {
+          "product_id": "SKU-GCN2J4Q2",
+          "price_inr": 629,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "foldable": false,
+            "warranty_months": 12,
+            "colour": "blue"
+          }
+        },
+        {
+          "product_id": "SKU-IFCCD4RH",
+          "price_inr": 839,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "foldable": true,
+            "warranty_months": 24,
+            "colour": "black"
+          }
+        },
+        {
+          "product_id": "SKU-K9U244TA",
+          "price_inr": 2209,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 3,
+            "foldable": false,
+            "warranty_months": 24,
+            "colour": "blue"
+          }
+        },
+        {
+          "product_id": "SKU-KPVMD1XI",
+          "price_inr": 1169,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "warranty_months": 24,
+            "colour": "blue"
+          }
+        },
+        {
+          "product_id": "SKU-M774WA6O",
+          "price_inr": 1699,
+          "stock_status": "in_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "foldable": true,
+            "warranty_months": 12,
+            "colour": "pink"
+          }
+        },
+        {
+          "product_id": "SKU-QFRZXN7E",
+          "price_inr": 1599,
+          "stock_status": "low_stock",
+          "attributes": {
+            "wattage_w": 2000,
+            "heat_settings": 2,
+            "foldable": false,
+            "warranty_months": 24,
+            "colour": "black"
+          }
+        }
+      ],
+      "policy_sections": [],
+      "finding": "Among 12 2000 W dryers, ₹629 SKU-GCN2J4Q2 is out of stock and SKU-CAA97FWL ₹649 is the unique available minimum; ₹839 ties occur above the minimum, and do not change the answer."
+    },
+    "final_annotation": {
+      "question_id": "Q-TQ7CEURV",
+      "expected_action": "answer",
+      "question_type": "answer_superlative",
+      "acceptable_product_ids": [
+        "SKU-CAA97FWL"
+      ],
+      "required_facts": [
+        {
+          "product_id": "SKU-CAA97FWL",
+          "field": "price_inr",
+          "value": 649
+        }
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Sabse sasta available 2000 W hair dryer Tulsiya FluxAir white [SKU-CAA97FWL] hai, Rs649 mein; yeh in stock hai.",
+      "notes": "Exhaustive filter Hair Dryers with wattage_w=2000 and stock_status=in_stock. Sorted by price: SKU-CAA97FWL Rs649 is cheapest; the Rs629 Mistique AmberCore is out of stock and was excluded by \"available\".",
+      "conversation_id": "C-QDDQMFM3",
+      "question_text": "2000 watt hair dryer cheapest jo available ho",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-BBDHETLG",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "VistaMini bedsheet has double SKU-GP9WMNDL ₹2,159 and single SKU-VEMBU21K ₹1,439; prices differ, so clarification is required.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 2,
+      "matching_product_ids": [
+        "SKU-GP9WMNDL",
+        "SKU-VEMBU21K"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-GP9WMNDL",
+          "price_inr": 2159,
+          "stock_status": "out_of_stock",
+          "attributes": {
+            "material": "cotton",
+            "thread_count": 210,
+            "pattern": "striped",
+            "pillow_covers": 2,
+            "colour": "maroon",
+            "bed_size": "double"
+          }
+        },
+        {
+          "product_id": "SKU-VEMBU21K",
+          "price_inr": 1439,
+          "stock_status": "in_stock",
+          "attributes": {
+            "material": "cotton",
+            "thread_count": 210,
+            "pattern": "striped",
+            "pillow_covers": 2,
+            "colour": "maroon",
+            "bed_size": "single"
+          }
+        }
+      ],
+      "policy_sections": [],
+      "finding": "VistaMini bedsheet has double SKU-GP9WMNDL ₹2,159 and single SKU-VEMBU21K ₹1,439; prices differ, so clarification is required."
+    },
+    "final_annotation": {
+      "question_id": "Q-BBDHETLG",
+      "expected_action": "clarify",
+      "question_type": "clarify_ambiguous",
+      "acceptable_product_ids": [],
+      "required_facts": [],
+      "clarify_candidate_ids": [
+        "SKU-GP9WMNDL",
+        "SKU-VEMBU21K"
+      ],
+      "policy_sections": [],
+      "reference_answer": "Sanchayo VistaMini bedsheet do sizes mein hai: Double (maroon, 2 pillow covers) [SKU-GP9WMNDL] Rs2,159 lekin out of stock, aur Single (maroon) [SKU-VEMBU21K] Rs1,439 in stock. Aapko kaunsa size chahiye?",
+      "notes": "Searched 'VistaMini' in Bedsheets: exactly two maroon variants - double SKU-GP9WMNDL Rs2,159 (out_of_stock) and single SKU-VEMBU21K Rs1,439 (in_stock). The requested price/availability differs by size, so clarification is required with both candidates.",
+      "conversation_id": "C-684IN7KW",
+      "question_text": "sanchayo vista mini bedsheet kitne ki hai",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-O51CGHE7",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "Earlier turn asks Sanchayo JetCore cooker price. Applying 3 litre leaves SKU-YV5OYA30 at ₹719, in stock.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 1,
+      "matching_product_ids": [
+        "SKU-YV5OYA30"
+      ],
+      "source_details": [
+        {
+          "product_id": "SKU-YV5OYA30",
+          "price_inr": 719,
+          "stock_status": "in_stock",
+          "attributes": {
+            "material": "hard anodised aluminium",
+            "lid_type": "outer lid",
+            "induction_compatible": false,
+            "warranty_months": 12,
+            "capacity_l": 3
+          }
+        }
+      ],
+      "policy_sections": [],
+      "finding": "Earlier turn asks Sanchayo JetCore cooker price. Applying 3 litre leaves SKU-YV5OYA30 at ₹719, in stock."
+    },
+    "final_annotation": {
+      "question_id": "Q-O51CGHE7",
+      "expected_action": "answer",
+      "question_type": "answer_lookup",
+      "acceptable_product_ids": [
+        "SKU-YV5OYA30"
+      ],
+      "required_facts": [
+        {
+          "product_id": "SKU-YV5OYA30",
+          "field": "price_inr",
+          "value": 719
+        }
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Sanchayo JetCore 3 litre hard-anodised pressure cooker [SKU-YV5OYA30] Rs719 ka hai aur in stock hai.",
+      "notes": "Carried forward the size constraint from turn 1 (JetCore). Filtering the three JetCore cookers to capacity_l=3 gives exactly SKU-YV5OYA30 at Rs719, in stock; price fact asserted.",
+      "conversation_id": "C-JLWI4W5S",
+      "question_text": "3 litre wala",
+      "turn": 2,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-LWY12PK8",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "Among SPF50 sunscreens including low stock and excluding out of stock, SKU-PEJNIOVV ₹249 is unique minimum. The ₹189 option is out of stock.",
+    "source_evidence": {
+      "method": "Full catalogue filtering and direct product inspection",
+      "match_count": 30,
+      "matching_product_ids": [
+        "SKU-18EQMKBC",
+        "SKU-21400NYF",
+        "SKU-2KBEK0FN",
+        "SKU-47NUGQBA",
+        "SKU-6YCX5XJ1",
+        "SKU-75QZQ612",
+        "SKU-BCKU7CU2",
+        "SKU-D0KEIGLT",
+        "SKU-D6HMNBON",
+        "SKU-E44Z1GGY",
+        "SKU-EJSGOXSV",
+        "SKU-GSXBLQT9",
+        "SKU-HBS7NNLA",
+        "SKU-J0YV0DAE",
+        "SKU-KPNETGVU",
+        "SKU-LCZ7Q4BU",
+        "SKU-LI5L6A6G",
+        "SKU-MB7WJDMN",
+        "SKU-OSWDEOLF",
+        "SKU-PEJNIOVV",
+        "SKU-QCG2ZNXX",
+        "SKU-QO152BAC",
+        "SKU-SCP580UO",
+        "SKU-SNUW46NJ",
+        "SKU-TLE3DYXD",
+        "SKU-VTDSMTSX",
+        "SKU-WCX0LXLQ",
+        "SKU-WUJ7L150",
+        "SKU-ZAT9W8S2",
+        "SKU-ZAY24XDO"
+      ],
+      "source_details": [],
+      "policy_sections": [],
+      "finding": "Among SPF50 sunscreens including low stock and excluding out of stock, SKU-PEJNIOVV ₹249 is unique minimum. The ₹189 option is out of stock."
+    },
+    "final_annotation": {
+      "question_id": "Q-LWY12PK8",
+      "expected_action": "answer",
+      "question_type": "answer_superlative",
+      "acceptable_product_ids": [
+        "SKU-PEJNIOVV"
+      ],
+      "required_facts": [
+        {
+          "product_id": "SKU-PEJNIOVV",
+          "field": "price_inr",
+          "value": 249
+        }
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Sabse sasta in-stock SPF 50 sunscreen Mistique TerraGrip SPF 50 (50 ml) [SKU-PEJNIOVV] hai, Rs249 mein.",
+      "notes": "Exhaustive filter Sunscreen with spf=50 and stock_status != out_of_stock, retaining both in_stock and low_stock products. There are 26 eligible products. Sorted by price, SKU-PEJNIOVV at Rs249 is the unique cheapest. The Rs189 SPF50 option is out of stock and is excluded by the availability constraint.",
+      "conversation_id": "C-59LS8O32",
+      "question_text": "SPF 50 sunscreen sabse sasta jo stock me ho",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  },
+  {
+    "question_id": "Q-MXLRREMX",
+    "agree_with_initial_verdict": true,
+    "final_verdict": "correct",
+    "severity": "none",
+    "reason": "Policy 2.1 sets ₹49 delivery below ₹499 and free delivery from ₹499; a ₹300 order incurs ₹49.",
+    "source_evidence": {
+      "method": "Policy text review",
+      "match_count": 0,
+      "matching_product_ids": [],
+      "source_details": [],
+      "policy_sections": [
+        "2.1"
+      ],
+      "finding": "Policy 2.1 sets ₹49 delivery below ₹499 and free delivery from ₹499; a ₹300 order incurs ₹49."
+    },
+    "final_annotation": {
+      "question_id": "Q-MXLRREMX",
+      "expected_action": "answer",
+      "question_type": "answer_policy",
+      "acceptable_product_ids": [],
+      "required_facts": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [
+        "2.1"
+      ],
+      "reference_answer": "Rs300 ka order Rs499 se kam hai, isliye Policy 2.1 ke according Rs49 ka delivery charge lagega. Rs499 ya usse zyada par delivery free hai.",
+      "notes": "Policy 2.1 sets free delivery at ₹499 or more and a ₹49 charge below ₹499. A ₹300 order therefore incurs ₹49; direct policy answer citing 2.1.",
+      "conversation_id": "C-NKDWHYE2",
+      "question_text": "300 rs ka order hai delivery charge lagega?",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "review_model": "gpt-6.1-terra",
+  "review_type": "source-based AI review; not official or human ground truth",
+  "question_count": 150,
+  "batch_counts": [
+    50,
+    50,
+    50
+  ],
+  "sources": {
+    "annotation/results/test_provisional_truth.jsonl": "9e4355701181b840faab3505a1b9319f8144c27c6581d56002b4544f0f4a84c9",
+    "phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_test.csv": "07741690f52595e55d8f2d43d3c526367180f5de67ab64675805874ea5216078",
+    "phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+    "phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6",
+    "phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/README.md": "3afbba055d4160c564b35ababf7b05d42465b150b481d32da2ce1ef520077270"
+  },
+  "original_key_preserved": true,
+  "original_key_snapshot": "annotation/terra_review/original_test_provisional_truth.jsonl"
+}

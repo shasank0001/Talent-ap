@@ -1,0 +1,53 @@
+{
+  "question_id": "Q-G3SQO6UW",
+  "agree_with_initial_verdict": false,
+  "final_verdict": "needs_correction",
+  "severity": "major",
+  "reason": "The factual answer is correct, but the price_inr plus discount_inr required-facts pair changes scoring: it penalizes valid discount-only and price-plus-MRP answers. The scorer recognizes discount as satisfying price and MRP only when both fields are required, so the canonical required facts should be price_inr and mrp_inr.",
+  "source_evidence": {
+    "catalogue": {
+      "product_id": "SKU-4W2Z2JDU",
+      "price_inr": 399,
+      "mrp_inr": 999,
+      "discount_inr": 600
+    },
+    "readme": "Section 8.2 says a correct discount_inr fact satisfies both price and MRP required facts.",
+    "scorer": "evaluate.py lines 465–485 checks the discount substitution only if both price_inr and mrp_inr appear in required fields.",
+    "examples": {
+      "discount_only": "Correct discount_inr=600 satisfies both canonical facts, but misses price_inr under the original pair.",
+      "price_and_mrp": "Correct price_inr=399 and mrp_inr=999 satisfy both canonical facts, but miss discount_inr under the original pair."
+    }
+  },
+  "final_annotation": {
+    "question_id": "Q-G3SQO6UW",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-4W2Z2JDU"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-4W2Z2JDU",
+        "field": "price_inr",
+        "value": 399
+      },
+      {
+        "product_id": "SKU-4W2Z2JDU",
+        "field": "mrp_inr",
+        "value": 999
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Rasoiya FluxPlus 12-piece stainless steel container set [SKU-4W2Z2JDU] par Rs600 ka discount hai: MRP Rs999, selling price Rs399.",
+    "notes": "Catalogue lists selling price ₹399 and MRP ₹999, giving a ₹600 discount. Price and MRP are the canonical required pair so the scorer accepts either the pair or a correct discount_inr fact.",
+    "conversation_id": "C-ZZ7BW2RP",
+    "question_text": "rasoiya flux plus steel dabba set pe kitna discount hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  }
+}

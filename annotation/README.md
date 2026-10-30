@@ -46,7 +46,8 @@ records their scope. These edits do not independently establish the action label
 `review_checks.json` contains 19 independently inspected test spot checks, including
 multi-turn constraints; their agreement is reported in `results/test_audit.json`.
 The annotation process does not measure the submitted shopping app's latency or
-tokens and must not supply its metrics. All labels remain provisional/unreviewed.
+tokens and must not supply its metrics. All labels remain provisional; the test
+key has received the source-based AI review described below.
 
 ## Completed run
 
@@ -55,6 +56,21 @@ tokens and must not supply its metrics. All labels remain provisional/unreviewed
 - Test labels: 82 answer, 30 clarify, 38 refuse.
 - Model call session/task IDs and data fingerprints: `results/run.json`.
 - Mechanical validation and spot checks do not give an official test score.
+
+## Terra review applied
+
+All 150 test annotations were reviewed against the original catalogue and policy
+by three Terra subagents. Eleven accepted corrections are applied to
+`results/test_provisional_truth.jsonl`: ten wording/notes corrections and one
+discount required-fact correction. No action labels changed. All eleven corrections
+received a second Terra review; sixteen other records were also cross-reviewed.
+
+The pre-review key is preserved at
+`terra_review/original_test_provisional_truth.jsonl`. Review evidence and validation
+are in `terra_review/REPORT.md`, `terra_review/question_reviews.jsonl`, and
+`terra_review/application.json`. The discount correction requires selling price
+and MRP so the supplied evaluator also accepts a correct discount alone.
+This is an AI review, not official hidden truth or a human evaluation.
 
 To score future assistant predictions against this provisional key, use the supplied
 `evaluate.py` with `--submission <your-predictions.jsonl>` and

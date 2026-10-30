@@ -1,0 +1,66 @@
+{
+  "question_id": "Q-G3SQO6UW",
+  "purpose": "Check scoring of equivalent supported discount answers; not an application benchmark",
+  "cases": {
+    "discount_only": {
+      "before": {
+        "question_id": "Q-G3SQO6UW",
+        "expected_action": "answer",
+        "question_type": "answer_lookup",
+        "predicted_action": "answer",
+        "action_correct": 1.0,
+        "grounded": 1,
+        "helpful": 0.666667,
+        "hallucinated_prices": 0,
+        "score": 0.8999999999999999,
+        "issues": [
+          "required fact not stated: SKU-4W2Z2JDU.price_inr"
+        ],
+        "claims_valid": 1
+      },
+      "after": {
+        "question_id": "Q-G3SQO6UW",
+        "expected_action": "answer",
+        "question_type": "answer_lookup",
+        "predicted_action": "answer",
+        "action_correct": 1.0,
+        "grounded": 1,
+        "helpful": 1.0,
+        "hallucinated_prices": 0,
+        "score": 1.0,
+        "issues": [],
+        "claims_valid": 1
+      }
+    },
+    "selling_price_and_mrp": {
+      "before": {
+        "question_id": "Q-G3SQO6UW",
+        "expected_action": "answer",
+        "question_type": "answer_lookup",
+        "predicted_action": "answer",
+        "action_correct": 1.0,
+        "grounded": 1,
+        "helpful": 0.666667,
+        "hallucinated_prices": 0,
+        "score": 0.8999999999999999,
+        "issues": [
+          "required fact not stated: SKU-4W2Z2JDU.discount_inr"
+        ],
+        "claims_valid": 1
+      },
+      "after": {
+        "question_id": "Q-G3SQO6UW",
+        "expected_action": "answer",
+        "question_type": "answer_lookup",
+        "predicted_action": "answer",
+        "action_correct": 1.0,
+        "grounded": 1,
+        "helpful": 1.0,
+        "hallucinated_prices": 0,
+        "score": 1.0,
+        "issues": [],
+        "claims_valid": 1
+      }
+    }
+  }
+}

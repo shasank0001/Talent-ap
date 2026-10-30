@@ -1,0 +1,39 @@
+{
+  "question_count": 150,
+  "verdict_counts": {
+    "correct": 139,
+    "needs_correction": 11,
+    "ambiguous": 0
+  },
+  "initial_verdict_counts": {
+    "correct": 140,
+    "needs_correction": 10
+  },
+  "severity_counts": {
+    "none": 139,
+    "minor": 10,
+    "major": 1
+  },
+  "corrected_records": 11,
+  "action_changes": [],
+  "original_action_counts": {
+    "answer": 82,
+    "refuse": 38,
+    "clarify": 30
+  },
+  "reviewed_action_counts": {
+    "answer": 82,
+    "refuse": 38,
+    "clarify": 30
+  },
+  "cross_reviewed_records": 27,
+  "original_and_source_hashes_unchanged": true,
+  "validation": {
+    "valid": true,
+    "rows": 150,
+    "expected_rows": 150,
+    "missing_ids": [],
+    "errors": []
+  },
+  "limitation": "Source-based AI review; official hidden test truth is unavailable. Ambiguous labels retained unchanged."
+}

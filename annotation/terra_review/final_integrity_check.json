@@ -1,0 +1,6 @@
+{
+  "rows": 150,
+  "all_required_facts_match_catalogue": true,
+  "unknown_citation_or_unsupported_amount_flags": [],
+  "limitation": "Currency audit checks support among cited products and policies; semantic association and completeness rely on the source-based reviews."
+}

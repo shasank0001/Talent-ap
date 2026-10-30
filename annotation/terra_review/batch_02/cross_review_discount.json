@@ -1,0 +1,51 @@
+[
+  {
+    "question_id": "Q-G3SQO6UW",
+    "agree_with_initial_verdict": false,
+    "final_verdict": "needs_correction",
+    "severity": "major",
+    "reason": "The existing price plus discount requirements are individually valid catalogue facts but do not implement the scorer’s discount equivalence. A correctly cited discount alone fails the price component; a correct selling price plus MRP fails the discount component. Requiring price_inr and mrp_inr enables the documented alternative that a correct discount alone satisfies both, while also accepting price plus MRP. The reference prose remains correct.",
+    "source_evidence": {
+      "catalogue": {
+        "product_id": "SKU-4W2Z2JDU",
+        "price_inr": 399,
+        "mrp_inr": 999,
+        "discount_inr": 600
+      },
+      "readme": "Section 8.2: for a discount question requiring price and MRP, a correct discount_inr fact satisfies both.",
+      "code": "evaluate.py lines 465–485: alternative discount check runs only for price_inr or mrp_inr when both fields are required for that product; no reciprocal substitution applies to a required discount_inr."
+    },
+    "final_annotation": {
+      "question_id": "Q-G3SQO6UW",
+      "expected_action": "answer",
+      "question_type": "answer_lookup",
+      "acceptable_product_ids": [
+        "SKU-4W2Z2JDU"
+      ],
+      "required_facts": [
+        {
+          "product_id": "SKU-4W2Z2JDU",
+          "field": "price_inr",
+          "value": 399
+        },
+        {
+          "product_id": "SKU-4W2Z2JDU",
+          "field": "mrp_inr",
+          "value": 999
+        }
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "reference_answer": "Rasoiya FluxPlus 12-piece stainless steel container set [SKU-4W2Z2JDU] par Rs600 ka discount hai: MRP Rs999, selling price Rs399.",
+      "notes": "One Rasoiya FluxPlus 12-piece stainless-steel storage set matches: SKU-4W2Z2JDU, selling price Rs399 and MRP Rs999, giving a Rs600 discount. Required price and MRP fields activate the evaluator’s discount-equivalence rule.",
+      "conversation_id": "C-ZZ7BW2RP",
+      "question_text": "rasoiya flux plus steel dabba set pe kitna discount hai",
+      "turn": 1,
+      "provenance": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "status": "provisional_unreviewed",
+        "official": false
+      }
+    }
+  }
+]
