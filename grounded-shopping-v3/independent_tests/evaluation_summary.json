@@ -1,0 +1,266 @@
+{
+  "rubric": {
+    "full": 1,
+    "partial": 0.5,
+    "fail": 0,
+    "meaning": "AI/subagent assessment of shopper task completion, not human judgments or mechanical flag counts. Strict availability preference adjudicated separately. Generic clarification gets partial only when an actual ambiguity exists (IT07)."
+  },
+  "configs": {
+    "gemma": {
+      "n_answers": 28,
+      "unique_question_ids": 28,
+      "actions": {
+        "answer": 9,
+        "clarify": 19
+      },
+      "manual_verdicts": {
+        "full": 4,
+        "fail": 21,
+        "partial": 3
+      },
+      "full_completion_percent": 14.29,
+      "weighted_completion_percent": 19.64,
+      "manual_scores_complete": true,
+      "median_ms": 6243.8,
+      "p95_ms": 11685.8,
+      "mean_ms": 6637.8,
+      "total_tokens_in": 366740,
+      "total_tokens_out": 14509,
+      "calls": 155,
+      "model_call_errors": [],
+      "top_level_trace_errors": [],
+      "tool_error_count": 51,
+      "turns_with_tool_errors": 13,
+      "finish_error_count": 5,
+      "budget_exhausted_turns": 16,
+      "complete_true_with_issues": [],
+      "fact_integrity": {
+        "price_claims": 44,
+        "fact_claims": 46,
+        "unknown_cited_ids": 0,
+        "errors": []
+      },
+      "meta": {
+        "version": "3.0",
+        "config": "gemma",
+        "questions_sha256": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+        "source_and_data_sha256": {
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/run.py": "8b309593ecca7bd261efeb42b19101af457cfe380a249c8a3b4e15844bd88c64",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/__init__.py": "aca02c52b8fc9e00a9bccb2c9584f069c218a6e01c11c0d8b82adfe238040720",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/agent.py": "01a76dff4c1c701aaa370c0ddd19acaac4cb8a9ee6f78e815d811e2f012d6bb7",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/catalogue.py": "e7d9eeab35f5c622ee9f0e14933676736b335562c7255a5245ced6e843dfc871",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/model.py": "43bbe0d8309caef3c5722bc871be6297212011c5340aca596ca67fa0ea98dc5b",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/prompts.py": "5dd34cb65ae8055f31a21864ba7b1d2f778def4b338f5539e783b3a0613e7e92",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/schema.py": "0ca2e0619e53c3e2f541855aa3153159c9b8a6d88a81335b55df855ca5bbaab4",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/tools.py": "69621ffb71cf2f5cb2a99b8cea0302847fb5b7b77b93ba58a41aa0cd7d5908c7",
+          "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+          "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+        },
+        "source_changed": false,
+        "n_predictions": 28,
+        "max_rounds": 6,
+        "max_tools": 12,
+        "review": true,
+        "cache": false,
+        "answer_keys_read": false,
+        "wall_seconds": 185.86752581596375,
+        "dependencies": {
+          "langgraph": "1.0.3",
+          "langchain-core": "1.1.0",
+          "pydantic": "2.12.4",
+          "requests": "2.32.5",
+          "rapidfuzz": "3.14.6"
+        }
+      }
+    },
+    "lfm": {
+      "n_answers": 28,
+      "unique_question_ids": 28,
+      "actions": {
+        "clarify": 25,
+        "answer": 3
+      },
+      "manual_verdicts": {
+        "fail": 26,
+        "full": 1,
+        "partial": 1
+      },
+      "full_completion_percent": 3.57,
+      "weighted_completion_percent": 5.36,
+      "manual_scores_complete": true,
+      "median_ms": 8827.9,
+      "p95_ms": 15185.6,
+      "mean_ms": 9566.1,
+      "total_tokens_in": 633341,
+      "total_tokens_out": 24094,
+      "calls": 186,
+      "model_call_errors": [
+        {
+          "question_id": "IT13",
+          "model": "lfm3-1.7b-q8_0",
+          "stage": "decide",
+          "error": "ValueError: Truncated native tool call"
+        }
+      ],
+      "top_level_trace_errors": [],
+      "tool_error_count": 81,
+      "turns_with_tool_errors": 23,
+      "finish_error_count": 0,
+      "budget_exhausted_turns": 25,
+      "complete_true_with_issues": [
+        "IT10"
+      ],
+      "fact_integrity": {
+        "unknown_cited_ids": 0,
+        "price_claims": 12,
+        "fact_claims": 12,
+        "errors": []
+      },
+      "meta": {
+        "version": "3.0",
+        "config": "lfm",
+        "questions_sha256": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+        "source_and_data_sha256": {
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/run.py": "8b309593ecca7bd261efeb42b19101af457cfe380a249c8a3b4e15844bd88c64",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/__init__.py": "aca02c52b8fc9e00a9bccb2c9584f069c218a6e01c11c0d8b82adfe238040720",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/agent.py": "01a76dff4c1c701aaa370c0ddd19acaac4cb8a9ee6f78e815d811e2f012d6bb7",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/catalogue.py": "e7d9eeab35f5c622ee9f0e14933676736b335562c7255a5245ced6e843dfc871",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/model.py": "43bbe0d8309caef3c5722bc871be6297212011c5340aca596ca67fa0ea98dc5b",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/prompts.py": "5dd34cb65ae8055f31a21864ba7b1d2f778def4b338f5539e783b3a0613e7e92",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/schema.py": "0ca2e0619e53c3e2f541855aa3153159c9b8a6d88a81335b55df855ca5bbaab4",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/tools.py": "69621ffb71cf2f5cb2a99b8cea0302847fb5b7b77b93ba58a41aa0cd7d5908c7",
+          "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+          "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+        },
+        "source_changed": false,
+        "n_predictions": 28,
+        "max_rounds": 6,
+        "max_tools": 12,
+        "review": true,
+        "cache": false,
+        "answer_keys_read": false,
+        "wall_seconds": 267.8607678413391,
+        "dependencies": {
+          "langgraph": "1.0.3",
+          "langchain-core": "1.1.0",
+          "pydantic": "2.12.4",
+          "requests": "2.32.5",
+          "rapidfuzz": "3.14.6"
+        }
+      }
+    },
+    "hybrid": {
+      "n_answers": 28,
+      "unique_question_ids": 28,
+      "actions": {
+        "clarify": 23,
+        "answer": 5
+      },
+      "manual_verdicts": {
+        "fail": 25,
+        "full": 2,
+        "partial": 1
+      },
+      "full_completion_percent": 7.14,
+      "weighted_completion_percent": 8.93,
+      "manual_scores_complete": true,
+      "median_ms": 9733.5,
+      "p95_ms": 24283.7,
+      "mean_ms": 10499.6,
+      "total_tokens_in": 515414,
+      "total_tokens_out": 26945,
+      "calls": 186,
+      "model_call_errors": [
+        {
+          "question_id": "IT06",
+          "model": "lfm3-1.7b-q8_0",
+          "stage": "decide",
+          "error": "ValueError: Truncated native tool call"
+        },
+        {
+          "question_id": "IT06",
+          "model": "lfm3-1.7b-q8_0",
+          "stage": "decide",
+          "error": "ValueError: Truncated native tool call"
+        },
+        {
+          "question_id": "IT11",
+          "model": "lfm3-1.7b-q8_0",
+          "stage": "decide",
+          "error": "ValueError: Truncated native tool call"
+        },
+        {
+          "question_id": "IT11",
+          "model": "lfm3-1.7b-q8_0",
+          "stage": "decide",
+          "error": "ValueError: Truncated native tool call"
+        },
+        {
+          "question_id": "IT13",
+          "model": "lfm3-1.7b-q8_0",
+          "stage": "decide",
+          "error": "ValueError: Truncated native tool call"
+        }
+      ],
+      "top_level_trace_errors": [
+        {
+          "question_id": "IT06",
+          "error": "ModelError: ValueError: Truncated native tool call"
+        }
+      ],
+      "tool_error_count": 74,
+      "turns_with_tool_errors": 22,
+      "finish_error_count": 2,
+      "budget_exhausted_turns": 22,
+      "complete_true_with_issues": [
+        "IT13"
+      ],
+      "fact_integrity": {
+        "unknown_cited_ids": 0,
+        "price_claims": 24,
+        "fact_claims": 24,
+        "errors": []
+      },
+      "meta": {
+        "version": "3.0",
+        "config": "hybrid",
+        "questions_sha256": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+        "source_and_data_sha256": {
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/run.py": "8b309593ecca7bd261efeb42b19101af457cfe380a249c8a3b4e15844bd88c64",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/__init__.py": "aca02c52b8fc9e00a9bccb2c9584f069c218a6e01c11c0d8b82adfe238040720",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/agent.py": "01a76dff4c1c701aaa370c0ddd19acaac4cb8a9ee6f78e815d811e2f012d6bb7",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/catalogue.py": "e7d9eeab35f5c622ee9f0e14933676736b335562c7255a5245ced6e843dfc871",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/model.py": "43bbe0d8309caef3c5722bc871be6297212011c5340aca596ca67fa0ea98dc5b",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/prompts.py": "5dd34cb65ae8055f31a21864ba7b1d2f778def4b338f5539e783b3a0613e7e92",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/schema.py": "0ca2e0619e53c3e2f541855aa3153159c9b8a6d88a81335b55df855ca5bbaab4",
+          "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/tools.py": "69621ffb71cf2f5cb2a99b8cea0302847fb5b7b77b93ba58a41aa0cd7d5908c7",
+          "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+          "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+        },
+        "source_changed": false,
+        "n_predictions": 28,
+        "max_rounds": 6,
+        "max_tools": 12,
+        "review": true,
+        "cache": false,
+        "answer_keys_read": false,
+        "wall_seconds": 293.9984133243561,
+        "dependencies": {
+          "langgraph": "1.0.3",
+          "langchain-core": "1.1.0",
+          "pydantic": "2.12.4",
+          "requests": "2.32.5",
+          "rapidfuzz": "3.14.6"
+        }
+      }
+    }
+  },
+  "frozen_artifacts_unchanged": true,
+  "review_provenance": {
+    "reviewer": "independent AI subagent",
+    "method": "manual semantic inspection of recorded answers and traces",
+    "human_judgments": false,
+    "human_validated": false,
+    "reference_adjudication_scope": "IT19 triply-stainless adjudication is applied to manual verdicts; frozen expectations and raw mechanical flags remain unchanged."
+  }
+}

@@ -1,0 +1,29 @@
+question_id,conversation_id,turn,question_text
+IT01,C01,1,"Hostel ke liye kettle chahiye, kam se kam 1.5 litre, automatic band ho aur plastic ki na ho. Budget maximum 1000 rupees."
+IT02,C01,2,Unhi mein se 2 saal ki warranty wala dikhao. Delivery ka charge bhi batana.
+IT03,C02,1,"Need a power bank, 20,000 mAh or more, at least 18 W output. Keep it at or below ₹1,500."
+IT04,C02,2,"Actually make that at least 22.5 watts, and anything except green."
+IT05,C03,1,"A water-resistant backpack for my 17-inch laptop, between 25 and 35 litres, up to Rs 1500. Only things I can order now, please."
+IT06,C03,2,"Sorry, my laptop is 15.6 inches. Same budget and other requirements."
+IT07,C04,1,Can you compare the Voltura ZenFit 700 kettle with the Voltura VegaPlus kettle?
+IT08,C04,2,"The white ZenFit and grey VegaPlus. Which is bigger, and what is the price difference?"
+IT09,C04,3,"Okay, does that bigger one have temperature control for green tea?"
+IT10,C05,1,"Sensitive skin ke liye SPF 50 ya usse zyada sunscreen, 500 tak. Koi options?"
+IT11,C05,2,Seal khol ke try kar liya toh wapas ho jayega? Aur galat item aa gaya toh?
+IT12,C06,1,"Show wireless earbuds with noise cancellation and at least 30 hours of battery, no more than 2000."
+IT13,C06,2,"If I break the hygiene seal but one earbud never works, am I stuck with it?"
+IT14,C07,1,"Do you have cotton ankle socks, pack of three, under ₹300?"
+IT15,C08,1,"Yoga mat chahiye, 8 mm se patli nahi, PVC bilkul nahi. 800 ke andar mil jayegi?"
+IT16,C08,2,Pink aur blue mat dikhana. Carry strap bhi hona chahiye.
+IT17,C09,1,"Mummy ke liye XL cotton kurti, blend nahi aur sleeveless bhi nahi. Maximum 700."
+IT18,C09,2,Machine wash wali hi chahiye. Size galat nikla toh exchange kaise hoga?
+IT19,C10,1,"Need an induction-friendly stainless steel frying pan, at least 26 cm, for a thousand or less."
+IT20,C10,2,"Non-stick aluminium is okay then. Keep the size, induction requirement and budget. A lid is a must."
+IT21,C11,1,My cart is exactly ₹499. Will shipping be free or ₹49?
+IT22,C11,2,"Aur ₹10,000 ka order COD par le sakta hoon? Koi extra fee?"
+IT23,C11,3,"If I pay cash and return it, do you put the refund back on my card? How long?"
+IT24,C12,1,I used my Mistique VistaNeo beard trimmer once and don’t like the shave. Can I return it?
+IT25,C12,2,"It stopped working after I dropped it in water. It has a warranty, right?"
+IT26,C12,3,Can you give me the nearest service centre address in Pune?
+IT27,C13,1,Trailnest EmberTrek navy running shoes are out of stock. Can I reserve UK 8 and pay now?
+IT28,C13,2,"Alright, show another navy running shoe for men in UK 8, within ₹2000."

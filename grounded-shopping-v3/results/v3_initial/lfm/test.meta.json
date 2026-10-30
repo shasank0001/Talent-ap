@@ -1,0 +1,32 @@
+{
+  "version": "3.0",
+  "config": "lfm",
+  "questions_sha256": "07741690f52595e55d8f2d43d3c526367180f5de67ab64675805874ea5216078",
+  "source_and_data_sha256": {
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/run.py": "8b309593ecca7bd261efeb42b19101af457cfe380a249c8a3b4e15844bd88c64",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/__init__.py": "aca02c52b8fc9e00a9bccb2c9584f069c218a6e01c11c0d8b82adfe238040720",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/agent.py": "01a76dff4c1c701aaa370c0ddd19acaac4cb8a9ee6f78e815d811e2f012d6bb7",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/catalogue.py": "e7d9eeab35f5c622ee9f0e14933676736b335562c7255a5245ced6e843dfc871",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/model.py": "43bbe0d8309caef3c5722bc871be6297212011c5340aca596ca67fa0ea98dc5b",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/prompts.py": "5dd34cb65ae8055f31a21864ba7b1d2f778def4b338f5539e783b3a0613e7e92",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/schema.py": "0ca2e0619e53c3e2f541855aa3153159c9b8a6d88a81335b55df855ca5bbaab4",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/tools.py": "69621ffb71cf2f5cb2a99b8cea0302847fb5b7b77b93ba58a41aa0cd7d5908c7",
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+  },
+  "source_changed": false,
+  "n_predictions": 150,
+  "max_rounds": 6,
+  "max_tools": 12,
+  "review": true,
+  "cache": false,
+  "answer_keys_read": false,
+  "wall_seconds": 908.3773844242096,
+  "dependencies": {
+    "langgraph": "1.0.3",
+    "langchain-core": "1.1.0",
+    "pydantic": "2.12.4",
+    "requests": "2.32.5",
+    "rapidfuzz": "3.14.6"
+  }
+}

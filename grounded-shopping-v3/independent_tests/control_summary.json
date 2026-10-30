@@ -1,0 +1,133 @@
+{
+  "review_provenance": {
+    "reviewer": "independent AI/subagent",
+    "method": "offline source-based review of all28 answers, traces, fixed catalogue/policy and frozen expectations",
+    "human_judgments": false,
+    "human_validated": false
+  },
+  "rubric": {
+    "full": 1,
+    "partial": 0.5,
+    "fail": 0,
+    "same_rubric_as_original_v3": true,
+    "adjudications": "Existing reference_adjudications.json applies; IT19 triply stainless accepted as subtype. Original expectations and original84 scores unchanged.",
+    "availability_note": "IT12 earns partial because core product criteria are correct but one recommendation is out of stock; control omits its stock label, V3 labels it. Neither claims it is in stock."
+  },
+  "n_predictions": 28,
+  "manual_verdicts": {
+    "fail": 20,
+    "partial": 3,
+    "full": 5
+  },
+  "full_completion_percent": 17.86,
+  "weighted_completion_percent": 23.21,
+  "relative_to_v3_gemma": {
+    "control_win": [
+      "IT14",
+      "IT18",
+      "IT21",
+      "IT22",
+      "IT23",
+      "IT24"
+    ],
+    "v3_win": [
+      "IT01",
+      "IT03",
+      "IT10",
+      "IT15",
+      "IT19"
+    ],
+    "tie": [
+      "IT02",
+      "IT04",
+      "IT05",
+      "IT06",
+      "IT07",
+      "IT08",
+      "IT09",
+      "IT11",
+      "IT12",
+      "IT13",
+      "IT16",
+      "IT17",
+      "IT20",
+      "IT25",
+      "IT26",
+      "IT27",
+      "IT28"
+    ]
+  },
+  "actions": {
+    "clarify": 7,
+    "refuse": 10,
+    "answer": 11
+  },
+  "median_ms": 2842.8,
+  "p95_ms": 6429.7,
+  "mean_ms": 3173.7,
+  "tokens_in": 63932,
+  "tokens_out": 9888,
+  "calls": 36,
+  "call_errors": [],
+  "non_stop_calls": [],
+  "trace_reasons": {
+    "interpretation_uncertain": 7,
+    "policy_gap": 1,
+    "matching_options": 5,
+    "no_matching_product": 8,
+    "comparison_target_missing": 1,
+    "policy_quoted_verbatim": 5,
+    "unique_or_shared_answer": 1
+  },
+  "fact_integrity": {
+    "unknown_cited_ids": 0,
+    "price_claims": 20,
+    "fact_claims": 26,
+    "errors": []
+  },
+  "meta": {
+    "model": "gemma4-e2b-q4_0",
+    "base_url": "http://127.0.0.1:8091/v1",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_tokens": 700,
+    "questions": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/independent_tests/questions.csv",
+    "questions_sha256": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+    "source_sha256": {
+      "shopping/__init__.py": "79c19793c59dbf0072f703827f3dcf28e4d0d8c1efed293463041d64c64673d8",
+      "shopping/catalogue.py": "018a2dd28ae4cf782cb824cab0b452a7bbf8c6875c662107f21205e51f7bf9cd",
+      "shopping/config.py": "9b953c891d622ea55fc36b24a268dc2f636b36d21a8c3dc08a5919d57c920c2e",
+      "shopping/context.py": "7815e15147159cd9cf5057661f9aa1512cfb4dc280bd60d024610e26d7daebd7",
+      "shopping/engine.py": "03952d6f1dd9d829d4e63da58017ee7638328abd300e273f8922d5d2350df659",
+      "shopping/interpretation.py": "d3ea8c270a4b2fcec2060c9dda5b9eadcbb4080deb023b9bdf540c7011d519c6",
+      "shopping/llm.py": "458ab28a742034a811908f33ffa48f65f89f7bc5249853dcc6eea74b4c29ec0c",
+      "shopping/normalization.py": "ee39db0477efa094277b44768553525f9b112dfc6a4e74a3e7912044ca12d505",
+      "shopping/prompts.py": "5f5d03bffdf08d59334f3dfaacc3856277dac9d5a7044cc39962b4ea9ee1c671",
+      "shopping/schema.py": "3be4b163cef9ba08f3df7d72e440cca7f93c545a1275c2b3bac96e28ba2d4424",
+      "run.py": "5e883e68dccb2170c2a788f938b33d4ac72890d97f40ff525a8799f1c38b9423"
+    },
+    "answer_keys_read_by_app": false,
+    "cache_enabled": false,
+    "n_predictions": 28,
+    "parser_version": "2.1",
+    "max_semantic_repairs": 1,
+    "source_changed_during_run": false
+  },
+  "input_artifact_hashes": {
+    "gemma.jsonl": "e395218785502360ce2fa7816f72e03df8f2183b0105bcb5def16817f01d5433",
+    "gemma_traces.jsonl": "4dfb1a899b5ac7f08bb4fe51a14491abb221aaa1a109941d10c0006d35613a25",
+    "gemma.meta.json": "2fca28f80b399925b3e712996b7f0de28d3128cf32a3c6abb5e1f15450c88b53"
+  },
+  "protected_original_hashes": {
+    "questions.csv": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+    "expectations.jsonl": "0854e491d64a02f5b3ca4101c05bc30b6e93e1cf9e1993e51059e204a3201bf4",
+    "manual_scores.jsonl": "acd4967eb2679b7928a65e521a0f8eab12a757433a1386334dd369ffd4a5f696",
+    "manual_scores.csv": "f65addccf16facdf0f1b3700b0bef32567ece4b513001e4d7d3ccddee2295259"
+  },
+  "comparison_limits": [
+    "28 deliberately varied independent messages in13conversations; AI completion rubric differs from supplied official metric.",
+    "Same Gemma endpoint/model label, temperature0 and seed42; V2.1 max_tokens700 vs V3 max_tokens900, different orchestration/prompts/repair semantics; not a controlled single-change experiment.",
+    "Conversation state depends on each version own earlier outputs; differences can propagate.",
+    "No baseline historical benchmark score is assumed to generalize to these independent cases."
+  ]
+}

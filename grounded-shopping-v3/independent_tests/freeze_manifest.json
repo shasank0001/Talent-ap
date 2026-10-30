@@ -1,0 +1,13 @@
+{
+  "frozen_before_inference": true,
+  "question_count": 28,
+  "conversation_count": 13,
+  "sources": {
+    "catalogue.csv": "3e1b5532f7cdeeb3bc8fdceb29a8e4eea23e01b3b85e07aa867bda5adfa2943a",
+    "policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+  },
+  "artifacts": {
+    "questions.csv": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+    "expectations.jsonl": "0854e491d64a02f5b3ca4101c05bc30b6e93e1cf9e1993e51059e204a3201bf4"
+  }
+}

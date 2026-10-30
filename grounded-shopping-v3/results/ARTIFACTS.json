@@ -1,0 +1,7 @@
+{
+  "archive": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v3_experiment.zip",
+  "sha256": "27e4087a54ec4102606fe1ab4952f588f441605026133df88c0ddacc1d7ccb78",
+  "size_bytes": 1387363,
+  "contents": "V3 code, tests, docs, all frozen evaluation artifacts and independent/control reviews. Excludes caches, model weights, duplicate archives and development smoke artifacts. Data/model locations are external as documented.",
+  "status": "experimental_not_promoted"
+}

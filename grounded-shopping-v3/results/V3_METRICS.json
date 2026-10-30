@@ -1,0 +1,221 @@
+[
+  {
+    "config": "gemma",
+    "split": "dev",
+    "n": 40,
+    "score": 0.1825,
+    "exact_actions": 11,
+    "full_credit": 4,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 5070.58,
+      "p50": 4775.52,
+      "p95": 7533.86,
+      "max": 8082.9
+    },
+    "tokens": {
+      "mean_in": 10272.3,
+      "mean_out": 410.65,
+      "total_in": 410892,
+      "total_out": 16426
+    },
+    "calls_per_question": 5.8,
+    "calls_by_stage": {
+      "understand": 40,
+      "decide": 144,
+      "review": 48
+    },
+    "call_errors": 0,
+    "turn_errors": 0,
+    "budget_exhausted": 32,
+    "completion_reviews_rejected": 43,
+    "failure_stages": {
+      "agent budget exhausted": 32,
+      "completion review/correction": 3,
+      "understanding/tool selection/candidate coverage": 1
+    }
+  },
+  {
+    "config": "gemma",
+    "split": "test",
+    "n": 150,
+    "score": 0.2324,
+    "exact_actions": 48,
+    "full_credit": 21,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 5166.08,
+      "p50": 4874.85,
+      "p95": 8273.38,
+      "max": 9907.67
+    },
+    "tokens": {
+      "mean_in": 10795.11,
+      "mean_out": 418.02,
+      "total_in": 1619267,
+      "total_out": 62703
+    },
+    "calls_per_question": 5.846666666666667,
+    "calls_by_stage": {
+      "understand": 150,
+      "decide": 559,
+      "review": 168
+    },
+    "call_errors": 5,
+    "turn_errors": 1,
+    "budget_exhausted": 111,
+    "completion_reviews_rejected": 144,
+    "failure_stages": {
+      "agent budget exhausted": 110,
+      "completion review/correction": 8,
+      "understanding/tool selection/candidate coverage": 10,
+      "model/API/schema error": 1
+    }
+  },
+  {
+    "config": "lfm",
+    "split": "dev",
+    "n": 40,
+    "score": 0.2965,
+    "exact_actions": 11,
+    "full_credit": 3,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 5589.55,
+      "p50": 5077.96,
+      "p95": 13330.01,
+      "max": 21135.6
+    },
+    "tokens": {
+      "mean_in": 13123.17,
+      "mean_out": 527.25,
+      "total_in": 524927,
+      "total_out": 21090
+    },
+    "calls_per_question": 5.725,
+    "calls_by_stage": {
+      "understand": 40,
+      "decide": 144,
+      "review": 45
+    },
+    "call_errors": 2,
+    "turn_errors": 0,
+    "budget_exhausted": 24,
+    "completion_reviews_rejected": 29,
+    "failure_stages": {
+      "understanding/tool selection/candidate coverage": 12,
+      "agent budget exhausted": 24,
+      "completion review/correction": 1
+    }
+  },
+  {
+    "config": "lfm",
+    "split": "test",
+    "n": 150,
+    "score": 0.2481,
+    "exact_actions": 42,
+    "full_credit": 11,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 6055.54,
+      "p50": 5775.33,
+      "p95": 12005.86,
+      "max": 28639.22
+    },
+    "tokens": {
+      "mean_in": 14705.03,
+      "mean_out": 557.19,
+      "total_in": 2205755,
+      "total_out": 83579
+    },
+    "calls_per_question": 6.053333333333334,
+    "calls_by_stage": {
+      "understand": 150,
+      "decide": 591,
+      "review": 167
+    },
+    "call_errors": 9,
+    "turn_errors": 1,
+    "budget_exhausted": 99,
+    "completion_reviews_rejected": 117,
+    "failure_stages": {
+      "agent budget exhausted": 99,
+      "completion review/correction": 11,
+      "understanding/tool selection/candidate coverage": 28,
+      "model/API/schema error": 1
+    }
+  },
+  {
+    "config": "hybrid",
+    "split": "dev",
+    "n": 40,
+    "score": 0.369062,
+    "exact_actions": 15,
+    "full_credit": 5,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 5995.71,
+      "p50": 5796.06,
+      "p95": 11778.59,
+      "max": 15268.05
+    },
+    "tokens": {
+      "mean_in": 11871.35,
+      "mean_out": 518.58,
+      "total_in": 474854,
+      "total_out": 20743
+    },
+    "calls_per_question": 6.05,
+    "calls_by_stage": {
+      "understand": 40,
+      "decide": 140,
+      "review": 62
+    },
+    "call_errors": 0,
+    "turn_errors": 0,
+    "budget_exhausted": 21,
+    "completion_reviews_rejected": 43,
+    "failure_stages": {
+      "understanding/tool selection/candidate coverage": 9,
+      "agent budget exhausted": 21,
+      "completion review/correction": 5
+    }
+  },
+  {
+    "config": "hybrid",
+    "split": "test",
+    "n": 150,
+    "score": 0.299358,
+    "exact_actions": 50,
+    "full_credit": 17,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 6137.64,
+      "p50": 6171.78,
+      "p95": 10021.2,
+      "max": 16669.03
+    },
+    "tokens": {
+      "mean_in": 12503.32,
+      "mean_out": 533.42,
+      "total_in": 1875498,
+      "total_out": 80013
+    },
+    "calls_per_question": 6.04,
+    "calls_by_stage": {
+      "understand": 150,
+      "decide": 552,
+      "review": 204
+    },
+    "call_errors": 0,
+    "turn_errors": 0,
+    "budget_exhausted": 92,
+    "completion_reviews_rejected": 146,
+    "failure_stages": {
+      "agent budget exhausted": 92,
+      "understanding/tool selection/candidate coverage": 31,
+      "completion review/correction": 9,
+      "policy support or relevance": 1
+    }
+  }
+]

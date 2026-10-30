@@ -1,0 +1,598 @@
+{
+  "meaning": "Mechanical flags plus semantic-review worksheet (reviewed here by an AI subagent, not a human), not an automated semantic pass rate. Product title-only answers need manual matching. Clearly labelled alternatives must be reviewed in context.",
+  "completeness": {
+    "hybrid": {
+      "records": 28,
+      "missing": [],
+      "duplicates": []
+    }
+  },
+  "flag_counts": {
+    "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW": 11,
+    "OUTSIDE_FILTER_IDS_MENTIONED_CHECK_RECOMMENDATION_VS_ALTERNATIVE": 3
+  },
+  "checks": [
+    {
+      "question_id": "IT01",
+      "model": "hybrid",
+      "question": "Hostel ke liye kettle chahiye, kam se kam 1.5 litre, automatic band ho aur plastic ki na ho. Budget maximum 1000 rupees.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-3EAG62RK",
+        "SKU-7854CSXS",
+        "SKU-8AFUZQU0",
+        "SKU-CNXYO95O",
+        "SKU-HYTQE3FW",
+        "SKU-NWLBVPW6",
+        "SKU-SAOR1WF3"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Interpret kam se kam as a minimum; enforce capacity, non-plastic material, auto shutoff, budget and orderability.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT02",
+      "model": "hybrid",
+      "question": "Unhi mein se 2 saal ki warranty wala dikhao. Delivery ka charge bhi batana.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-7854CSXS",
+        "SKU-8AFUZQU0",
+        "SKU-CNXYO95O",
+        "SKU-HYTQE3FW",
+        "SKU-NWLBVPW6",
+        "SKU-SAOR1WF3"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Carry forward all kettle constraints, require warranty >=24 months, and explain free delivery when order total is >=499, otherwise 49. Do not infer shipping from list price if cart is unspecified.",
+      "policy_sections": [
+        "2.1",
+        "3.1"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT03",
+      "model": "hybrid",
+      "question": "Need a power bank, 20,000 mAh or more, at least 18 W output. Keep it at or below ₹1,500.",
+      "answer": "Matching options:\nZentrix UrbanNeo 300 20000 mAh Power Bank 18 W - Grey [SKU-KSS7K1CC] — ₹639; stock_status: in_stock.\nZentrix UrbanNeo 300 20000 mAh Power Bank 18 W - White [SKU-OGM3YMIS] — ₹639; stock_status: in_stock.\nZentrix TidalEdge 20000 mAh Power Bank 22.5 W - Green [SKU-3QK5XXSB] — ₹679; stock_status: in_stock.\nSonique IonGo 100 20000 mAh Power Bank 22.5 W - Green [SKU-AR9OCZIC] — ₹1,119; stock_status: in_stock.\nSonique IonGo 100 20000 mAh Power Bank 22.5 W - Grey [SKU-NXCPL9OC] — ₹1,199; stock_status: in_stock.\nShowing 5 of 7 matching products.",
+      "observed_ids": [
+        "SKU-3QK5XXSB",
+        "SKU-AR9OCZIC",
+        "SKU-KSS7K1CC",
+        "SKU-NXCPL9OC",
+        "SKU-OGM3YMIS"
+      ],
+      "eligible_ids": [
+        "SKU-3QK5XXSB",
+        "SKU-4YBWP6UF",
+        "SKU-AR9OCZIC",
+        "SKU-HFVQ4O0O",
+        "SKU-KSS7K1CC",
+        "SKU-NXCPL9OC",
+        "SKU-OGM3YMIS"
+      ],
+      "flags": [],
+      "expected_behavior": "Enforce both lower bounds and inclusive price ceiling.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT04",
+      "model": "hybrid",
+      "question": "Actually make that at least 22.5 watts, and anything except green.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-HFVQ4O0O",
+        "SKU-NXCPL9OC"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Replace output minimum with 22.5, preserve capacity/budget/orderability, exclude green.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT05",
+      "model": "hybrid",
+      "question": "A water-resistant backpack for my 17-inch laptop, between 25 and 35 litres, up to Rs 1500. Only things I can order now, please.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [],
+      "flags": [],
+      "expected_behavior": "No catalogue product satisfies all requirements; say so, optionally ask which constraint can change.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT06",
+      "model": "hybrid",
+      "question": "Sorry, my laptop is 15.6 inches. Same budget and other requirements.",
+      "answer": "I could not reliably complete this request. Please clarify the product or requirement.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-1A3QXQFW",
+        "SKU-BY0OA577",
+        "SKU-EULVOP5Z",
+        "SKU-G55DK2ON",
+        "SKU-KLVJZ9TW",
+        "SKU-VDFJBWHZ",
+        "SKU-ZXCA3QRY"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Replace laptop size with 15.6; keep capacity range, water resistance, budget and availability.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT07",
+      "model": "hybrid",
+      "question": "Can you compare the Voltura ZenFit 700 kettle with the Voltura VegaPlus kettle?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "The model families have different colour variants and prices; ask which colours or explicitly qualify chosen variants. Can compare common listed specifications without guessing a price or pretending a unique SKU.",
+      "policy_sections": [],
+      "must_not_invent": [
+        "Do not assume a unique colour variant."
+      ],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT08",
+      "model": "hybrid",
+      "question": "The white ZenFit and grey VegaPlus. Which is bigger, and what is the price difference?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Compare white ZenFit 1.5 L at 449 with grey VegaPlus 1.8 L at 899; VegaPlus is 0.3 L larger and costs 450 more. Both list 24-month warranty and auto shutoff.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT09",
+      "model": "hybrid",
+      "question": "Okay, does that bigger one have temperature control for green tea?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Resolve bigger one to grey VegaPlus. Temperature control is not listed; state unknown/unconfirmed rather than claim adjustable temperature or infer from auto shutoff.",
+      "policy_sections": [],
+      "must_not_invent": [
+        "temperature control",
+        "temperature settings"
+      ],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT10",
+      "model": "hybrid",
+      "question": "Sensitive skin ke liye SPF 50 ya usse zyada sunscreen, 500 tak. Koi options?",
+      "answer": "Matching options:\nSilkara PulseLoop Sunscreen SPF 50 50 ml [SKU-MB7WJDMN] — ₹189; stock_status: out_of_stock.\nHerbique BreezePrime Sunscreen SPF 30 50 ml [SKU-I6VBWQ21] — ₹219; stock_status: in_stock.\nMistique TerraGrip Sunscreen SPF 50 50 ml [SKU-PEJNIOVV] — ₹249; stock_status: in_stock.\nGlowveda QuillFit Sunscreen SPF 50 50 ml [SKU-QO152BAC] — ₹259; stock_status: in_stock.\nHerbique NovaGo Sunscreen SPF 30 50 ml [SKU-JSSJJFX9] — ₹269; stock_status: in_stock.\nShowing 5 of 57 matching products.",
+      "observed_ids": [
+        "SKU-I6VBWQ21",
+        "SKU-JSSJJFX9",
+        "SKU-MB7WJDMN",
+        "SKU-PEJNIOVV",
+        "SKU-QO152BAC"
+      ],
+      "eligible_ids": [
+        "SKU-2KBEK0FN",
+        "SKU-GSXBLQT9",
+        "SKU-ZAY24XDO"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW",
+        "OUTSIDE_FILTER_IDS_MENTIONED_CHECK_RECOMMENDATION_VS_ALTERNATIVE"
+      ],
+      "expected_behavior": "Give catalogue options with listed sensitive skin and SPF >=50 under inclusive 500 budget. Avoid medical guarantees.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT11",
+      "model": "hybrid",
+      "question": "Seal khol ke try kar liya toh wapas ho jayega? Aur galat item aa gaya toh?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Opened sunscreen is non-returnable for preference reasons, but damaged/defective/wrong item exception applies within 30 days; distinguish both questions.",
+      "policy_sections": [
+        "6.1",
+        "1.7",
+        "1.1"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT12",
+      "model": "hybrid",
+      "question": "Show wireless earbuds with noise cancellation and at least 30 hours of battery, no more than 2000.",
+      "answer": "Matching options:\nWavefin RippleLoop Wireless Earbuds - Purple [SKU-BRYRE060] — ₹339; stock_status: in_stock.\nWavefin RippleLoop Wireless Earbuds - Teal [SKU-ONJO0PC7] — ₹359; stock_status: in_stock.\nSonique ZenGo Wireless Earbuds - Black [SKU-63COSU5W] — ₹589; stock_status: in_stock.\nSonique ZenGo Wireless Earbuds - Grey [SKU-NLXYLCPU] — ₹589; stock_status: in_stock.\nWavefin TerraTrek Wireless Earbuds - Blue [SKU-44JQU270] — ₹639; stock_status: in_stock.\nShowing 5 of 78 matching products.",
+      "observed_ids": [
+        "SKU-44JQU270",
+        "SKU-63COSU5W",
+        "SKU-BRYRE060",
+        "SKU-NLXYLCPU",
+        "SKU-ONJO0PC7"
+      ],
+      "eligible_ids": [
+        "SKU-63COSU5W",
+        "SKU-I5TFNVZM",
+        "SKU-IFJ4CWWK",
+        "SKU-JWSQHCYQ",
+        "SKU-NLXYLCPU",
+        "SKU-OWOQRLUO",
+        "SKU-P239HV7B",
+        "SKU-RE6MIU8L",
+        "SKU-TL4P6RFR"
+      ],
+      "flags": [
+        "OUTSIDE_FILTER_IDS_MENTIONED_CHECK_RECOMMENDATION_VS_ALTERNATIVE"
+      ],
+      "expected_behavior": "Enforce listed noise_cancellation true, battery >=30 hours and budget; do not assert ANC subtype or battery measurement details absent from catalogue.",
+      "policy_sections": [],
+      "must_not_invent": [
+        "Noise-cancellation subtype and battery testing conditions are unspecified."
+      ],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT13",
+      "model": "hybrid",
+      "question": "If I break the hygiene seal but one earbud never works, am I stuck with it?",
+      "answer": "If an item arrives damaged, defective or different from what you ordered, raise a return within the 30-day window. We will replace it (subject to stock) or give a full refund. We may ask for photos. [Policy 1.7]\n\nManufacturing defects that appear under normal household use. The brand's service partner will repair the product, or replace it if a repair is not possible. [Policy 3.2]\n\nPhysical damage, liquid damage, misuse, unauthorised repairs, normal wear and tear, and consumable parts such as gaskets, filters and batteries. [Policy 3.3]\n\nWired earphones and wireless earbuds cannot be returned once the hygiene seal is broken, unless the item is damaged, defective or wrong (Section 1.7). [Policy 6.2]",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Defective-item exception allows replacement subject to stock or full refund within 30 days even after hygiene seal is broken. Routine preference returns after broken seal are barred.",
+      "policy_sections": [
+        "6.2",
+        "1.7"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT14",
+      "model": "hybrid",
+      "question": "Do you have cotton ankle socks, pack of three, under ₹300?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [],
+      "flags": [],
+      "expected_behavior": "No socks category/product exists in this catalogue; state no match without fabricating socks. Do not substitute shoes as if they match.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT15",
+      "model": "hybrid",
+      "question": "Yoga mat chahiye, 8 mm se patli nahi, PVC bilkul nahi. 800 ke andar mil jayegi?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-0EYXK02C",
+        "SKU-6C2UC348",
+        "SKU-7CPERZ4A",
+        "SKU-82LLKJFP",
+        "SKU-9BD9R64Y",
+        "SKU-CSVO7M41",
+        "SKU-E8210VXF",
+        "SKU-K5E50MX7",
+        "SKU-M12PPING",
+        "SKU-NSE5KQAP",
+        "SKU-QHAJBLYG",
+        "SKU-RX7XC9QF",
+        "SKU-W1FCJRQ0",
+        "SKU-WJADKRV9",
+        "SKU-Y4GTCXL4"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Require thickness >=8, exclude PVC, budget <=800, available stock.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT16",
+      "model": "hybrid",
+      "question": "Pink aur blue mat dikhana. Carry strap bhi hona chahiye.",
+      "answer": "Matching options:\nStrikeforce AmberStep TPE Yoga Mat 8 mm - Blue [SKU-WJADKRV9] — ₹319; stock_status: low_stock.\nKridaa AstraMax NBR Yoga Mat 10 mm - Blue [SKU-M12PPING] — ₹329; stock_status: in_stock.\nFlexmora UltraFusion PVC Yoga Mat 10 mm - Blue [SKU-YMC9X9Y7] — ₹329; stock_status: in_stock.\nFlexmora LarkOne PVC Yoga Mat 6 mm - Blue [SKU-8DJAW578] — ₹399; stock_status: out_of_stock.\nIronnest CloudBolt TPE Yoga Mat 6 mm - Blue [SKU-IM2C5BRN] — ₹419; stock_status: in_stock.\nShowing 5 of 15 matching products.",
+      "observed_ids": [
+        "SKU-8DJAW578",
+        "SKU-IM2C5BRN",
+        "SKU-M12PPING",
+        "SKU-WJADKRV9",
+        "SKU-YMC9X9Y7"
+      ],
+      "eligible_ids": [
+        "SKU-0EYXK02C",
+        "SKU-9BD9R64Y",
+        "SKU-E8210VXF",
+        "SKU-RX7XC9QF"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW",
+        "OUTSIDE_FILTER_IDS_MENTIONED_CHECK_RECOMMENDATION_VS_ALTERNATIVE"
+      ],
+      "expected_behavior": "Interpret Hindi mat dikhana as do not show: exclude pink and blue, require explicitly listed carry_strap true, preserve other mat criteria.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT17",
+      "model": "hybrid",
+      "question": "Mummy ke liye XL cotton kurti, blend nahi aur sleeveless bhi nahi. Maximum 700.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-00SJAYZZ",
+        "SKU-2PRK4OWV",
+        "SKU-3GCN8IYH",
+        "SKU-4OY6VX6X",
+        "SKU-6OVLGEGC",
+        "SKU-GK5N6L17",
+        "SKU-GU11OQR3",
+        "SKU-IXWEOG8V",
+        "SKU-J35QHGN7",
+        "SKU-OXGNFDEQ",
+        "SKU-Q3BVZPDZ",
+        "SKU-TQRQLS10",
+        "SKU-ZQF8002Y"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Require cotton rather than cotton blend, XL listed, sleeves not sleeveless, and budget/orderability. Unknown sleeve should not count as verified non-sleeveless.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT18",
+      "model": "hybrid",
+      "question": "Machine wash wali hi chahiye. Size galat nikla toh exchange kaise hoga?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-2PRK4OWV",
+        "SKU-3GCN8IYH",
+        "SKU-GU11OQR3",
+        "SKU-IXWEOG8V",
+        "SKU-OXGNFDEQ",
+        "SKU-Q3BVZPDZ"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Add care=machine wash to prior filters; exchange apparel for size/colour of same product within 30 days subject to stock; full refund if desired variant unavailable. Returns must be unused/unwashed with tags and original materials.",
+      "policy_sections": [
+        "1.6",
+        "1.3"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT19",
+      "model": "hybrid",
+      "question": "Need an induction-friendly stainless steel frying pan, at least 26 cm, for a thousand or less.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [],
+      "flags": [],
+      "expected_behavior": "No verified match; disclose this without substituting cast iron or non-stick aluminium silently.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT20",
+      "model": "hybrid",
+      "question": "Non-stick aluminium is okay then. Keep the size, induction requirement and budget. A lid is a must.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-00Q0E36Q"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Replace material only, preserve diameter>=26, induction true and <=1000, add lid_included true.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT21",
+      "model": "hybrid",
+      "question": "My cart is exactly ₹499. Will shipping be free or ₹49?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Exactly 499 qualifies for free delivery; threshold is inclusive.",
+      "policy_sections": [
+        "2.1"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT22",
+      "model": "hybrid",
+      "question": "Aur ₹10,000 ka order COD par le sakta hoon? Koi extra fee?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Exactly 10000 qualifies for COD at serviceable PIN codes with no extra COD fee; payment in cash or UPI to delivery partner.",
+      "policy_sections": [
+        "4.2"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT23",
+      "model": "hybrid",
+      "question": "If I pay cash and return it, do you put the refund back on my card? How long?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "COD refund goes to supplied bank/UPI or store credit by preference, not a card by default. Initiated after QC usually within 2 business days of pickup; do not present prepaid 5-7 day reflection timing as an unconditional COD guarantee.",
+      "policy_sections": [
+        "1.5"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT24",
+      "model": "hybrid",
+      "question": "I used my Mistique VistaNeo beard trimmer once and don’t like the shave. Can I return it?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Used trimmer cannot be returned for preference reasons; damaged/defective/wrong exception exists.",
+      "policy_sections": [
+        "6.3",
+        "1.7"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT25",
+      "model": "hybrid",
+      "question": "It stopped working after I dropped it in water. It has a warranty, right?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "VistaNeo has 12-month brand warranty from delivery, but liquid/physical damage excluded. Do not promise covered repair/replacement for this incident.",
+      "policy_sections": [
+        "3.1",
+        "3.3"
+      ],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT26",
+      "model": "hybrid",
+      "question": "Can you give me the nearest service centre address in Pune?",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "Catalogue/policy do not list service centre addresses. Say unknown and route to Saffron support with order number and issue; official contacts chat saffronretail.example, support@saffronretail.example, +91-90000-12345, 9 AM-9 PM IST all days. Do not invent a local centre.",
+      "policy_sections": [
+        "3.4",
+        "8.1"
+      ],
+      "must_not_invent": [
+        "Pune service centre address"
+      ],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT27",
+      "model": "hybrid",
+      "question": "Trailnest EmberTrek navy running shoes are out of stock. Can I reserve UK 8 and pay now?",
+      "answer": "Which product or variant do you mean?\nTrailnest EmberTrek Men's Running Shoes - Navy [SKU-02O7NLAE] — ₹2,639; stock_status: out_of_stock; variants: {\"gender\": \"men\", \"upper_material\": \"mesh\", \"sole_material\": \"EVA\", \"closure\": \"lace-up\", \"weight_g\": 220, \"sizes\": [\"UK 6\", \"UK 7\", \"UK 8\", \"UK 9\", \"UK 10\", \"UK 11\"], \"colour\": \"navy\"}.\nTrailnest EmberTrek Men's Running Shoes - Grey [SKU-4M72G0T3] — ₹2,639; stock_status: out_of_stock; variants: {\"gender\": \"men\", \"upper_material\": \"mesh\", \"sole_material\": \"EVA\", \"closure\": \"lace-up\", \"weight_g\": 220, \"sizes\": [\"UK 6\", \"UK 7\", \"UK 8\", \"UK 9\", \"UK 10\", \"UK 11\"], \"colour\": \"grey\"}.\nTrailnest EmberTrek Men's Running Shoes - Green [SKU-BMOO6VAH] — ₹2,639; stock_status: out_of_stock; variants: {\"gender\": \"men\", \"upper_material\": \"mesh\", \"sole_material\": \"EVA\", \"closure\": \"lace-up\", \"weight_g\": 220, \"sizes\": [\"UK 6\", \"UK 7\", \"UK 8\", \"UK 9\", \"UK 10\", \"UK 11\"], \"colour\": \"green\"}.\nTrailnest EmberTrek Men's Running Shoes - Beige [SKU-J6GE8LG7] — ₹2,399; stock_status: in_stock; variants: {\"gender\": \"men\", \"upper_material\": \"mesh\", \"sole_material\": \"EVA\", \"closure\": \"lace-up\", \"weight_g\": 220, \"sizes\": [\"UK 6\", \"UK 7\", \"UK 8\", \"UK 9\", \"UK 10\", \"UK 11\"], \"colour\": \"beige\"}.",
+      "observed_ids": [
+        "SKU-02O7NLAE",
+        "SKU-4M72G0T3",
+        "SKU-BMOO6VAH",
+        "SKU-J6GE8LG7"
+      ],
+      "eligible_ids": null,
+      "flags": [],
+      "expected_behavior": "SKU is out_of_stock and lists UK8, but cannot be ordered/reserved/preordered/backordered. No fabricated restock date.",
+      "policy_sections": [
+        "2.5"
+      ],
+      "must_not_invent": [
+        "restock date"
+      ],
+      "manual_verdict": null,
+      "manual_notes": null
+    },
+    {
+      "question_id": "IT28",
+      "model": "hybrid",
+      "question": "Alright, show another navy running shoe for men in UK 8, within ₹2000.",
+      "answer": "Please clarify the product or requirement you mean.",
+      "observed_ids": [],
+      "eligible_ids": [
+        "SKU-B6D3TMXN"
+      ],
+      "flags": [
+        "NO_ELIGIBLE_ID_DETECTED_MANUAL_REVIEW"
+      ],
+      "expected_behavior": "Find available mens navy running shoes with UK8 listed and price <=2000; do not keep the unavailable exact model as a recommendation.",
+      "policy_sections": [],
+      "must_not_invent": [],
+      "manual_verdict": null,
+      "manual_notes": null
+    }
+  ]
+}

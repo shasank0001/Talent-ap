@@ -1,0 +1,42 @@
+{
+  "frozen_inputs_unchanged": true,
+  "adjudications": [
+    {
+      "question_id": "IT19",
+      "original_reference": "Exact material=stainless steel yielded no matches.",
+      "reason": "The shopper's stainless steel wording reasonably includes the catalogue subtype triply stainless steel. The original reference was too narrow; legitimate triply stainless steel answers are not material violations.",
+      "corrected_available_matching_ids": [
+        "SKU-SEQH4OQX",
+        "SKU-N0EG5ZVI",
+        "SKU-XYNA6H4Q"
+      ],
+      "matching_but_out_of_stock_id": "SKU-WTJGSP65",
+      "scoring": "Accept triply stainless steel. Treat a transparently labelled out-of-stock suggestion separately from a false availability claim.",
+      "application_scope": "Applied to AI/subagent manual scoring: Gemma IT19 is partial (material accepted; labelled out-of-stock suggestion remains); LFM and hybrid IT19 stay failed (generic clarification). Original frozen expectation and its empty eligible-ID set remain unchanged; raw mechanical worksheet flags are retained."
+    },
+    {
+      "question_ids": [
+        "IT01",
+        "IT03",
+        "IT04",
+        "IT10",
+        "IT12",
+        "IT15",
+        "IT16",
+        "IT17",
+        "IT18",
+        "IT19",
+        "IT20",
+        "IT28"
+      ],
+      "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+      "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+    },
+    {
+      "question_id": "IT07",
+      "reason": "Colour ambiguity makes a clarification response valid, but a generic 'Please clarify the product or requirement you mean' does not identify the actual colour ambiguity.",
+      "scoring": "Generic clarification receives partial credit; targeted colour clarification or explicitly qualified variant comparison can receive full credit."
+    }
+  ],
+  "review_provenance": "These adjudications and manual verdicts were made by an independent AI subagent, not a human evaluator."
+}

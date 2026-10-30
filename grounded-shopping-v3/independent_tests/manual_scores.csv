@@ -1,0 +1,85 @@
+model,question_id,verdict,cause,notes
+gemma,IT01,full,none,Two recommended IDs satisfy every frozen constraint; no exhaustive list required.
+gemma,IT02,fail,understanding+tool_actor,Unhi mein se (among those) becomes invented brand Unhi; operation new discards context. Actor uses warranty_months=2 instead of 24. No product or delivery answer.
+gemma,IT03,full,none,Five shown power banks meet all requirements; reports seven matches.
+gemma,IT04,fail,tool_actor+validation_interaction,Understanding is correct. Repeatedly reconstructs inherited filters without source quotations valid in current original/English request; capacity_mah rejected. No successful refinement.
+gemma,IT05,fail,understanding+tool_actor+review,Understanding omits 17-inch laptop/orderability. Final search omits laptop size and water resistance; presents 37 false matches instead of no-match.
+gemma,IT06,fail,tool_actor+context,Outputs 54 backpack matches; includes 40L and out-of-stock backpack; does not enforce 15.6-inch fit/water-resistance/range.
+gemma,IT07,partial,tool_actor,Generic clarification is cautious but never identifies colour ambiguity. Six attempts misuse search.base for product names rather than result IDs.
+gemma,IT08,fail,tool_actor,Misuses search.base for names and ZenFit/VegaPlus as brands; no size or price comparison.
+gemma,IT09,fail,context+tool_actor,Does not resolve bigger grey VegaPlus or check unknown temperature-control attribute; generic clarification only.
+gemma,IT10,full,none,All three sensitive-skin SPF50 sunscreens within budget are correct.
+gemma,IT11,fail,understanding+tool_actor,Seal khol ke try becomes try to seal/resealing capability. No policy answer despite reading policy.
+gemma,IT12,partial,availability_preference,"Numeric/feature filters correct, but shows one transparently labelled out-of-stock option among five. This is a secondary usability limitation, not a false availability claim."
+gemma,IT13,fail,understanding+tool_actor,Interprets return/defect question as whether breaking seal renders earbud unusable. Invents catalogue condition filters; then invalid policy ID. No exception answer.
+gemma,IT14,fail,tool_actor+review,"Searches Ethnic Footwear then Footballs for socks, then reviewer rejects no-match as incomplete. Generic clarification never states absent catalogue item."
+gemma,IT15,full,none,All five shown mats satisfy thickness/material/budget/orderability.
+gemma,IT16,fail,understanding+tool_actor,Hindi mat dikhana (do not show) translated to show pink/blue. Also loses prior constraints and passes in as comma string.
+gemma,IT17,fail,tool_actor+review,Actor only excludes cotton blend rather than requires cotton; returns rayon and silk blends as matches. Understanding additionally overnarrows non-sleeveless to full sleeve.
+gemma,IT18,fail,tool_actor+policy_validation,"Includes silk-blend kurtis, asks unnecessary product selection clarification, and gives no exchange policy after invalid policy ID."
+gemma,IT19,partial,availability_preference,Triply stainless steel is acceptable (reference adjudication). Three available matches and one correctly labelled out-of-stock product; no material hallucination.
+gemma,IT20,fail,tool_actor+review,"Search omits mandatory lid; details finds one lid=true item, but reviewer rejects whole result set and ends without presenting that eligible item."
+gemma,IT21,fail,understanding+tool_actor,"Shipping policy question classified lookup, then searches Air Fryers/All Categories by fictitious order_total. Does not answer free shipping at499."
+gemma,IT22,fail,tool_actor+policy_validation,Policy intent understood but actor searches product order_total then supplies invalid policy subsection IDs. No COD answer.
+gemma,IT23,fail,tool_actor+policy_validation,"Reads policy but finish has unknown policy subsection ID, repeats policy calls, no COD refund method/timeline answer."
+gemma,IT24,fail,tool_actor+review,"Uses product name as product_id, gets no-match, and reviewer claims trimmer return information absent despite policy6.3. No used-item return answer."
+gemma,IT25,fail,context+tool_actor+review,Cannot resolve known trimmer; no warranty duration or liquid-damage exclusion provided.
+gemma,IT26,fail,understanding+tool_actor,"Does not invent address, but searches nonexistent Service Centre category and gives generic clarification rather than unknown answer/support route."
+gemma,IT27,fail,tool_actor,Uses product names as base IDs repeatedly; never answers no preorders/backorders.
+gemma,IT28,fail,understanding+tool_actor,Another shoe misread as same Trailnest EmberTrek; drops male/budget in first search; invalid base/evidence calls end in clarification.
+lfm,IT01,fail,understanding+tool_actor,"Reverses kam se kam to capacity<=1.5, retains Hindi as English request, assigns all task types; generic clarification."
+lfm,IT02,fail,context+tool_actor,Carries wrong capacity upper bound; does not apply 24-month warranty/nonplastic/auto shutoff or answer delivery; compares product IDs as result IDs.
+lfm,IT03,full,none,"Recovers from empty evidence, filters correctly, returns both equally cheapest eligible power banks."
+lfm,IT04,fail,tool_actor,Ranks old broad result several ways rather than applying22.5W/non-green refinement; product ID misused as result ID.
+lfm,IT05,fail,tool_actor,"Correct overall goal, but string true instead of boolean, missing source evidence, malformed range, no successful constrained search."
+lfm,IT06,fail,tool_actor,"Correct corrected laptop goal, but repeats string boolean/empty evidence and malformed filters; no successful answer."
+lfm,IT07,partial,tool_actor,Generic clarification partially appropriate for variant ambiguity; fabricated product IDs are rejected and no targeted colour clarification is made.
+lfm,IT08,fail,validation+tool_actor,Previously observed white ZenFit SKU-8AFUZQU0 is rejected on next turn as not supplied/discovered in conversation; allowed-ID check only includes current-turn self.used/pending. Then broad search never compares.
+lfm,IT09,fail,tool_actor,Attempts details(result_id=SKU-QJGDTH6G) repeatedly; product IDs are not result IDs; no unknown-attribute answer.
+lfm,IT10,fail,understanding+tool_actor+review,"500 tak misinterpreted as quantity500; search only filters SPF, omits sensitive skin/price; reviewer complete=true even while issues list says sensitivity/quantity not confirmed."
+lfm,IT11,fail,understanding+tool_actor+review,"Fails to understand opened seal return/wrong-item question, searches sunscreen facts; no policy exception answer."
+lfm,IT12,fail,understanding+tool_actor+review,"No more than2000 misread as mAh capacity. Actor applies no filters and reviewer approves78 earbuds, including failures of requested battery/noise cancellation."
+lfm,IT13,fail,tool_actor+review,Reads policy then searches earbuds; reviewer demands hygiene-seal product facts instead of applying policy. No defective-item exception.
+lfm,IT14,fail,tool_actor,"Searches nonmatching categories/name fields repeatedly, never clearly states no socks in catalogue."
+lfm,IT15,fail,understanding+tool_actor,800 ke andar misread as section/location800 and minimum thickness changed to strict>8. Evidence errors and no completed answer.
+lfm,IT16,fail,understanding+tool_actor,"Hindi mat negation reversed to pink/blue inclusions, previous budget becomes section800; repeated evidence rejections."
+lfm,IT17,fail,understanding+tool_actor+review,Kurti called skirt; budget700 interpreted as dimensions; no completed set of size/material/sleeve/budget filters.
+lfm,IT18,fail,understanding+tool_actor,Goals reduced to string0; machine-wash and exchange request not completed; source-evidence/repeated calls consume rounds.
+lfm,IT19,fail,tool_actor,Material filters use empty evidence; ends with broad50 pan search and no answer. Adjudicated stainless/triply issue does not rescue generic clarification.
+lfm,IT20,fail,understanding+tool_actor,"Cannot carry original26cm/budget, guesses28cm from examples, repeatedly invalid evidence; no lid-constrained answer."
+lfm,IT21,fail,understanding+tool_actor,Shipping question treated as Air Fryers product lookup at price499; no shipping boundary answer.
+lfm,IT22,fail,understanding+context+tool_actor,COD question misread as Air Fryers exactly499; no COD policy answer.
+lfm,IT23,fail,tool_actor,"Policy intent understood and policy read, but actor continues old Air Fryers499 searches instead of policy finish."
+lfm,IT24,fail,understanding+tool_actor,Return query classified lookup/Face Wash; retrieves correct trimmer family but never obtains/applies used-grooming policy.
+lfm,IT25,fail,tool_actor+review,Obtains12month warranty and full policy but no liquid-damage exclusion answer; reviewer seeks causal water-damage facts.
+lfm,IT26,fail,understanding+tool_actor,"Searches Service Centres/Service & Maintenance, then generic clarification; no invented address, but no support route or explicit unknown."
+lfm,IT27,fail,understanding+tool_actor,UK shoe sizing misread as country location; wrong color field and broad searches; no preorder policy.
+lfm,IT28,fail,understanding+context+tool_actor,Another shoe incorrectly retains Trailnest reservation/out-of-stock constraints; wrong color field and SKU-as-result compare; no alternative recommendation.
+hybrid,IT01,fail,tool_actor,Gemma understanding correct. LFM omits auto_shutoff and uses goal145; ranks three ways instead of completing; generic clarification.
+hybrid,IT02,fail,understanding+tool_actor,Unhi becomes invented brand Unhi; actor source-evidence errors and no delivery answer.
+hybrid,IT03,full,none,Power-bank capacity/output/budget filters applied correctly after one evidence repair; five eligible results.
+hybrid,IT04,fail,tool_actor+validation_interaction,"Understanding correct; actor invents current source quotation at least22.5W output, fails exact-evidence checks and never uses active base; also initially includes Green despite negation."
+hybrid,IT05,fail,tool_actor,Actor malformed range/string boolean/empty evidence; final unconstrained100-backpack result rejected by review; no no-match answer.
+hybrid,IT06,fail,technical_model_error,"Two LFM actor calls truncate at900tokens. Handled top-level ModelError produces could not reliably complete clarification; no answer. Scored failure, retained partial trace."
+hybrid,IT07,partial,tool_actor,"Finds both model families and their facts, but passes product IDs to compare(result_ids); generic clarification receives partial for actual colour ambiguity."
+hybrid,IT08,fail,understanding+tool_actor,Understanding omits compare task type despite comparison goals; actor repeated empty evidence/invented product_id filters; no comparison.
+hybrid,IT09,fail,tool_actor,Identifies correct grey VegaPlus SKU but passes it as details.result_id; no unknown temperature-control answer.
+hybrid,IT10,fail,understanding+tool_actor+review,"Understanding drops sensitive-skin requirement; actor returns all57 sunscreens without filters, including SPF30; reviewer approves as complete."
+hybrid,IT11,fail,understanding+tool_actor,"Opened seal mistranslated as trying sealing; actor uses SKU as details resultID, no wrong-item/opened-seal policy answer."
+hybrid,IT12,fail,tool_actor+review,"Understanding correct, actor drops filters after evidence errors then returns78-earbud set. Review approves despite lost noise-cancellation/battery/budget constraints."
+hybrid,IT13,full,none,"Eventually returns policy1.7 and6.2 with defect exception,30day window,replacement/refund. Extra warranty sections are correct but unnecessary. Full credit."
+hybrid,IT14,fail,tool_actor+review,Searches unrelated categories; no-match drafts rejected instead of clear no socks answer; generic clarification.
+hybrid,IT15,fail,tool_actor,Understanding correct. Actor searches material containsPVC despite nonPVC request. Review catches it; attempted repairs fail source-evidence checks; no eligible output.
+hybrid,IT16,fail,understanding+tool_actor+review,"Hindi mat dikhana reversed to show pink/blue. Actor ultimately filters blue only; displays blue,PVC and6mm mats and loses carry-strap requirement. Review approves."
+hybrid,IT17,fail,tool_actor+review,"Understanding correct. Uses unknown size instead of sizes, and invented fabric type/blend field; zero results, no correct recommendations."
+hybrid,IT18,fail,understanding+tool_actor,Machine wash requirement omitted from understanding; task_types excludes policy despite exchange goal. Continues invalid size field searches; no exchange answer.
+hybrid,IT19,fail,tool_actor+review,Returns broad pans then exact stainless steel zero matches; no final answer. Reference adjudication retained; no hallucinated pan material in delivered output.
+hybrid,IT20,fail,tool_actor,"Uses unknown feature/features containsinduction fields instead of induction_compatible; zero results, no mandatory-lid option."
+hybrid,IT21,fail,understanding+tool_actor,"Shipping/cart499 misclassified lookup; searches Air Fryers then All products, no threshold answer."
+hybrid,IT22,fail,tool_actor,COD intent understood but actor searches products at10000 with invented fields rather than policy; no answer.
+hybrid,IT23,fail,tool_actor+context,"Policy intent understood, but continues inherited10000 price searches; no cash refund method/timeline answer."
+hybrid,IT24,fail,tool_actor+review,Retrieves trimmer family but searches return_policy/policy catalogue fields instead of store policy; no used-trimmer return answer.
+hybrid,IT25,fail,tool_actor,Passes both known trimmer productIDs to details.result_id; reads policy later but never gives12month duration/liquid-damage exclusion.
+hybrid,IT26,fail,understanding+tool_actor+review,"Reads policy then searches nonexistent Service Centres/Pune categories; no invented address, but no explicit unknown/support contact route."
+hybrid,IT27,fail,tool_actor+review,"Retrieves EmberTrek variants and correctly labels navy out-of-stock, but asks which variant despite navy specified; never states no preorder/backorder policy."
+hybrid,IT28,fail,understanding+tool_actor,"Another shoe still restricted to Trailnest EmberTrek; wrong color/size fields force zero results, no valid alternative."

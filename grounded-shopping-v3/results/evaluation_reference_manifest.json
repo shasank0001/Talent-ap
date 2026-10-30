@@ -1,0 +1,20 @@
+{
+  "scope": "Post-run reference/evaluator fingerprint captured near end of frozen comparison. These files are not inference inputs. Runtime/data freeze is separate.",
+  "files": {
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py": {
+      "sha256": "5851e37e11acc7e0368e4af23b3b9a400cf28bd167ec81faa0f91d0fc46578df",
+      "modified_before_runtime_freeze": true,
+      "mtime_utc": "2026-10-22T04:44:38+00:00"
+    },
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev_truth.jsonl": {
+      "sha256": "cb4ae5d4854442803245c63e1ae72847cf0b5952e297fb7f05aafc0af96b19dc",
+      "modified_before_runtime_freeze": true,
+      "mtime_utc": "2026-10-22T04:44:38+00:00"
+    },
+    "/home/shasank/shasank/Hackathons/talent ap/annotation/results/test_provisional_truth.jsonl": {
+      "sha256": "9e4355701181b840faab3505a1b9319f8144c27c6581d56002b4544f0f4a84c9",
+      "modified_before_runtime_freeze": true,
+      "mtime_utc": "2026-10-29T14:03:14.816634+00:00"
+    }
+  }
+}

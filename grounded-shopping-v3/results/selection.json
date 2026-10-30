@@ -1,0 +1,18 @@
+{
+  "runtime_version": "3.0",
+  "status": "experimental_not_promoted",
+  "recommended_existing_version": "../grounded-shopping (V2.1 Gemma)",
+  "v2_selected_submission_unchanged": true,
+  "best_v3_config_by_supplied_dev_primary_score": "hybrid",
+  "reason": "V3 regresses substantially against the preserved baseline on supplied regression scores and has poor independent task completion. No runtime or prompt was changed after freeze.",
+  "scores": {
+    "gemma_dev": 0.1825,
+    "gemma_test": 0.2324,
+    "lfm_dev": 0.2965,
+    "lfm_test": 0.2481,
+    "hybrid_dev": 0.369062,
+    "hybrid_test": 0.299358
+  },
+  "independent_review": "../independent_tests/INDEPENDENT_REVIEW.md",
+  "full_review": "V3_REVIEW.md"
+}

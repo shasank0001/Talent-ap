@@ -1,0 +1,126 @@
+{
+  "8091": {
+    "models": [
+      {
+        "name": "gemma4-e2b-q4_0",
+        "model": "gemma4-e2b-q4_0",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "gemma4-e2b-q4_0",
+        "aliases": [
+          "gemma4-e2b-q4_0"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1793303163,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 262144,
+          "n_ctx": 8192,
+          "n_ctx_train": 131072,
+          "n_embd": 1536,
+          "n_params": 4628569635,
+          "size": 3333699724,
+          "ftype": "Q4_0"
+        }
+      }
+    ]
+  },
+  "8092": {
+    "models": [
+      {
+        "name": "lfm3-1.7b-q8_0",
+        "model": "lfm3-1.7b-q8_0",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "lfm3-1.7b-q8_0",
+        "aliases": [
+          "lfm3-1.7b-q8_0"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1793303163,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 128000,
+          "n_ctx": 8192,
+          "n_ctx_train": 262144,
+          "n_embd": 2048,
+          "n_params": 1728801600,
+          "size": 1837991168,
+          "ftype": "Q8_0"
+        }
+      }
+    ]
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 3792 MiB, 3917 MiB",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  534G  502G  4.6G 100% /\n"
+}
