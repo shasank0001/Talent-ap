@@ -5,8 +5,10 @@
 *.pem
 *.key
 
-# Supplied datasets, model weights and runtime binaries stay local.
+# Model weights, runtime binaries, and other data directories stay local.
 data/
+!phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/
+!phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/**
 models/
 *.gguf
 *.safetensors
