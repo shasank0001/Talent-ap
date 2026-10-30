@@ -34,6 +34,9 @@ VARIANT_FIELDS = {
     "gender",
 }
 COSMETIC_CATEGORIES = {"Face Wash", "Hair Oil", "Sunscreen", "Body Lotion", "Shampoo"}
+FOLLOWING_STARTS = ("se ", "ke ", "or ", "and ", "ya ", "usse ", "isse ")
+FOLLOWING_WORDS = {"tak", "andar", "nahi", "nahin", "na ho", "mat dikhao"}
+MAX_MODIFIER_GAP = 16
 
 
 def category_hints(text: str, cat: Catalogue) -> list[str]:
@@ -49,21 +52,54 @@ def set_constraint(plan: QueryPlan, field: str, value, evidence: str, op: str = 
     plan.constraints.append(Constraint(field=field, op=op, value=value, evidence=evidence))
 
 
-def operator_near(text: str, start: int, end: int, cat: Catalogue) -> str:
-    """Comparison words within a short window around a number decide its operator."""
-    window = text[max(0, start - 25) : end + 25]
-    if re.search(term_pattern(cat.lexicon.terms("minimum_terms")), window):
-        return "gte"
-    if re.search(term_pattern(cat.lexicon.terms("below_terms")), window):
-        return "lt"
-    if re.search(term_pattern(cat.lexicon.terms("maximum_terms")), window):
-        return "lte"
-    return "eq"
+def follows_value(term: str) -> bool:
+    """Hindi postpositions and English tails come after the value ("500 se kam",
+    "plastic nahi", "2 l or more"); every other modifier precedes it ("under 500")."""
+    return term.startswith(FOLLOWING_STARTS) or term in FOLLOWING_WORDS
 
 
-def negated(text: str, start: int, end: int, cat: Catalogue) -> bool:
-    window = text[max(0, start - 12) : end + 14]
-    return bool(re.search(term_pattern(cat.lexicon.terms("negation_terms")), window))
+def modifier(text: str, start: int, end: int, terms: list[str], blocked=()) -> re.Match | None:
+    """The closest term that modifies the span [start, end) from its own side.
+
+    The words between term and span may not contain a number, a clause break or another
+    value (`blocked` spans), so "at least 1.5 l under 1000" bounds 1000 by "under" only.
+    """
+    best, gap_size = None, MAX_MODIFIER_GAP + 1
+    for found in re.finditer(term_pattern(terms), text):
+        after = follows_value(found[0])
+        lo, hi = (end, found.start()) if after else (found.end(), start)
+        if hi < lo or hi - lo >= gap_size:
+            continue
+        gap = text[lo:hi]
+        if re.search(r"\d|[,;.!?|]", gap) or any(lo <= s < hi for s, _ in blocked):
+            continue
+        best, gap_size = found, hi - lo
+    return best
+
+
+def operator_near(text: str, start: int, end: int, cat: Catalogue) -> str | None:
+    """The comparison word that modifies this number decides its operator."""
+    found = {}
+    for op, key in (("gte", "minimum_terms"), ("lt", "below_terms"), ("lte", "maximum_terms")):
+        match = modifier(text, start, end, cat.lexicon.terms(key))
+        if match:
+            found[op] = match
+    if not found:
+        return None
+    # The longest, then nearest, term wins: "kam se kam 2" is a minimum, not "se kam".
+    return max(
+        found,
+        key=lambda op: (len(found[op][0]), -abs(found[op].start() - start)),
+    )
+
+
+def negated(text: str, start: int, end: int, cat: Catalogue, blocked=()) -> bool:
+    return bool(modifier(text, start, end, cat.lexicon.terms("negation_terms"), blocked))
+
+
+def coordinated(text: str, left: re.Match, right: re.Match) -> bool:
+    """Two values joined only by a list word: "pink and purple", "pink aur purple"."""
+    return bool(re.fullmatch(r"\s*(?:,|and|or|aur|ya)?\s*", text[left.end() : right.start()]))
 
 
 def apply_category(plan: QueryPlan, text: str, cat: Catalogue, repairs: list[str]) -> list[str]:
@@ -128,7 +164,9 @@ def apply_intent(plan: QueryPlan, low: str) -> None:
         r"\bya\b|\bvs\b|\bor\b", low
     ):
         plan.intent = "compare"
-    elif re.search(r"dikha|chahiye|\bshow\b|options", low) and not re.search(PRICE_QUESTION, low):
+    elif re.search(r"dikha|chahiye|\bshow\b|options|recommend|suggest", low) and not re.search(
+        PRICE_QUESTION, low
+    ):
         plan.intent = "browse"
 
 
@@ -197,14 +235,34 @@ def apply_catalogue_values(plan: QueryPlan, low: str, category: str, cat: Catalo
             plan.constraints = [c for c in plan.constraints if c.field != field]
             plan.requested_fields = list(dict.fromkeys([*plan.requested_fields, field]))
             continue
-        values = list(dict.fromkeys(v for v, _ in matches))
-        negative = [negated(low, m.start(), m.end(), cat) for _, m in matches]
-        if len(values) > 1:
-            if all(negative) or not any(negative):
-                op = "not_in" if all(negative) else "in"
-                set_constraint(plan, field, values, " ".join(values), op)
-            continue
-        set_constraint(plan, field, values[0], values[0], "ne" if negative[0] else "eq")
+        matches.sort(key=lambda item: item[1].start())
+        negative = negations(low, [m for _, m in matches], cat)
+        wanted = list(
+            dict.fromkeys(v for (v, _), n in zip(matches, negative, strict=True) if not n)
+        )
+        excluded = list(dict.fromkeys(v for (v, _), n in zip(matches, negative, strict=True) if n))
+        if wanted:
+            # "glass, not plastic" requires glass; the exclusion adds nothing to it.
+            value, op = (wanted[0], "eq") if len(wanted) == 1 else (wanted, "in")
+        else:
+            value, op = (excluded[0], "ne") if len(excluded) == 1 else (excluded, "not_in")
+        set_constraint(plan, field, value, " ".join(wanted or excluded), op)
+
+
+def negations(low: str, matches: list[re.Match], cat: Catalogue) -> list[bool]:
+    """Whether each value (in text order) is excluded by a negation that modifies it."""
+    spans = [m.span() for m in matches]
+    negative = [
+        negated(low, m.start(), m.end(), cat, [s for s in spans if s != m.span()]) for m in matches
+    ]
+    # A negation reaches values listed with it: "not pink or purple", "pink aur purple nahi".
+    for i in range(1, len(matches)):
+        if coordinated(low, matches[i - 1], matches[i]):
+            negative[i] = negative[i] or negative[i - 1]
+    for i in range(len(matches) - 2, -1, -1):
+        if coordinated(low, matches[i], matches[i + 1]):
+            negative[i] = negative[i] or negative[i + 1]
+    return negative
 
 
 def field_is_identity_only(field: str) -> bool:
@@ -238,27 +296,24 @@ def apply_units(plan: QueryPlan, low: str, category: str, cat: Catalogue) -> Non
             continue
         found = re.search(r"(\d+(?:\.\d+)?)\s*(?:" + unit_regex + r")\b", low)
         if found:
-            op = operator_near(low, found.start(), found.end(), cat)
+            op = operator_near(low, found.start(), found.end(), cat) or "eq"
             set_constraint(plan, fields[0], float(found[1]), found[0], op)
 
 
 def apply_budget(plan: QueryPlan, low: str, cat: Catalogue) -> re.Match | None:
-    """Unitless amounts beside budget words are a price bound; the words set its operator."""
-    words = term_pattern(
-        cat.lexicon.terms("below_terms") + cat.lexicon.terms("maximum_terms") + ["rs", "₹"]
-    )
+    """A unitless amount that a budget word or currency sign modifies is a price bound."""
     for found in re.finditer(
-        r"(?:rs\.?|₹)?\s*(\d+(?:[.,]\d+)?)\s*(k)?\b(?!\s*(?:mm|cm|ml|mah|l|w|kg|g|inch|watt|litre|liter|gb|pack|piece|pcs|saal|year|month|din|day))",
+        r"(?:rs\.?|₹)?\s*(\d+(?:[.,]\d+)?)\s*(k)?\b(?!\s*(?:mm|cm|ml|mah|l|w|kg|g|inch|watt|litre|liter|gb|pack|piece|pcs|saal|year|month|din|day|hours?|hrs|ghant[ae]|pages?|sheets?|gsm|dpi|ft|feet))",
         low,
     ):
-        window = low[max(0, found.start() - 25) : found.end() + 25]
-        if not re.search(words, window):
+        op = operator_near(low, found.start(), found.end(), cat)
+        currency = re.search(r"rs|₹", found[0]) or re.match(r"\s*(?:rs\b|₹)", low[found.end() :])
+        if not op and not currency:
             continue
         amount = float(found[1].replace(",", "")) * (1000 if found[2] else 1)
         if amount < 50:
             continue
-        op = operator_near(low, found.start(), found.end(), cat)
-        set_constraint(plan, "price_inr", amount, found[0].strip(), "lte" if op == "eq" else op)
+        set_constraint(plan, "price_inr", amount, found[0].strip(), op or "lte")
         return found
     return None
 
@@ -281,10 +336,13 @@ def apply_requested_fields(plan: QueryPlan, low: str, category: str, cat: Catalo
     requested = cat.lexicon.requested_fields(low, keys)
     if "care" in requested and "dishwasher_safe" in requested:
         requested.remove("care")
+    names_item = bool(plan.brand or plan.product_line)
     if requested and plan.intent == "lookup":
         price = ["price_inr"] if re.search(PRICE_QUESTION, low) else []
         plan.requested_fields = list(dict.fromkeys(requested + price))
-        plan.constraints = [c for c in plan.constraints if c.field not in requested]
+        if names_item:
+            # "Does <named item> have a lid?" asks; "a kettle with a lid" requires one.
+            plan.constraints = [c for c in plan.constraints if c.field not in requested]
     if plan.intent in {"browse", "cheapest", "most_expensive", "compare"} and not requested:
         plan.requested_fields = ["price_inr"]
     if re.search(PRICE_QUESTION, low) and plan.route != "policy":

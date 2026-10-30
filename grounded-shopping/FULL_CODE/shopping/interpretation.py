@@ -26,6 +26,7 @@ PRODUCT_QUESTION = (
     r"\bprice\b|\brate\b|kitne (?:ka|ke|ki)|kitni ki|\bcost\b|stock|available|dikha|\bshow\b"
     r"|options|chahiye|\bvs\b|cheapest|sast[ai]|\d+\s*(?:k\b|rs|₹|ke andar|tak|se kam)|under \d"
 )
+SEARCH_INTENTS = {"browse", "cheapest", "most_expensive", "highest_rated", "compare"}
 MODIFIER_WORDS = (
     r"\b(?:only|just|make|it|actually|instead|change|to|the|one|ones|please|under|below|up"
     r"|without|remove|budget|limit|no|me|hai|h|ka|ki|ke|andar|se|kam|tak|colour|color"
@@ -45,6 +46,17 @@ class Interpreter:
         pattern = self.catalogue.lexicon.category_patterns.get(category)
         return bool(pattern and product_type and pattern.search(product_type.lower()))
 
+    def product_anchored(self, question: str, context: dict) -> bool:
+        """The shopper named a product type, a known line, or a distinctive catalogue value."""
+        return bool(
+            context["explicit_categories"]
+            or context["weak_categories"]
+            or any(
+                self.context.mentioned(v["product_line"], question)
+                for v in context["identity_candidates"]
+            )
+        )
+
     def product_question(self, question: str, context: dict) -> bool:
         """A named product plus a price, stock, browsing, budget, comparison or feature ask."""
         if not self.product_anchored(question, context):
@@ -59,16 +71,19 @@ class Interpreter:
         # Warranty duration is a product fact, but "warranty claim" wording is policy.
         return bool(features - {"warranty_months"})
 
-    def product_anchored(self, question: str, context: dict) -> bool:
-        """The shopper named a product type, a known line, or a distinctive catalogue value."""
-        return bool(
-            context["explicit_categories"]
-            or context["weak_categories"]
-            or any(
-                self.context.mentioned(v["product_line"], question)
-                for v in context["identity_candidates"]
-            )
+    def policy_or_both(self, plan: QueryPlan, trace: dict) -> QueryPlan:
+        """A policy question that also names a product keeps the product part only when the
+        parsed plan is a search: a browsing/ranking intent or a filter on a catalogue field."""
+        fields = {f for keys in self.catalogue.fields_by_category.values() for f in keys}
+        searching = plan.intent in SEARCH_INTENTS or any(
+            c.field in fields | {"price_inr"} for c in plan.constraints
         )
+        if searching and not plan.unsupported_product:
+            plan.route = "both"
+            trace["router"] = "policy_phrase_with_product_search"
+            return plan
+        trace["router"] = "policy_phrase_naming_a_product"
+        return QueryPlan(route="policy", requested_fields=[], operation="new_search")
 
     def extract(self, question: str, state: Conversation, trace: dict) -> QueryPlan:
         ranking = (
@@ -134,7 +149,10 @@ class Interpreter:
             )
         policy_phrase = re.search(self.policy_pattern, question.lower())
         context = self.context.build(question, state)
-        if policy_phrase and not self.product_question(question, context):
+        policy_first = bool(policy_phrase) and not self.product_question(question, context)
+        # Only a message that names no product skips the parser; one that names a product may
+        # also ask for one ("recommend a kettle and explain returns").
+        if policy_first and not self.product_anchored(question, context):
             trace.update(
                 parser_skipped_for_policy=True,
                 extracted={"route": "policy", "evidence": policy_phrase[0]},
@@ -170,7 +188,7 @@ class Interpreter:
                 trace["interpretation_attempts"].append({"status": "valid", "repairs": notes})
                 trace["normalized_delta"] = plan.model_dump()
                 trace["normalization_repairs"] = notes
-                return plan
+                return self.policy_or_both(plan, trace) if policy_first else plan
             except InterpretationError as error:
                 trace["interpretation_attempts"].append({"status": "invalid", "error": str(error)})
                 if attempt:

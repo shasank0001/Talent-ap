@@ -567,7 +567,14 @@
     "without",
     "except",
     "bina",
-    "avoid"
+    "avoid",
+    "ke alawa",
+    "ke alava",
+    "ke siva",
+    "mat dikhao",
+    "skip",
+    "apart from",
+    "other than"
   ],
   "minimum_terms": [
     "at least",
@@ -579,7 +586,22 @@
     "se zyada",
     "se jyada",
     "and above",
-    "atleast"
+    "atleast",
+    "or bigger",
+    "or larger",
+    "or higher",
+    "or thicker",
+    "or longer",
+    "or greater",
+    "ya zyada",
+    "ya jyada",
+    "ya usse zyada",
+    "ya usse jyada",
+    "ya bada",
+    "ya badi",
+    "ya usse bada",
+    "ya usse mote",
+    "se upar"
   ],
   "maximum_terms": [
     "at most",
@@ -590,7 +612,11 @@
     "tak",
     "or less",
     "within",
-    "budget"
+    "budget",
+    "or lower",
+    "or smaller",
+    "ya kam",
+    "ya usse kam"
   ],
   "below_terms": [
     "under",

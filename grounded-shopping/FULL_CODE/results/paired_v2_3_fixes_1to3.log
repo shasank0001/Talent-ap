@@ -1,0 +1,137 @@
+PASS S01 en       route=product plan=True lang=english
+PASS S01 hi_latn  route=product plan=True lang=hindi
+FAIL S01 hi_deva  route=product plan=False lang=english
+PASS S02 en       route=product plan=True lang=english
+PASS S02 hi_latn  route=product plan=True lang=hindi
+FAIL S02 hi_deva  route=product plan=False lang=english
+PASS S03 en       route=product plan=True lang=english
+PASS S03 hi_latn  route=product plan=True lang=hindi
+FAIL S03 hi_deva  route=product plan=False lang=english
+PASS S04 en       route=product plan=True lang=english
+PASS S04 hi_latn  route=product plan=True lang=hindi
+FAIL S04 hi_deva  route=product plan=False lang=english
+PASS S05 en       route=product plan=True lang=english
+PASS S05 hi_latn  route=product plan=True lang=hindi
+FAIL S05 hi_deva  route=product plan=False lang=english
+PASS S06 en       route=product plan=True lang=english
+PASS S06 hi_latn  route=product plan=True lang=hindi
+FAIL S06 hi_deva  route=product plan=False lang=english
+FAIL S07 en       route=product plan=False lang=english
+FAIL S07 hi_latn  route=product plan=False lang=hindi
+FAIL S07 hi_deva  route=product plan=False lang=english
+FAIL S08 en       route=product plan=False lang=english
+FAIL S08 hi_latn  route=product plan=False lang=hindi
+FAIL S08 hi_deva  route=product plan=False lang=english
+FAIL S09 en       route=product plan=False lang=hindi
+FAIL S09 hi_latn  route=product plan=False lang=hindi
+FAIL S09 hi_deva  route=product plan=True lang=english
+FAIL S10 en       route=product plan=False lang=english
+FAIL S10 hi_latn  route=product plan=False lang=hindi
+FAIL S10 hi_deva  route=product plan=False lang=english
+FAIL S11 en       route=product plan=False lang=english
+FAIL S11 hi_latn  route=product plan=False lang=hindi
+FAIL S11 hi_deva  route=product plan=True lang=english
+FAIL S12 en       route=product plan=False lang=english
+FAIL S12 hi_latn  route=product plan=False lang=hindi
+FAIL S12 hi_deva  route=None plan=False lang=english
+PASS S13 en       route=product plan=True lang=english
+PASS S13 hi_latn  route=product plan=True lang=hindi
+FAIL S13 hi_deva  route=product plan=True lang=english
+FAIL S14 en       route=product plan=False lang=english
+FAIL S14 hi_latn  route=product plan=False lang=hindi
+FAIL S14 hi_deva  route=product plan=False lang=english
+FAIL S15 en       route=product plan=False lang=english
+FAIL S15 hi_latn  route=product plan=False lang=hindi
+FAIL S15 hi_deva  route=product plan=False lang=english
+FAIL S16 en       route=product plan=False lang=english
+FAIL S16 hi_latn  route=product plan=False lang=hindi
+FAIL S16 hi_deva  route=None plan=False lang=english
+PASS S17 en       route=product plan=True lang=english
+PASS S17 hi_latn  route=product plan=True lang=hindi
+FAIL S17 hi_deva  route=product plan=False lang=english
+PASS S18 en       route=product plan=True lang=english
+PASS S18 hi_latn  route=product plan=True lang=hindi
+FAIL S18 hi_deva  route=product plan=False lang=english
+FAIL S19 en       route=product plan=False lang=english
+FAIL S19 hi_latn  route=product plan=False lang=hindi
+FAIL S19 hi_deva  route=product plan=False lang=english
+FAIL S20 en       route=product plan=False lang=english
+FAIL S20 hi_latn  route=product plan=False lang=hindi
+FAIL S20 hi_deva  route=product plan=False lang=english
+PASS S21 en       route=product plan=True lang=english
+PASS S21 hi_latn  route=product plan=True lang=hindi
+FAIL S21 hi_deva  route=product plan=False lang=english
+PASS S22 en       route=product plan=True lang=english
+PASS S22 hi_latn  route=product plan=True lang=hindi
+FAIL S22 hi_deva  route=product plan=False lang=english
+PASS S23 en       route=product plan=True lang=english
+PASS S23 hi_latn  route=product plan=True lang=hindi
+FAIL S23 hi_deva  route=product plan=True lang=english
+PASS P01 en       route=policy plan=- lang=english
+PASS P01 hi_latn  route=policy plan=- lang=hindi
+FAIL P01 hi_deva  route=policy plan=- lang=english
+PASS P02 en       route=policy plan=- lang=english
+PASS P02 hi_latn  route=policy plan=- lang=hindi
+FAIL P02 hi_deva  route=product plan=- lang=english
+FAIL P03 en       route=product plan=- lang=english
+FAIL P03 hi_latn  route=product plan=- lang=hindi
+FAIL P03 hi_deva  route=product plan=- lang=english
+FAIL M01 en       route=product plan=True lang=english
+FAIL M01 hi_latn  route=product plan=True lang=hindi
+FAIL M01 hi_deva  route=product plan=True lang=english
+FAIL M02 en       route=product plan=True lang=english
+FAIL M02 hi_latn  route=product plan=True lang=hindi
+FAIL M02 hi_deva  route=None plan=False lang=english
+FAIL M03 en       route=product plan=False lang=hindi
+FAIL M03 hi_latn  route=product plan=True lang=hindi
+FAIL M03 hi_deva  route=product plan=False lang=english
+PASS L01 en       route=product plan=True lang=english
+FAIL L01 hi_latn  route=product plan=True lang=hindi
+FAIL L01 hi_deva  route=product plan=False lang=english
+PASS L02 en       route=product plan=True lang=hindi
+PASS L02 hi_latn  route=product plan=True lang=hindi
+FAIL L02 hi_deva  route=product plan=True lang=english
+FAIL T01 en       route=product plan=True lang=hindi
+PASS T01 hi_latn  route=product plan=True lang=hindi
+FAIL T01 hi_deva  route=product plan=False lang=english
+FAIL T02 en       route=product plan=True lang=hindi
+FAIL T02 hi_latn  route=product plan=False lang=hindi
+FAIL T02 hi_deva  route=product plan=False lang=english
+FAIL T03 en       route=product plan=False lang=english
+FAIL T03 hi_latn  route=product plan=False lang=hindi
+FAIL T03 hi_deva  route=product plan=False lang=english
+FAIL T04 en       route=product plan=False lang=english
+PASS T04 hi_latn  route=product plan=True lang=hindi
+FAIL T04 hi_deva  route=product plan=True lang=english
+FAIL T05 en       route=product plan=False lang=english
+FAIL T05 hi_latn  route=product plan=False lang=hindi
+FAIL T05 hi_deva  route=product plan=False lang=english
+FAIL T06 en       route=product plan=False lang=english
+FAIL T06 hi_latn  route=product plan=False lang=hindi
+FAIL T06 hi_deva  route=product plan=False lang=english
+{
+  "variants": 111,
+  "overall": {
+    "pass": {
+      "pass": 33,
+      "of": 111
+    },
+    "plan_ok": {
+      "pass": 44,
+      "of": 102
+    },
+    "route_ok": {
+      "pass": 96,
+      "of": 111
+    },
+    "language_ok": {
+      "pass": 70,
+      "of": 111
+    }
+  },
+  "cases_all_languages_pass": 0,
+  "cases_consistent_outcome": 19,
+  "cases": 37,
+  "cases_sha256": "43a4013e08b3aa7bc784f002cb2a83923c927bff6395652d51148ec1d4002bfb",
+  "model": "/Users/pritamudanda/Documents/Codex/2026-10-29/w/outputs/gemma-4-e2b-mlx/model"
+}

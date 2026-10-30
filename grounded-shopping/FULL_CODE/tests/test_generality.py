@@ -11,6 +11,7 @@ from shopping.catalogue import Catalogue
 from shopping.config import Settings
 from shopping.engine import ShoppingAssistant
 from shopping.lexicon import Lexicon
+from shopping.llm import ModelError
 from shopping.normalization import canonicalize
 from shopping.schema import Constraint, Conversation, Extraction, QueryPlan, Target
 
@@ -207,3 +208,76 @@ def test_new_search_does_not_inherit_a_ranking_intent(store):
     app.respond("sabse sasti kettle", "c1")
     _, trace = app.respond("black backpack kitne ka hai", "c1")
     assert trace["effective_plan"]["intent"] != "cheapest"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "kettle at least 1.5 l under 1000",
+        "kettle under 1000, at least 1.5 litre",
+        "kam se kam 1.5 litre ki kettle chahiye, 1000 ke andar",
+        "1.5 l or more kettle, 1000 se kam",
+    ],
+)
+def test_each_bound_takes_only_the_comparison_word_beside_it(store, text):
+    cat = Catalogue(store.data_dir)
+    plan, _ = canonicalize(QueryPlan(sub_category="Electric Kettles"), text, cat, None)
+    bounds = {c.field: (c.op, c.value) for c in plan.constraints}
+    assert bounds == {"capacity_l": ("gte", 1.5), "price_inr": ("lt", 1000.0)}
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["glass kettle, not plastic", "glass wali kettle chahiye, plastic wali nahi"],
+)
+def test_negation_excludes_only_the_value_it_modifies(store, text):
+    cat = Catalogue(store.data_dir)
+    plan, _ = canonicalize(QueryPlan(sub_category="Electric Kettles"), text, cat, None)
+    matches, _ = cat.search(plan)
+    assert {r["product_id"] for r in matches} == {"K3", "K4"}
+
+
+@pytest.mark.parametrize(
+    "text", ["skip the plastic and glass kettles", "plastic aur glass wali kettle mat dikhao"]
+)
+def test_negation_reaches_every_listed_value(store, text):
+    cat = Catalogue(store.data_dir)
+    plan, _ = canonicalize(QueryPlan(sub_category="Electric Kettles"), text, cat, None)
+    matches, _ = cat.search(plan)
+    assert {r["product_id"] for r in matches} == {"K2"}
+
+
+def test_feature_without_a_named_item_is_a_requirement(store):
+    cat = Catalogue(store.data_dir)
+    wants = Constraint(field="water_resistant", value=True, evidence="waterproof")
+    search = QueryPlan(sub_category="Backpacks", constraints=[wants])
+    plan, _ = canonicalize(search, "a waterproof backpack", cat, None)
+    assert [c.field for c in plan.constraints] == ["water_resistant"]
+    named = QueryPlan(sub_category="Backpacks", brand="Acme", constraints=[wants])
+    plan, _ = canonicalize(named, "is the acme backpack waterproof?", cat, None)
+    assert not plan.constraints
+    assert "water_resistant" in plan.requested_fields
+
+
+def test_product_request_beside_a_policy_phrase_reaches_the_parser(store):
+    model = FakeModel([ModelError("parser reached")])
+    app = ShoppingAssistant(store, model)
+    _, trace = app.respond("Recommend a kettle and explain returns")
+    assert not trace.get("parser_skipped_for_policy")
+    assert model.calls
+
+
+@pytest.mark.parametrize(
+    ("text", "route"),
+    [
+        ("Recommend a kettle and explain returns", "both"),
+        ("kettle tut gayi, return ho jayega?", "policy"),
+    ],
+)
+def test_policy_phrase_with_a_product_keeps_only_a_real_search(store, text, route):
+    from shopping.interpretation import Interpreter
+
+    parsed = Extraction(sub_category="Electric Kettles", product_type="kettle")
+    interpreter = Interpreter(Catalogue(store.data_dir), FakeModel([parsed]))
+    plan = interpreter.extract(text, Conversation(), {})
+    assert plan.route == route
