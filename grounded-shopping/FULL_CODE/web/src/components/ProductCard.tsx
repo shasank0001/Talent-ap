@@ -1,7 +1,33 @@
+import { useState } from "react";
 import type { Product } from "../api";
 import { STOCK_LABEL, attributeLabel, attributeValue, rupees, swatch } from "../format";
 
 const MAX_ATTRIBUTES = 4;
+
+/** Front-end only for now: confirms the request visually; nothing is sent or stored. */
+function NotifyButton() {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      className={`notify${done ? " done" : ""}`}
+      onClick={() => setDone(true)}
+      disabled={done}
+      aria-live="polite"
+    >
+      {done ? (
+        <>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden>
+            <path className="tick" d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          We'll notify you
+        </>
+      ) : (
+        "Notify me"
+      )}
+    </button>
+  );
+}
 
 /** A catalogue product exactly as stored. Out-of-stock items stay visible but are marked. */
 export function ProductCard({ product }: { product: Product }) {
@@ -45,7 +71,12 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </div>
 
-      {soldOut && <p className="sold-out-note">Can't be ordered right now (policy 2.5).</p>}
+      {soldOut && (
+        <div className="sold-out-row">
+          <p className="sold-out-note">Can't be ordered right now (policy 2.5).</p>
+          <NotifyButton />
+        </div>
+      )}
 
       {attributes.length > 0 && (
         <dl className="specs">

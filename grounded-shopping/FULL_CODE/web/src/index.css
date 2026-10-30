@@ -814,3 +814,79 @@ button:disabled {
     justify-content: flex-start;
   }
 }
+
+/* Notify-me on out-of-stock cards (UI only for now) */
+.sold-out-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.notify {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.notify:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.notify.done,
+.notify.done:disabled {
+  opacity: 1;
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+  animation: notify-pop 0.35s ease-out;
+}
+
+.notify .tick {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  animation: notify-draw 0.4s 0.1s ease-out forwards;
+}
+
+@keyframes notify-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes notify-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notify.done,
+  .notify .tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
