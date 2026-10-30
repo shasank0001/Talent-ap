@@ -1,12 +1,15 @@
 {
-  "selected_version": "2.2",
+  "selected_version": "2.3",
   "model": "mlx-community/gemma-4-e2b-it-4bit (MLX, temperature 0)",
-  "criterion": "Best frozen held-out score; test-question word lists removed (no fitting to test inputs)",
+  "criterion": "No question worse than V2.2 on dev, test key or frozen held-out; held-out tied (0.877941), so chosen on test key (+0.009) and the frozen paired-language set (29 -> 37 of 111)",
   "dev_score": 0.999062,
-  "test_provisional_score": 0.875883,
+  "test_provisional_score": 0.884483,
   "heldout_score": 0.877941,
+  "paired_language_pass": "37/111",
   "test_reference_is_official": false,
-  "source_run": "FULL_CODE/results/mlx_v2_2",
-  "predictions_sha256": "206ca0c8e575daaa69c686f29ac34c21f265b2eba218e8c82e604d1058c76da4",
-  "previous_selection": "submission/R3_predictions_gemma_v2_1.jsonl (V2.1, llama.cpp)"
+  "source_run": "FULL_CODE/results/mlx_v2_3_fixes_r2",
+  "source_commit": "b61d26a",
+  "source_note": "Produced by the shopping/ code of commit b61d26a; run.py then only relabelled parser_version from 2.2 to 2.3",
+  "predictions_sha256": "71e03779e108a7f77fcbd7fca5056ad8223cbf65a571924a3200e8b76120e580",
+  "previous_selection": "submission/R3_predictions_gemma_v2_2.jsonl (V2.2, MLX)"
 }

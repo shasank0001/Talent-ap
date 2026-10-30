@@ -1,4 +1,4 @@
-# R3 · Grounded Shopping Assistant (V2.2)
+# R3 · Grounded Shopping Assistant (V2.3)
 
 A local chat assistant for Saffron Retail's catalogue that never invents a product, price or policy. A small local model only *interprets* the shopper's words. Code searches all 5,000 products, decides between answer, clarify and refuse, copies every fact from the catalogue or policy, and verifies each citation before replying.
 
@@ -131,9 +131,23 @@ Every score below comes from the organisers' unchanged `evaluate.py`. "Test" use
 |---|---:|---:|---:|---:|---:|
 | Organiser baseline (keywords + rules) | 0.732 | 0.638 | 0.669 | – | 0 / 0 |
 | V2.1 (previous selection) | 0.943 | **0.880** | 0.838 | 3.9 / 6.1 s | 1657 / 111 |
-| **V2.2 (selected)** | **0.999** | 0.876 | **0.878** | 4.3 / 5.9 s | 1832 / 147 |
+| V2.2 | **0.999** | 0.876 | **0.878** | 4.3 / 5.9 s | 1832 / 147 |
+| **V2.3 (selected)** | **0.999** | **0.885** | **0.878** | 5.1 / 7.2 s | 1856 / 149 |
 
-Every version has 0 hallucinated prices on every set. Primary score: 1.0 is perfect, and each invented price costs −3.
+Every version has 0 hallucinated prices on every set. Primary score: 1.0 is perfect, and each invented price costs −3. Latency varies between runs on this laptop: an unchanged V2.2 rerun measured 4.9 s mean on test.
+
+**Paired-language set.** 37 shopping intents, each written in English, Hinglish and Devanagari (111 variants), frozen before any V2.3 change (`evaluation/paired/`, run with `evaluation/run_paired.py`). A variant passes when its final search matches the same products as the expected search, takes the right route, and replies in the right language.
+
+| Version | All (111) | English (37) | Hinglish (37) | Devanagari (37) | Intents passing in all 3 |
+|---|---:|---:|---:|---:|---:|
+| V2.2 | 29 | 13 | 16 | 0 | 0 |
+| **V2.3** | **37** | **18** | **19** | 0 | 0 |
+
+What changed from V2.2 to V2.3 (no question got worse on any set):
+
+- **Comparison and negation words apply only to the value beside them**, on the side their grammar allows, never across a number, comma or another value. "at least 1.5 L under 1000" had become price ≥ 1000; "glass, not plastic" had excluded glass too.
+- **A feature without a named item is a requirement.** "A backpack with a laptop compartment" stays a filter; only "does <named item> have…" turns it into a question.
+- **Product requests next to a policy phrase are kept.** "Recommend a kettle and explain returns" answers both; a policy question that merely names a product stays a policy answer.
 
 What changed from V2.1 to V2.2, and why the scores moved:
 
@@ -153,7 +167,7 @@ On held-out, V2.2 gains most on unanswerable-attribute refusals (0.50 → 1.00),
 
 Dev was used for debugging and is a development score. The test key and the held-out set are estimates of hidden-test performance; held-out is the better guide to generality, because nothing was tuned on it.
 
-V2.1 and V2.2 ran on the same machine, with the same MLX Gemma 4-bit model and settings (temperature 0, 700 output tokens). Earlier V1/V2.1 numbers measured on llama.cpp are kept in the research repository.
+V2.1, V2.2 and V2.3 ran on the same machine, with the same MLX Gemma 4-bit model and settings (temperature 0, 700 output tokens). Earlier V1/V2.1 numbers measured on llama.cpp are kept in the research repository.
 
 ## AI usage
 
@@ -183,9 +197,10 @@ V2.1 and V2.2 ran on the same machine, with the same MLX Gemma 4-bit model and s
 ## Limitations
 
 - **Test scores are estimates.** Our 150-question answer key was written by another model, which agreed with the official answers on 90% of dev actions. The held-out set is generated from templates, so it tests generality of wording and products but not long multi-constraint requests. On a separate set of 28 long compositional conversations, V2.1 fully completed only 5.
+- **Language stability is limited.** On the paired-language set, no intent passes in all three languages. Devanagari passes 0 of 37 (replies come back in English), and recipient wording ("for my father and mother") becomes a hard gender filter. Support is best described as English/Hinglish, with known limits on compositional requests.
 - **Interpretation can still be wrong in ways the verifier cannot catch.** The verifier proves that every quoted price and fact is true for the cited product, not that the product is what the shopper meant.
 - **The model sometimes misses a requirement.** Code adds typed catalogue values, units, budgets and negations it can see. Requirements outside the catalogue's vocabulary may still be omitted.
 - **Policy selection is a model decision.** A wrong but real subsection can still be quoted.
 - **Natural wording is checked for facts, not for tone.** The verifier rejects unsupported numbers, names, IDs and counts, but a paraphrase can still be clumsy or slightly vague. The product cards and policy quotes under each reply are the exact source, and the toggle in the header switches to exact catalogue wording.
 - **Mixed questions carry one action label.** A turn with both a product and a policy question gets a single combined action.
-- **Development history.** V2.1 contained word lists taken from test questions. V2.2 removes them; its rules come from the catalogue, the policy, the dev set and general language only.
+- **Development history.** V2.1 contained word lists taken from test questions. V2.2 removes them; its rules come from the catalogue, the policy, the dev set and general language only. V2.3's fixes came from an external review and the paired-language set, not from test-question failures.

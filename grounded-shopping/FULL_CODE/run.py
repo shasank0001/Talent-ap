@@ -103,7 +103,7 @@ def main():
         "answer_keys_read_by_app": False,
         "cache_enabled": args.cache_dir is not None,
         "n_predictions": len(rows),
-        "parser_version": "2.2",
+        "parser_version": "2.3",
         "data_dir": str(settings.data_dir.resolve()),
         "data_sha256": {
             name: hashlib.sha256((settings.data_dir / name).read_bytes()).hexdigest()
