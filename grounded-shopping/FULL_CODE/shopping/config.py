@@ -30,3 +30,5 @@ class Settings:
     timeout_seconds: int = field(default_factory=lambda: int(env("R3_TIMEOUT_SECONDS", "60")))
     max_attempts: int = field(default_factory=lambda: int(env("R3_MAX_ATTEMPTS", "2")))
     max_shown: int = field(default_factory=lambda: int(env("R3_MAX_SHOWN", "5")))
+    # Keep V2.3 as the default until the conflict/retry experiment is selected.
+    normalization_mode: str = field(default_factory=lambda: env("R3_NORMALIZATION_MODE", "rewrite"))

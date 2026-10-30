@@ -1,0 +1,5 @@
+{
+  "complete": false,
+  "reason": "Representation-equivalent spaced catalogue identity names were incorrectly treated as semantic conflicts. Preserve this initial run; restart after comparison bug fix.",
+  "preliminary_dev_score": 0.81
+}

@@ -39,7 +39,7 @@ class ShoppingAssistant:
         self.settings = settings
         self.catalogue = Catalogue(settings.data_dir)
         self.model = model
-        self.interpreter = Interpreter(self.catalogue, model)
+        self.interpreter = Interpreter(self.catalogue, model, settings.normalization_mode)
         self.conversations: dict[str, Conversation] = {}
         self.policy_text = (settings.data_dir / "policy.md").read_text()
         self.policy_sections = self._policy_sections(self.policy_text)

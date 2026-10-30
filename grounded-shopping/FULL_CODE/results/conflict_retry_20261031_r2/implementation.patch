@@ -1,0 +1,412 @@
+diff --git a/grounded-shopping/FULL_CODE/evaluation/run_paired.py b/grounded-shopping/FULL_CODE/evaluation/run_paired.py
+index 7591301..387d716 100644
+--- a/grounded-shopping/FULL_CODE/evaluation/run_paired.py
++++ b/grounded-shopping/FULL_CODE/evaluation/run_paired.py
+@@ -19,8 +19,10 @@ import argparse
+ import hashlib
+ import json
+ import sys
++import threading
+ import time
+ from collections import defaultdict
++from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import replace
+ from pathlib import Path
+ 
+@@ -131,14 +133,20 @@ def run_variant(service, cat, case: dict, lang: str) -> dict:
+         "reason": trace.get("reason"),
+         "route": route,
+         "route_ok": route in expect["route"],
+-        "plan": plan.model_dump(include={"sub_category", "intent", "constraints"}) if plan else None,
++        "plan": plan.model_dump(include={"sub_category", "intent", "constraints"})
++        if plan
++        else None,
+         "seconds": round(seconds, 2),
+     }
+     if expect.get("unsupported"):
+-        row["plan_ok"] = bool(effective.get("unsupported_product")) or result.get("action") in {
+-            "refuse",
+-            "clarify",
+-        } and not result.get("cited_product_ids")
++        row["plan_ok"] = bool(effective.get("unsupported_product")) or (
++            result.get("action")
++            in {
++                "refuse",
++                "clarify",
++            }
++            and not result.get("cited_product_ids")
++        )
+     elif expect.get("plan"):
+         spec = expect["plan"]
+         wanted = expected_sets(cat, spec)
+@@ -158,9 +166,7 @@ def run_variant(service, cat, case: dict, lang: str) -> dict:
+     )
+     row["reply_language"] = language(service, conversation_id, turns[-1])
+     row["language_ok"] = row["reply_language"] == want_lang
+-    checks = [row["route_ok"], row["language_ok"]] + (
+-        [row["plan_ok"]] if "plan_ok" in row else []
+-    )
++    checks = [row["route_ok"], row["language_ok"]] + ([row["plan_ok"]] if "plan_ok" in row else [])
+     row["pass"] = all(checks)
+     return row
+ 
+@@ -206,7 +212,10 @@ def main():
+     parser.add_argument("--only", nargs="*", help="Case IDs to run")
+     parser.add_argument("--base-url")
+     parser.add_argument("--model")
++    parser.add_argument("--workers", type=int, default=1)
+     args = parser.parse_args()
++    if args.workers < 1:
++        parser.error("--workers must be positive")
+     settings = Settings()
+     for key in ("base_url", "model"):
+         if getattr(args, key):
+@@ -224,24 +233,40 @@ def main():
+     from shopping.llm import LocalModel
+     from shopping.presentation import ChatService
+ 
+-    model = LocalModel(settings, None)
+-    assistant = ShoppingAssistant(settings, model)
+-    service = ChatService(assistant, None, Dialogue(model, assistant.catalogue))
++    local = threading.local()
++
++    def run(item):
++        if not hasattr(local, "service"):
++            model = LocalModel(settings, None)
++            assistant = ShoppingAssistant(settings, model)
++            local.service = ChatService(assistant, None, Dialogue(model, assistant.catalogue))
++        case, lang = item
++        return run_variant(local.service, local.service.assistant.catalogue, case, lang)
++
+     args.out.mkdir(parents=True, exist_ok=True)
+     rows = []
+-    with (args.out / "results.jsonl").open("w") as out:
+-        for case in cases:
+-            for lang in LANGUAGES:
+-                row = run_variant(service, assistant.catalogue, case, lang)
+-                rows.append(row)
+-                out.write(json.dumps(row, ensure_ascii=False) + "\n")
+-                out.flush()
+-                mark = "PASS" if row["pass"] else "FAIL"
+-                print(f"{mark} {case['id']} {lang:8} route={row['route']} "
+-                      f"plan={row.get('plan_ok', '-')} lang={row['reply_language']}", flush=True)
++    started = time.perf_counter()
++    with (
++        (args.out / "results.jsonl").open("w") as out,
++        ThreadPoolExecutor(max_workers=args.workers) as pool,
++    ):
++        items = [(case, lang) for case in cases for lang in LANGUAGES]
++        for row in pool.map(run, items):
++            rows.append(row)
++            out.write(json.dumps(row, ensure_ascii=False) + "\n")
++            out.flush()
++            mark = "PASS" if row["pass"] else "FAIL"
++            print(
++                f"{mark} {row['id']} {row['lang']:8} route={row['route']} "
++                f"plan={row.get('plan_ok', '-')} lang={row['reply_language']}",
++                flush=True,
++            )
+     summary = summarise(rows)
+     summary["cases_sha256"] = hashlib.sha256(args.cases.read_bytes()).hexdigest()
+     summary["model"] = settings.model
++    summary["normalization_mode"] = settings.normalization_mode
++    summary["workers"] = args.workers
++    summary["wall_seconds"] = time.perf_counter() - started
+     (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+     print(json.dumps({k: summary[k] for k in summary if k != "groups"}, indent=2))
+ 
+diff --git a/grounded-shopping/FULL_CODE/run.py b/grounded-shopping/FULL_CODE/run.py
+index bb7df28..3bbdad9 100644
+--- a/grounded-shopping/FULL_CODE/run.py
++++ b/grounded-shopping/FULL_CODE/run.py
+@@ -5,6 +5,9 @@ import csv
+ import hashlib
+ import json
+ import logging
++import threading
++import time
++from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import replace
+ from pathlib import Path
+ 
+@@ -13,6 +16,54 @@ from shopping.engine import ShoppingAssistant
+ from shopping.llm import LocalModel
+ 
+ 
++def batch_predict(settings, cache_dir, rows, workers, out):
++    out.parent.mkdir(parents=True, exist_ok=True)
++    trace_path = out.with_name(out.stem + "_traces.jsonl")
++    groups = {}
++    for row in rows:
++        groups.setdefault(row["conversation_id"], []).append(row)
++    local = threading.local()
++
++    def conversation(group):
++        # A model's mutable calls list and conversation state belong to one thread.
++        if not hasattr(local, "assistant"):
++            local.assistant = ShoppingAssistant(settings, LocalModel(settings, cache_dir))
++        app = local.assistant
++        output = []
++        for row in group:
++            result, trace = app.respond(row["question_text"], row["conversation_id"])
++            output.append((row, result, trace))
++        return output
++
++    started = time.perf_counter()
++    with (
++        out.open("w") as predictions,
++        trace_path.open("w") as traces,
++        ThreadPoolExecutor(max_workers=workers) as pool,
++    ):
++        i = 0
++        for output in pool.map(conversation, groups.values()):
++            for row, result, trace in output:
++                i += 1
++                result = {"question_id": row["question_id"], **result}
++                predictions.write(json.dumps(result, ensure_ascii=False) + "\n")
++                predictions.flush()
++                traces.write(
++                    json.dumps({"question_id": row["question_id"], **trace}, ensure_ascii=False)
++                    + "\n"
++                )
++                traces.flush()
++                logging.info(
++                    "%s/%s %s %s %.0f ms",
++                    i,
++                    len(rows),
++                    row["question_id"],
++                    result["action"],
++                    result["latency_ms"],
++                )
++    return time.perf_counter() - started
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--data-dir", type=Path)
+@@ -24,7 +75,12 @@ def main():
+         "--cache-dir", type=Path, help="Optional replay cache; disable for live latency benchmarks"
+     )
+     parser.add_argument("--limit", type=int)
++    parser.add_argument(
++        "--workers", type=int, default=1, help="Concurrent independent conversations"
++    )
+     args = parser.parse_args()
++    if args.workers < 1:
++        parser.error("--workers must be positive")
+     app_dir = Path(__file__).parent
+     # Runtime behaviour also depends on the glossary and prompt templates.
+     runtime = ("*.py", "glossary.json", "prompt_templates/*.txt")
+@@ -67,26 +123,7 @@ def main():
+     rows.sort(key=lambda r: (r["conversation_id"], int(r["turn"])))
+     if args.limit:
+         rows = rows[: args.limit]
+-    args.out.parent.mkdir(parents=True, exist_ok=True)
+-    trace_path = args.out.with_name(args.out.stem + "_traces.jsonl")
+-    with args.out.open("w") as predictions, trace_path.open("w") as traces:
+-        for i, row in enumerate(rows, 1):
+-            result, trace = assistant.respond(row["question_text"], row["conversation_id"])
+-            result = {"question_id": row["question_id"], **result}
+-            predictions.write(json.dumps(result, ensure_ascii=False) + "\n")
+-            predictions.flush()
+-            traces.write(
+-                json.dumps({"question_id": row["question_id"], **trace}, ensure_ascii=False) + "\n"
+-            )
+-            traces.flush()
+-            logging.info(
+-                "%s/%s %s %s %.0f ms",
+-                i,
+-                len(rows),
+-                row["question_id"],
+-                result["action"],
+-                result["latency_ms"],
+-            )
++    wall_seconds = batch_predict(settings, args.cache_dir, rows, args.workers, args.out)
+     source_changed = any(
+         hashlib.sha256(p.read_bytes()).hexdigest() != hashes[str(p.relative_to(app_dir))]
+         for p in sources
+@@ -103,7 +140,13 @@ def main():
+         "answer_keys_read_by_app": False,
+         "cache_enabled": args.cache_dir is not None,
+         "n_predictions": len(rows),
+-        "parser_version": "2.3",
++        "parser_version": "2.3"
++        if settings.normalization_mode == "rewrite"
++        else "2.3-conflict-retry",
++        "normalization_mode": settings.normalization_mode,
++        "workers": args.workers,
++        "wall_seconds": wall_seconds,
++        "questions_per_second": len(rows) / wall_seconds,
+         "data_dir": str(settings.data_dir.resolve()),
+         "data_sha256": {
+             name: hashlib.sha256((settings.data_dir / name).read_bytes()).hexdigest()
+diff --git a/grounded-shopping/FULL_CODE/shopping/config.py b/grounded-shopping/FULL_CODE/shopping/config.py
+index 97f282b..253a044 100644
+--- a/grounded-shopping/FULL_CODE/shopping/config.py
++++ b/grounded-shopping/FULL_CODE/shopping/config.py
+@@ -30,3 +30,5 @@ class Settings:
+     timeout_seconds: int = field(default_factory=lambda: int(env("R3_TIMEOUT_SECONDS", "60")))
+     max_attempts: int = field(default_factory=lambda: int(env("R3_MAX_ATTEMPTS", "2")))
+     max_shown: int = field(default_factory=lambda: int(env("R3_MAX_SHOWN", "5")))
++    # Keep V2.3 as the default until the conflict/retry experiment is selected.
++    normalization_mode: str = field(default_factory=lambda: env("R3_NORMALIZATION_MODE", "rewrite"))
+diff --git a/grounded-shopping/FULL_CODE/shopping/engine.py b/grounded-shopping/FULL_CODE/shopping/engine.py
+index 1e26245..5436fc3 100644
+--- a/grounded-shopping/FULL_CODE/shopping/engine.py
++++ b/grounded-shopping/FULL_CODE/shopping/engine.py
+@@ -39,7 +39,7 @@ class ShoppingAssistant:
+         self.settings = settings
+         self.catalogue = Catalogue(settings.data_dir)
+         self.model = model
+-        self.interpreter = Interpreter(self.catalogue, model)
++        self.interpreter = Interpreter(self.catalogue, model, settings.normalization_mode)
+         self.conversations: dict[str, Conversation] = {}
+         self.policy_text = (settings.data_dir / "policy.md").read_text()
+         self.policy_sections = self._policy_sections(self.policy_text)
+diff --git a/grounded-shopping/FULL_CODE/shopping/interpretation.py b/grounded-shopping/FULL_CODE/shopping/interpretation.py
+index f3f56e4..a098da4 100644
+--- a/grounded-shopping/FULL_CODE/shopping/interpretation.py
++++ b/grounded-shopping/FULL_CODE/shopping/interpretation.py
+@@ -5,7 +5,7 @@ import re
+ from .catalogue import Catalogue, normalise
+ from .context import ContextBuilder
+ from .lexicon import term_pattern
+-from .normalization import RANKING_WORDS, canonicalize
++from .normalization import RANKING_WORDS, NormalizationConflict, canonicalize
+ from .prompts import PARSER_SYSTEM
+ from .schema import Conversation, Extraction, QueryPlan
+ from .validation import ExtractionValidator, source_present
+@@ -35,7 +35,10 @@ MODIFIER_WORDS = (
+ 
+ 
+ class Interpreter:
+-    def __init__(self, catalogue: Catalogue, model):
++    def __init__(self, catalogue: Catalogue, model, normalization_mode: str = "rewrite"):
++        if normalization_mode not in {"rewrite", "conflict_retry"}:
++            raise ValueError(f"Unknown normalization mode: {normalization_mode}")
++        self.normalization_mode = normalization_mode
+         self.catalogue = catalogue
+         self.context = ContextBuilder(catalogue)
+         self.model = model
+@@ -189,16 +192,21 @@ class Interpreter:
+                 trace["normalized_delta"] = plan.model_dump()
+                 trace["normalization_repairs"] = notes
+                 return self.policy_or_both(plan, trace) if policy_first else plan
+-            except InterpretationError as error:
+-                trace["interpretation_attempts"].append({"status": "invalid", "error": str(error)})
++            except (InterpretationError, NormalizationConflict) as error:
++                conflicts = error.conflicts if isinstance(error, NormalizationConflict) else []
++                trace["interpretation_attempts"].append(
++                    {"status": "invalid", "error": str(error), "conflicts": conflicts}
++                )
+                 if attempt:
+-                    raise
++                    raise InterpretationError(str(error)) from error
+                 payload = {
+                     **payload,
+                     "validation_errors": str(error),
+                     "rejected_extraction": extraction.model_dump(),
+                     "repair_instruction": REPAIR_INSTRUCTION,
+                 }
++                if conflicts:
++                    payload["normalization_conflicts"] = conflicts
+         raise AssertionError("Unreachable bounded repair loop")
+ 
+     def validate(
+@@ -233,7 +241,20 @@ class Interpreter:
+             unsupported_product=extraction.unsupported_product,
+             remove_constraints=removals,
+         )
+-        plan, canonical_notes = canonicalize(plan, question, self.catalogue, state.plan)
++        if (
++            self.normalization_mode == "conflict_retry"
++            and not plan.requested_fields
++            and check.operation == "new_search"
++        ):
++            # This existing presentation default is not a shopper requirement/conflict.
++            plan.requested_fields = ["price_inr"]
++        plan, canonical_notes = canonicalize(
++            plan,
++            question,
++            self.catalogue,
++            state.plan,
++            report_only=self.normalization_mode == "conflict_retry",
++        )
+         notes = check.notes + canonical_notes
+         self.mark_unsupported(plan, extraction, question, context, check.operation, notes)
+         # State operations are application decisions; vocabulary guards may not reset them.
+diff --git a/grounded-shopping/FULL_CODE/shopping/normalization.py b/grounded-shopping/FULL_CODE/shopping/normalization.py
+index c3c9c77..65951ff 100644
+--- a/grounded-shopping/FULL_CODE/shopping/normalization.py
++++ b/grounded-shopping/FULL_CODE/shopping/normalization.py
+@@ -4,6 +4,7 @@ Each step preserves meaning: it may add a requirement the shopper explicitly typ
+ representation, but never replaces a validated operator or bound with a weaker one.
+ """
+ 
++import json
+ import re
+ 
+ from .catalogue import Catalogue, normalise
+@@ -350,10 +351,45 @@ def apply_requested_fields(plan: QueryPlan, low: str, category: str, cat: Catalo
+     return requested
+ 
+ 
++class NormalizationConflict(ValueError):
++    """Phrase rules disagree with a model plan; neither the caller nor its plan is edited."""
++
++    def __init__(self, conflicts: list[dict]):
++        self.conflicts = conflicts
++        super().__init__("Question/plan conflicts: " + json.dumps(conflicts, ensure_ascii=False))
++
++
++def semantic_value(value):
++    """Compare meaning-bearing slots, ignoring evidence text and collection order."""
++    if isinstance(value, dict):
++        return {
++            k: normalise(v)
++            if k in {"brand", "product_line"} and isinstance(v, str)
++            else semantic_value(v)
++            for k, v in value.items()
++            if k != "evidence"
++        }
++    if isinstance(value, list):
++        values = [semantic_value(v) for v in value]
++        return sorted(values, key=lambda v: json.dumps(v, sort_keys=True))
++    return value
++
++
+ def canonicalize(
+-    plan: QueryPlan, text: str, cat: Catalogue, prior: QueryPlan | None
++    plan: QueryPlan,
++    text: str,
++    cat: Catalogue,
++    prior: QueryPlan | None,
++    *,
++    report_only: bool = False,
+ ) -> tuple[QueryPlan, list[str]]:
+-    """Apply deterministic, catalogue-derived phrase mappings; retain unresolved names."""
++    """V2.3 mappings, or a read-only conflict check for the opt-in retry experiment.
++
++    In report-only mode the proposed rewrite is never returned or applied. Semantic
++    differences are reported to the existing bounded repair loop. The same phrase
++    heuristics can still be wrong; unresolved disagreements must clarify, not rewrite.
++    """
++    original = plan
+     plan = plan.model_copy(deep=True)
+     repairs: list[str] = []
+     if plan.route == "policy":
+@@ -383,4 +419,14 @@ def canonicalize(
+         plan.unsupported_product = True
+     if plan.intent != "compare":
+         plan.targets = []
++    if report_only:
++        before, after = semantic_value(original.model_dump()), semantic_value(plan.model_dump())
++        conflicts = [
++            {"slot": key, "model": before[key], "phrase_check": after[key]}
++            for key in before
++            if before[key] != after[key]
++        ]
++        if conflicts:
++            raise NormalizationConflict(conflicts)
++        return original.model_copy(deep=True), []
+     return plan, repairs

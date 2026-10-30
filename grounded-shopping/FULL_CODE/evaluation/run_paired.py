@@ -19,8 +19,10 @@ import argparse
 import hashlib
 import json
 import sys
+import threading
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
@@ -131,14 +133,20 @@ def run_variant(service, cat, case: dict, lang: str) -> dict:
         "reason": trace.get("reason"),
         "route": route,
         "route_ok": route in expect["route"],
-        "plan": plan.model_dump(include={"sub_category", "intent", "constraints"}) if plan else None,
+        "plan": plan.model_dump(include={"sub_category", "intent", "constraints"})
+        if plan
+        else None,
         "seconds": round(seconds, 2),
     }
     if expect.get("unsupported"):
-        row["plan_ok"] = bool(effective.get("unsupported_product")) or result.get("action") in {
-            "refuse",
-            "clarify",
-        } and not result.get("cited_product_ids")
+        row["plan_ok"] = bool(effective.get("unsupported_product")) or (
+            result.get("action")
+            in {
+                "refuse",
+                "clarify",
+            }
+            and not result.get("cited_product_ids")
+        )
     elif expect.get("plan"):
         spec = expect["plan"]
         wanted = expected_sets(cat, spec)
@@ -158,9 +166,7 @@ def run_variant(service, cat, case: dict, lang: str) -> dict:
     )
     row["reply_language"] = language(service, conversation_id, turns[-1])
     row["language_ok"] = row["reply_language"] == want_lang
-    checks = [row["route_ok"], row["language_ok"]] + (
-        [row["plan_ok"]] if "plan_ok" in row else []
-    )
+    checks = [row["route_ok"], row["language_ok"]] + ([row["plan_ok"]] if "plan_ok" in row else [])
     row["pass"] = all(checks)
     return row
 
@@ -206,7 +212,10 @@ def main():
     parser.add_argument("--only", nargs="*", help="Case IDs to run")
     parser.add_argument("--base-url")
     parser.add_argument("--model")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be positive")
     settings = Settings()
     for key in ("base_url", "model"):
         if getattr(args, key):
@@ -224,24 +233,40 @@ def main():
     from shopping.llm import LocalModel
     from shopping.presentation import ChatService
 
-    model = LocalModel(settings, None)
-    assistant = ShoppingAssistant(settings, model)
-    service = ChatService(assistant, None, Dialogue(model, assistant.catalogue))
+    local = threading.local()
+
+    def run(item):
+        if not hasattr(local, "service"):
+            model = LocalModel(settings, None)
+            assistant = ShoppingAssistant(settings, model)
+            local.service = ChatService(assistant, None, Dialogue(model, assistant.catalogue))
+        case, lang = item
+        return run_variant(local.service, local.service.assistant.catalogue, case, lang)
+
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []
-    with (args.out / "results.jsonl").open("w") as out:
-        for case in cases:
-            for lang in LANGUAGES:
-                row = run_variant(service, assistant.catalogue, case, lang)
-                rows.append(row)
-                out.write(json.dumps(row, ensure_ascii=False) + "\n")
-                out.flush()
-                mark = "PASS" if row["pass"] else "FAIL"
-                print(f"{mark} {case['id']} {lang:8} route={row['route']} "
-                      f"plan={row.get('plan_ok', '-')} lang={row['reply_language']}", flush=True)
+    started = time.perf_counter()
+    with (
+        (args.out / "results.jsonl").open("w") as out,
+        ThreadPoolExecutor(max_workers=args.workers) as pool,
+    ):
+        items = [(case, lang) for case in cases for lang in LANGUAGES]
+        for row in pool.map(run, items):
+            rows.append(row)
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            out.flush()
+            mark = "PASS" if row["pass"] else "FAIL"
+            print(
+                f"{mark} {row['id']} {row['lang']:8} route={row['route']} "
+                f"plan={row.get('plan_ok', '-')} lang={row['reply_language']}",
+                flush=True,
+            )
     summary = summarise(rows)
     summary["cases_sha256"] = hashlib.sha256(args.cases.read_bytes()).hexdigest()
     summary["model"] = settings.model
+    summary["normalization_mode"] = settings.normalization_mode
+    summary["workers"] = args.workers
+    summary["wall_seconds"] = time.perf_counter() - started
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({k: summary[k] for k in summary if k != "groups"}, indent=2))
 

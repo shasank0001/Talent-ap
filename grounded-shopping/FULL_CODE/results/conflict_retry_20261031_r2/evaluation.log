@@ -1,0 +1,1239 @@
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/serial_dev.jsonl --workers 1
+2026-10-31 02:48:11,498 INFO 1/40 Q-RXB8IWG9 clarify 4114 ms
+2026-10-31 02:48:15,026 INFO 2/40 Q-CMQ3FPMX answer 3523 ms
+2026-10-31 02:48:19,783 INFO 3/40 Q-XQWWSYGH answer 4762 ms
+2026-10-31 02:48:23,755 INFO 4/40 Q-D05POKH6 answer 3973 ms
+2026-10-31 02:48:27,759 INFO 5/40 Q-Y9NLBBEV refuse 4004 ms
+2026-10-31 02:48:30,572 INFO 6/40 Q-YG14JRUQ refuse 2808 ms
+2026-10-31 02:48:34,120 INFO 7/40 Q-IIFETJOE answer 3553 ms
+2026-10-31 02:48:38,462 INFO 8/40 Q-RANYU7GE answer 4336 ms
+2026-10-31 02:48:42,122 INFO 9/40 Q-2C3Q37ML answer 3666 ms
+2026-10-31 02:48:46,688 INFO 10/40 Q-B2YN4N72 answer 4565 ms
+2026-10-31 02:48:50,465 INFO 11/40 Q-YZLP9KRR answer 3777 ms
+2026-10-31 02:48:54,400 INFO 12/40 Q-UMO19NS5 refuse 3935 ms
+2026-10-31 02:48:58,058 INFO 13/40 Q-UOYN6V5C answer 3658 ms
+2026-10-31 02:48:58,624 INFO 14/40 Q-IP1IGOII answer 566 ms
+2026-10-31 02:49:02,556 INFO 15/40 Q-ZPN921HY clarify 3932 ms
+2026-10-31 02:49:03,085 INFO 16/40 Q-ZUI0PLEJ answer 529 ms
+2026-10-31 02:49:11,093 INFO 17/40 Q-7H7GW2B2 answer 3213 ms
+2026-10-31 02:49:11,093 INFO 18/40 Q-NMB578C9 answer 4791 ms
+2026-10-31 02:49:14,285 INFO 19/40 Q-0PTSKHTK clarify 3196 ms
+2026-10-31 02:49:17,865 INFO 20/40 Q-UWWAQR9T refuse 3580 ms
+2026-10-31 02:49:21,852 INFO 21/40 Q-KG0KEE41 answer 3987 ms
+2026-10-31 02:49:25,157 INFO 22/40 Q-X48IIMR8 answer 3301 ms
+2026-10-31 02:49:29,713 INFO 23/40 Q-KXM3IIAY refuse 4560 ms
+2026-10-31 02:49:34,320 INFO 24/40 Q-9Q857FIY answer 4604 ms
+2026-10-31 02:49:44,548 INFO 25/40 Q-P5R7I2KZ clarify 4038 ms
+2026-10-31 02:49:44,548 INFO 26/40 Q-KF5FBDIZ answer 6194 ms
+2026-10-31 02:49:51,864 INFO 27/40 Q-F1K4SEQW refuse 7317 ms
+2026-10-31 02:49:54,682 INFO 28/40 Q-AEVLL1O2 refuse 2818 ms
+2026-10-31 02:49:59,028 INFO 29/40 Q-EGWKMMK3 answer 4346 ms
+2026-10-31 02:50:02,793 INFO 30/40 Q-EZ84TPSW clarify 3765 ms
+2026-10-31 02:50:06,370 INFO 31/40 Q-CKQ8UO0K clarify 3576 ms
+2026-10-31 02:50:11,204 INFO 32/40 Q-DHPTAIUS refuse 4834 ms
+2026-10-31 02:50:14,337 INFO 33/40 Q-M5PD88YP answer 3133 ms
+2026-10-31 02:50:18,403 INFO 34/40 Q-3F8Z8VH6 refuse 4066 ms
+2026-10-31 02:50:22,242 INFO 35/40 Q-6KYHGJA0 answer 3833 ms
+2026-10-31 02:50:25,634 INFO 36/40 Q-1WYDM9S7 refuse 3397 ms
+2026-10-31 02:50:30,886 INFO 37/40 Q-AZS7PWOJ answer 5252 ms
+2026-10-31 02:50:34,652 INFO 38/40 Q-WRKMWVWS answer 3761 ms
+2026-10-31 02:50:38,363 INFO 39/40 Q-7HVRA0UR clarify 3716 ms
+2026-10-31 02:50:41,922 INFO 40/40 Q-WXOEQ8Q1 clarify 3564 ms
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/dev.jsonl --workers 4
+2026-10-31 02:50:49,487 INFO 1/40 Q-RXB8IWG9 clarify 6880 ms
+2026-10-31 02:50:49,487 INFO 2/40 Q-CMQ3FPMX answer 5844 ms
+2026-10-31 02:50:51,817 INFO 3/40 Q-XQWWSYGH answer 9372 ms
+2026-10-31 02:50:51,817 INFO 4/40 Q-D05POKH6 answer 7241 ms
+2026-10-31 02:50:56,424 INFO 5/40 Q-Y9NLBBEV refuse 7934 ms
+2026-10-31 02:50:56,424 INFO 6/40 Q-YG14JRUQ refuse 5299 ms
+2026-10-31 02:50:56,430 INFO 7/40 Q-IIFETJOE answer 6491 ms
+2026-10-31 02:50:59,202 INFO 8/40 Q-RANYU7GE answer 7385 ms
+2026-10-31 02:51:01,090 INFO 9/40 Q-2C3Q37ML answer 6303 ms
+2026-10-31 02:51:03,595 INFO 10/40 Q-B2YN4N72 answer 7269 ms
+2026-10-31 02:51:03,596 INFO 11/40 Q-YZLP9KRR answer 6702 ms
+2026-10-31 02:51:06,654 INFO 12/40 Q-UMO19NS5 refuse 7452 ms
+2026-10-31 02:51:07,714 INFO 13/40 Q-UOYN6V5C answer 6624 ms
+2026-10-31 02:51:07,714 INFO 14/40 Q-IP1IGOII answer 918 ms
+2026-10-31 02:51:10,301 INFO 15/40 Q-ZPN921HY clarify 6705 ms
+2026-10-31 02:51:10,301 INFO 16/40 Q-ZUI0PLEJ answer 865 ms
+2026-10-31 02:51:19,254 INFO 17/40 Q-7H7GW2B2 answer 5844 ms
+2026-10-31 02:51:19,255 INFO 18/40 Q-NMB578C9 answer 8496 ms
+2026-10-31 02:51:19,255 INFO 19/40 Q-0PTSKHTK clarify 5871 ms
+2026-10-31 02:51:19,255 INFO 20/40 Q-UWWAQR9T refuse 6028 ms
+2026-10-31 02:51:19,255 INFO 21/40 Q-KG0KEE41 answer 6718 ms
+2026-10-31 02:51:19,255 INFO 22/40 Q-X48IIMR8 answer 6264 ms
+2026-10-31 02:51:21,036 INFO 23/40 Q-KXM3IIAY refuse 7295 ms
+2026-10-31 02:51:25,234 INFO 24/40 Q-9Q857FIY answer 8215 ms
+2026-10-31 02:51:35,720 INFO 25/40 Q-P5R7I2KZ clarify 6959 ms
+2026-10-31 02:51:35,720 INFO 26/40 Q-KF5FBDIZ answer 9972 ms
+2026-10-31 02:51:35,720 INFO 27/40 Q-F1K4SEQW refuse 11757 ms
+2026-10-31 02:51:35,720 INFO 28/40 Q-AEVLL1O2 refuse 4716 ms
+2026-10-31 02:51:35,720 INFO 29/40 Q-EGWKMMK3 answer 7192 ms
+2026-10-31 02:51:35,721 INFO 30/40 Q-EZ84TPSW clarify 5705 ms
+2026-10-31 02:51:37,109 INFO 31/40 Q-CKQ8UO0K clarify 6102 ms
+2026-10-31 02:51:39,958 INFO 32/40 Q-DHPTAIUS refuse 8495 ms
+2026-10-31 02:51:39,959 INFO 33/40 Q-M5PD88YP answer 5260 ms
+2026-10-31 02:51:42,438 INFO 34/40 Q-3F8Z8VH6 refuse 6718 ms
+2026-10-31 02:51:43,924 INFO 35/40 Q-6KYHGJA0 answer 6815 ms
+2026-10-31 02:51:44,354 INFO 36/40 Q-1WYDM9S7 refuse 6667 ms
+2026-10-31 02:51:48,539 INFO 37/40 Q-AZS7PWOJ answer 8592 ms
+2026-10-31 02:51:48,685 INFO 38/40 Q-WRKMWVWS answer 6252 ms
+2026-10-31 02:51:49,313 INFO 39/40 Q-7HVRA0UR clarify 5394 ms
+2026-10-31 02:51:49,558 INFO 40/40 Q-WXOEQ8Q1 clarify 5210 ms
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py --submission /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/dev.jsonl --truth /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev_truth.jsonl --data-dir /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/dev/score.json --details
+================================================================
+R3 Grounded Shopping Assistant — score on 40 questions
+================================================================
+PRIMARY SCORE            : 1.0000   (best 1.0, can be negative)
+Action accuracy          : 1.000
+Refusal  P/R/F1          : 1.000 / 1.000 / 1.000
+Clarify  P/R/F1          : 1.000 / 1.000 / 1.000
+Grounded (action right)  : 1.000
+Helpfulness (action right): 1.000
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 6645.56 / 9401.92
+Tokens mean in/out       : 1934.17 / 244.93
+Score by question type   :
+   answer_attribute             +1.000  (n=3)
+   answer_compare               +1.000  (n=1)
+   answer_filter                +1.000  (n=3)
+   answer_lookup                +1.000  (n=9)
+   answer_policy                +1.000  (n=4)
+   answer_superlative           +1.000  (n=2)
+   clarify_ambiguous            +1.000  (n=8)
+   refuse_out_of_catalogue      +1.000  (n=6)
+   refuse_policy_gap            +1.000  (n=1)
+   refuse_unanswerable          +1.000  (n=3)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/dev/score.json  (+ score_details.jsonl)
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/dev.jsonl --workers 4
+2026-10-31 02:51:57,181 INFO 1/40 Q-RXB8IWG9 clarify 6686 ms
+2026-10-31 02:52:02,963 INFO 2/40 Q-CMQ3FPMX clarify 12441 ms
+2026-10-31 02:52:02,963 INFO 3/40 Q-XQWWSYGH answer 8945 ms
+2026-10-31 02:52:04,737 INFO 4/40 Q-D05POKH6 clarify 14303 ms
+2026-10-31 02:52:10,540 INFO 5/40 Q-Y9NLBBEV refuse 13358 ms
+2026-10-31 02:52:11,478 INFO 6/40 Q-YG14JRUQ refuse 12062 ms
+2026-10-31 02:52:11,478 INFO 7/40 Q-IIFETJOE answer 5908 ms
+2026-10-31 02:52:19,253 INFO 8/40 Q-RANYU7GE clarify 14521 ms
+2026-10-31 02:52:19,253 INFO 9/40 Q-2C3Q37ML answer 6106 ms
+2026-10-31 02:52:19,253 INFO 10/40 Q-B2YN4N72 answer 6878 ms
+2026-10-31 02:52:24,476 INFO 11/40 Q-YZLP9KRR answer 12999 ms
+2026-10-31 02:52:29,287 INFO 12/40 Q-UMO19NS5 clarify 14311 ms
+2026-10-31 02:52:29,287 INFO 13/40 Q-UOYN6V5C answer 6397 ms
+2026-10-31 02:52:29,287 INFO 14/40 Q-IP1IGOII answer 905 ms
+2026-10-31 02:52:29,287 INFO 15/40 Q-ZPN921HY clarify 6945 ms
+2026-10-31 02:52:29,287 INFO 16/40 Q-ZUI0PLEJ answer 1030 ms
+2026-10-31 02:52:39,518 INFO 17/40 Q-7H7GW2B2 answer 5976 ms
+2026-10-31 02:52:39,518 INFO 18/40 Q-NMB578C9 answer 9065 ms
+2026-10-31 02:52:39,523 INFO 19/40 Q-0PTSKHTK clarify 6236 ms
+2026-10-31 02:52:39,529 INFO 20/40 Q-UWWAQR9T refuse 11563 ms
+2026-10-31 02:52:39,529 INFO 21/40 Q-KG0KEE41 answer 7542 ms
+2026-10-31 02:52:39,529 INFO 22/40 Q-X48IIMR8 answer 5220 ms
+2026-10-31 02:52:44,067 INFO 23/40 Q-KXM3IIAY refuse 7767 ms
+2026-10-31 02:52:44,566 INFO 24/40 Q-9Q857FIY answer 7737 ms
+2026-10-31 02:53:06,966 INFO 25/40 Q-P5R7I2KZ clarify 7025 ms
+2026-10-31 02:53:06,966 INFO 26/40 Q-KF5FBDIZ clarify 21274 ms
+2026-10-31 02:53:06,966 INFO 27/40 Q-F1K4SEQW refuse 11861 ms
+2026-10-31 02:53:06,966 INFO 28/40 Q-AEVLL1O2 refuse 8766 ms
+2026-10-31 02:53:06,966 INFO 29/40 Q-EGWKMMK3 answer 7420 ms
+2026-10-31 02:53:06,972 INFO 30/40 Q-EZ84TPSW clarify 6637 ms
+2026-10-31 02:53:06,972 INFO 31/40 Q-CKQ8UO0K clarify 5855 ms
+2026-10-31 02:53:06,972 INFO 32/40 Q-DHPTAIUS refuse 8102 ms
+2026-10-31 02:53:06,972 INFO 33/40 Q-M5PD88YP answer 5370 ms
+2026-10-31 02:53:06,972 INFO 34/40 Q-3F8Z8VH6 refuse 6598 ms
+2026-10-31 02:53:07,248 INFO 35/40 Q-6KYHGJA0 answer 6313 ms
+2026-10-31 02:53:09,530 INFO 36/40 Q-1WYDM9S7 refuse 6319 ms
+2026-10-31 02:53:18,115 INFO 37/40 Q-AZS7PWOJ clarify 13507 ms
+2026-10-31 02:53:18,115 INFO 38/40 Q-WRKMWVWS answer 6067 ms
+2026-10-31 02:53:18,115 INFO 39/40 Q-7HVRA0UR clarify 5677 ms
+2026-10-31 02:53:18,115 INFO 40/40 Q-WXOEQ8Q1 clarify 5272 ms
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py --submission /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/dev.jsonl --truth /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev_truth.jsonl --data-dir /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/dev/score.json --details
+================================================================
+R3 Grounded Shopping Assistant — score on 40 questions
+================================================================
+PRIMARY SCORE            : 0.8500   (best 1.0, can be negative)
+Action accuracy          : 0.850
+Refusal  P/R/F1          : 1.000 / 0.900 / 0.947
+Clarify  P/R/F1          : 0.571 / 1.000 / 0.727
+Grounded (action right)  : 1.000
+Helpfulness (action right): 1.000
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 8424.09 / 14321.39
+Tokens mean in/out       : 2516.05 / 316.45
+Score by question type   :
+   answer_attribute             +0.667  (n=3)
+   answer_compare               +0.000  (n=1)
+   answer_filter                +0.667  (n=3)
+   answer_lookup                +0.778  (n=9)
+   answer_policy                +1.000  (n=4)
+   answer_superlative           +1.000  (n=2)
+   clarify_ambiguous            +1.000  (n=8)
+   refuse_out_of_catalogue      +1.000  (n=6)
+   refuse_policy_gap            +1.000  (n=1)
+   refuse_unanswerable          +0.667  (n=3)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/dev/score.json  (+ score_details.jsonl)
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_test.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/test.jsonl --workers 4
+2026-10-31 02:53:24,984 INFO 1/150 Q-PMOBW5ZL answer 5870 ms
+2026-10-31 02:53:25,761 INFO 2/150 Q-4AMB0TDK refuse 6652 ms
+2026-10-31 02:53:25,956 INFO 3/150 Q-ZXL3DBL9 answer 6782 ms
+2026-10-31 02:53:27,309 INFO 4/150 Q-0EI6RR8D answer 8232 ms
+2026-10-31 02:53:27,309 INFO 5/150 Q-GOIAHM1E answer 1590 ms
+2026-10-31 02:53:39,738 INFO 6/150 Q-89KF4L3S refuse 13974 ms
+2026-10-31 02:53:39,742 INFO 7/150 Q-D4ASFWGU refuse 4894 ms
+2026-10-31 02:53:39,743 INFO 8/150 Q-WYBI6N69 answer 7517 ms
+2026-10-31 02:53:39,743 INFO 9/150 Q-TLYLNMJ9 answer 6774 ms
+2026-10-31 02:53:42,111 INFO 10/150 Q-AT5RUPZU refuse 11255 ms
+2026-10-31 02:53:48,909 INFO 11/150 Q-LUUDDHXJ clarify 14817 ms
+2026-10-31 02:53:48,914 INFO 12/150 Q-CSR04HLM answer 5106 ms
+2026-10-31 02:53:48,920 INFO 13/150 Q-MKR7R76E refuse 6461 ms
+2026-10-31 02:53:48,920 INFO 14/150 Q-ZKZ3H35O refuse 4598 ms
+2026-10-31 02:53:48,920 INFO 15/150 Q-LWY12PK8 answer 6801 ms
+2026-10-31 02:53:48,920 INFO 16/150 Q-5ZSCR0YX refuse 626 ms
+2026-10-31 02:53:51,528 INFO 17/150 Q-B12NSYC9 answer 6569 ms
+2026-10-31 02:53:52,500 INFO 18/150 Q-26Z7YI2S answer 6841 ms
+2026-10-31 02:53:56,465 INFO 19/150 Q-N8O9PQUJ answer 7565 ms
+2026-10-31 02:54:02,184 INFO 20/150 Q-JCUP1B6H clarify 13277 ms
+2026-10-31 02:54:02,184 INFO 21/150 Q-BBDHETLG clarify 6911 ms
+2026-10-31 02:54:02,184 INFO 22/150 Q-B2K1ZV99 answer 7442 ms
+2026-10-31 02:54:02,184 INFO 23/150 Q-HG6BN7Q0 refuse 5225 ms
+2026-10-31 02:54:12,013 INFO 24/150 Q-QLBUSRQ0 answer 6147 ms
+2026-10-31 02:54:12,013 INFO 25/150 Q-VT5PZAVI answer 7425 ms
+2026-10-31 02:54:12,013 INFO 26/150 Q-DIP6XIEG answer 1 ms
+2026-10-31 02:54:12,013 INFO 27/150 Q-XSZ6NVAF refuse 7509 ms
+2026-10-31 02:54:12,018 INFO 28/150 Q-UP7IZIQF refuse 4064 ms
+2026-10-31 02:54:15,006 INFO 29/150 Q-GCGS0PKO clarify 12822 ms
+2026-10-31 02:54:15,006 INFO 30/150 Q-9TCNOOAL clarify 6735 ms
+2026-10-31 02:54:15,628 INFO 31/150 Q-IJL3PG1X refuse 8177 ms
+2026-10-31 02:54:24,777 INFO 32/150 Q-7QL6AVO5 clarify 12765 ms
+2026-10-31 02:54:24,777 INFO 33/150 Q-G7XBIT2N refuse 12082 ms
+2026-10-31 02:54:24,777 INFO 34/150 Q-OW3H9TWN refuse 7457 ms
+2026-10-31 02:54:24,777 INFO 35/150 Q-FTJKC20S answer 6030 ms
+2026-10-31 02:54:29,257 INFO 36/150 Q-NKY4MFFV refuse 7598 ms
+2026-10-31 02:54:29,257 INFO 37/150 Q-NZY9V2L6 clarify 6596 ms
+2026-10-31 02:54:32,332 INFO 38/150 Q-B8AO5EPW answer 7761 ms
+2026-10-31 02:54:32,332 INFO 39/150 Q-EAJHV6TK refuse 1307 ms
+2026-10-31 02:54:33,033 INFO 40/150 Q-PNVLFI30 answer 6944 ms
+2026-10-31 02:54:36,231 INFO 41/150 Q-82YV25PF refuse 7167 ms
+2026-10-31 02:54:36,680 INFO 42/150 Q-WLMZBXVK answer 7423 ms
+2026-10-31 02:54:39,451 INFO 43/150 Q-NB4W13P1 answer 7119 ms
+2026-10-31 02:54:40,615 INFO 44/150 Q-741UXCOR answer 7577 ms
+2026-10-31 02:54:42,850 INFO 45/150 Q-WCXL9NPW refuse 6624 ms
+2026-10-31 02:54:44,339 INFO 46/150 Q-5BE894Y9 refuse 7658 ms
+2026-10-31 02:54:45,741 INFO 47/150 Q-5J9MELVU clarify 6286 ms
+2026-10-31 02:54:47,897 INFO 48/150 Q-2JDZB59S answer 7291 ms
+2026-10-31 02:54:50,171 INFO 49/150 Q-72YC7U7H answer 7316 ms
+2026-10-31 02:54:57,870 INFO 50/150 Q-CFBT45V2 refuse 13532 ms
+2026-10-31 02:54:57,870 INFO 51/150 Q-MV08P3DL answer 7664 ms
+2026-10-31 02:54:57,870 INFO 52/150 Q-R0GVT7Q8 answer 6830 ms
+2026-10-31 02:55:04,546 INFO 53/150 Q-I21GWEX9 clarify 14381 ms
+2026-10-31 02:55:04,551 INFO 54/150 Q-AMWY5I08 clarify 6471 ms
+2026-10-31 02:55:04,554 INFO 55/150 Q-TE0UGUZQ answer 7203 ms
+2026-10-31 02:55:04,950 INFO 56/150 Q-2T6XSXYB refuse 7081 ms
+2026-10-31 02:55:05,830 INFO 57/150 Q-VXWTLL2Y clarify 5958 ms
+2026-10-31 02:55:16,996 INFO 58/150 Q-M7F6N7CQ clarify 15066 ms
+2026-10-31 02:55:16,996 INFO 59/150 Q-MDUP7IMZ answer 7173 ms
+2026-10-31 02:55:21,055 INFO 60/150 Q-PIXS6SVK clarify 16104 ms
+2026-10-31 02:55:21,055 INFO 61/150 Q-3DC8D6M9 refuse 6558 ms
+2026-10-31 02:55:21,056 INFO 62/150 Q-RZEYWOCX refuse 6699 ms
+2026-10-31 02:55:26,162 INFO 63/150 Q-36SGG0EQ clarify 13774 ms
+2026-10-31 02:55:26,163 INFO 64/150 Q-H6QPIENN refuse 7666 ms
+2026-10-31 02:55:26,168 INFO 65/150 Q-V8V73RAI answer 6918 ms
+2026-10-31 02:55:26,902 INFO 66/150 Q-Z9WT7M4H clarify 5847 ms
+2026-10-31 02:55:32,922 INFO 67/150 Q-WQQARNNZ answer 8260 ms
+2026-10-31 02:55:39,994 INFO 68/150 Q-4LGTZDXP clarify 7079 ms
+2026-10-31 02:55:39,994 INFO 69/150 Q-O51CGHE7 answer 7578 ms
+2026-10-31 02:55:39,994 INFO 70/150 Q-SAU0ORRM answer 7314 ms
+2026-10-31 02:55:40,000 INFO 71/150 Q-IPMXDGV5 answer 4914 ms
+2026-10-31 02:55:40,000 INFO 72/150 Q-1T8C5HBB refuse 6949 ms
+2026-10-31 02:55:40,000 INFO 73/150 Q-RQHNQJRJ refuse 1 ms
+2026-10-31 02:55:40,000 INFO 74/150 Q-7Y6WIS2G answer 6379 ms
+2026-10-31 02:55:45,592 INFO 75/150 Q-4SH7I33M clarify 12115 ms
+2026-10-31 02:55:45,592 INFO 76/150 Q-EALW21VL clarify 6123 ms
+2026-10-31 02:55:58,912 WARNING Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing an object at line 12 column 0 [type=json_invalid, input_value='{\n  "operation": "new_s...\n  "product_line": {\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/jso
+2026-10-31 02:56:05,354 INFO 77/150 Q-YQXB0A29 refuse 26053 ms
+2026-10-31 02:56:05,354 INFO 78/150 Q-AFI6MTCA clarify 13713 ms
+2026-10-31 02:56:05,354 INFO 79/150 Q-Q98R0V79 clarify 7167 ms
+2026-10-31 02:56:05,355 INFO 80/150 Q-H73U75UJ refuse 5680 ms
+2026-10-31 02:56:05,355 INFO 81/150 Q-16DS70P0 refuse 8932 ms
+2026-10-31 02:56:13,748 INFO 82/150 Q-BCFSUVF5 refuse 11091 ms
+2026-10-31 02:56:13,748 INFO 83/150 Q-7REIEJUB clarify 10600 ms
+2026-10-31 02:56:13,748 INFO 84/150 Q-UC5KUVJ2 clarify 5993 ms
+2026-10-31 02:56:13,754 INFO 85/150 Q-4N2YV3BX clarify 7756 ms
+2026-10-31 02:56:13,755 INFO 86/150 Q-44VR40B7 refuse 13065 ms
+2026-10-31 02:56:13,755 INFO 87/150 Q-UN714T0Z answer 7235 ms
+2026-10-31 02:56:13,755 INFO 88/150 Q-MXLRREMX answer 1694 ms
+2026-10-31 02:56:15,679 INFO 89/150 Q-1DW69UPJ clarify 6529 ms
+2026-10-31 02:56:19,631 INFO 90/150 Q-JCVVX32M answer 7042 ms
+2026-10-31 02:56:19,632 INFO 91/150 Q-OO16NDEH answer 5599 ms
+2026-10-31 02:56:20,871 INFO 92/150 Q-QS00G3B4 clarify 7123 ms
+2026-10-31 02:56:23,440 INFO 93/150 Q-F4JXO3LS clarify 7760 ms
+2026-10-31 02:56:25,679 INFO 94/150 Q-K3TJP6GV answer 6804 ms
+2026-10-31 02:56:29,031 INFO 95/150 Q-O8EW5M77 answer 1827 ms
+2026-10-31 02:56:29,037 INFO 96/150 Q-QHOASXQA answer 5839 ms
+2026-10-31 02:56:29,037 INFO 97/150 Q-6WATHHTW answer 1734 ms
+2026-10-31 02:56:29,037 INFO 98/150 Q-EH1FDBSV clarify 7562 ms
+2026-10-31 02:56:30,472 INFO 99/150 Q-FHBHWMTC clarify 7033 ms
+2026-10-31 02:56:32,146 INFO 100/150 Q-3A1BK8Z0 answer 6475 ms
+2026-10-31 02:56:35,776 INFO 101/150 Q-V1K02NYN answer 7343 ms
+2026-10-31 02:56:35,776 INFO 102/150 Q-R9E7Q5VL refuse 5937 ms
+2026-10-31 02:56:38,985 INFO 103/150 Q-TQ7CEURV answer 8513 ms
+2026-10-31 02:56:39,010 INFO 104/150 Q-9XF00OH4 answer 6864 ms
+2026-10-31 02:56:50,933 INFO 105/150 Q-CSW3VJPS answer 15964 ms
+2026-10-31 02:56:50,933 INFO 106/150 Q-OKUPNJN8 refuse 7602 ms
+2026-10-31 02:56:50,933 INFO 107/150 Q-ZCVF8ECL refuse 6627 ms
+2026-10-31 02:56:50,933 INFO 108/150 Q-10HI3LDB answer 6629 ms
+2026-10-31 02:56:50,934 INFO 109/150 Q-Q5OAUJ4Q answer 6130 ms
+2026-10-31 02:57:04,290 INFO 110/150 Q-D6K9KQMY answer 5553 ms
+2026-10-31 02:57:04,291 INFO 111/150 Q-FMP5SPB4 answer 6606 ms
+2026-10-31 02:57:04,291 INFO 112/150 Q-OCQIPLXY clarify 6515 ms
+2026-10-31 02:57:04,291 INFO 113/150 Q-XKL4RNC2 refuse 7321 ms
+2026-10-31 02:57:09,354 WARNING Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing an object at line 11 column 19 [type=json_invalid, input_value='{\n  "operation": "new_s...},\n  "product_line": {', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/js
+2026-10-31 02:57:27,829 WARNING Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 3 column 2 [type=json_invalid, input_value='{\n  "operation": "new_search",\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+2026-10-31 02:57:27,835 INFO 114/150 Q-9M69KBXA refuse 38326 ms
+2026-10-31 02:57:27,835 INFO 115/150 Q-5ANSRN3H clarify 11455 ms
+2026-10-31 02:57:27,835 INFO 116/150 Q-VVGR30B0 refuse 1208 ms
+2026-10-31 02:57:27,835 INFO 117/150 Q-LXMCLJUW answer 6218 ms
+2026-10-31 02:57:27,835 INFO 118/150 Q-H479AOMG refuse 6744 ms
+2026-10-31 02:57:27,835 INFO 119/150 Q-H7IWJX25 answer 7839 ms
+2026-10-31 02:57:27,835 INFO 120/150 Q-U0ZG8U38 clarify 6901 ms
+2026-10-31 02:57:27,835 INFO 121/150 Q-9NIREILP answer 1443 ms
+2026-10-31 02:57:27,835 INFO 122/150 Q-Z5IP8AOU clarify 6550 ms
+2026-10-31 02:57:27,836 INFO 123/150 Q-Z739P7NK answer 7671 ms
+2026-10-31 02:57:27,836 INFO 124/150 Q-CZI3VAVS clarify 11767 ms
+2026-10-31 02:57:27,836 INFO 125/150 Q-DLA5NOTA answer 6738 ms
+2026-10-31 02:57:27,836 INFO 126/150 Q-RZ35EPND answer 5966 ms
+2026-10-31 02:57:31,083 INFO 127/150 Q-B2IWLQZQ answer 9220 ms
+2026-10-31 02:57:31,083 INFO 128/150 Q-18IQ968N answer 7398 ms
+2026-10-31 02:57:31,083 INFO 129/150 Q-GJMQAF2A answer 2239 ms
+2026-10-31 02:57:33,221 INFO 130/150 Q-XLGKVDRM refuse 7117 ms
+2026-10-31 02:57:34,859 INFO 131/150 Q-QESX84E6 clarify 7025 ms
+2026-10-31 02:57:44,562 INFO 132/150 Q-RQGDGOTG answer 14210 ms
+2026-10-31 02:57:45,766 INFO 133/150 Q-NL6OPBMT clarify 14683 ms
+2026-10-31 02:57:45,771 INFO 134/150 Q-U74FYCE9 clarify 5941 ms
+2026-10-31 02:57:45,771 INFO 135/150 Q-7GDNIEIF answer 6245 ms
+2026-10-31 02:57:57,365 WARNING Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 14 column 4 [type=json_invalid, input_value='{\n  "operation": "new_s...   "evidence": ""\n  },', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+2026-10-31 02:58:15,151 INFO 136/150 Q-EFIHUKHT refuse 35995 ms
+2026-10-31 02:58:15,151 INFO 137/150 Q-HTQYHGG9 answer 5976 ms
+2026-10-31 02:58:15,151 INFO 138/150 Q-PQ0GVJFN answer 8142 ms
+2026-10-31 02:58:15,152 INFO 139/150 Q-JZ0FU2W3 answer 1 ms
+2026-10-31 02:58:15,152 INFO 140/150 Q-QH4M6YRK clarify 5832 ms
+2026-10-31 02:58:15,152 INFO 141/150 Q-YCTUW153 refuse 6716 ms
+2026-10-31 02:58:15,152 INFO 142/150 Q-VODCG6UT refuse 7281 ms
+2026-10-31 02:58:16,044 WARNING Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+2026-10-31 02:58:26,249 WARNING Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 32 column 2 [type=json_invalid, input_value='{\n  "operation": "refin...ed_product": false,\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+2026-10-31 02:58:26,249 INFO 143/150 Q-4Z6LMSPN refuse 6773 ms
+2026-10-31 02:58:26,250 INFO 144/150 Q-4XKRPR85 refuse 27000 ms
+2026-10-31 02:58:26,250 INFO 145/150 Q-M8UCB0GT clarify 7223 ms
+2026-10-31 02:58:26,250 INFO 146/150 Q-EA6OQZMV answer 1594 ms
+2026-10-31 02:58:26,250 INFO 147/150 Q-N9GGNMY1 answer 5888 ms
+2026-10-31 02:58:26,250 INFO 148/150 Q-MSSDMI20 clarify 5734 ms
+2026-10-31 02:58:26,250 INFO 149/150 Q-X94T4LUM answer 6451 ms
+2026-10-31 02:58:26,250 INFO 150/150 Q-G3SQO6UW answer 6178 ms
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py --submission /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/test.jsonl --truth /home/shasank/shasank/Hackathons/talent ap/annotation/results/test_provisional_truth.jsonl --data-dir /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/test/score.json --details
+================================================================
+R3 Grounded Shopping Assistant — score on 150 questions
+================================================================
+PRIMARY SCORE            : 0.8360   (best 1.0, can be negative)
+Action accuracy          : 0.847
+Refusal  P/R/F1          : 0.767 / 0.868 / 0.815
+Clarify  P/R/F1          : 0.718 / 0.933 / 0.812
+Grounded (action right)  : 0.984
+Helpfulness (action right): 0.974
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 7939.31 / 14756.65
+Tokens mean in/out       : 2178.96 / 286.26
+Score by question type   :
+   answer_attribute             +0.857  (n=15)
+   answer_compare               +1.000  (n=2)
+   answer_filter                +0.855  (n=14)
+   answer_lookup                +0.632  (n=19)
+   answer_policy                +0.752  (n=13)
+   answer_stock                 +0.833  (n=6)
+   answer_superlative           +0.923  (n=13)
+   clarify_ambiguous            +0.893  (n=30)
+   refuse_out_of_catalogue      +0.913  (n=23)
+   refuse_policy_gap            +1.000  (n=3)
+   refuse_unanswerable          +0.750  (n=12)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/test/score.json  (+ score_details.jsonl)
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_test.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/test.jsonl --workers 4
+2026-10-31 02:58:33,623 INFO 1/150 Q-PMOBW5ZL answer 6379 ms
+2026-10-31 02:58:34,988 INFO 2/150 Q-4AMB0TDK refuse 7842 ms
+2026-10-31 02:58:34,994 INFO 3/150 Q-ZXL3DBL9 answer 7729 ms
+2026-10-31 02:58:36,977 INFO 4/150 Q-0EI6RR8D answer 9788 ms
+2026-10-31 02:58:36,978 INFO 5/150 Q-GOIAHM1E answer 2301 ms
+2026-10-31 02:58:43,460 INFO 6/150 Q-89KF4L3S refuse 8579 ms
+2026-10-31 02:58:43,460 INFO 7/150 Q-D4ASFWGU refuse 7225 ms
+2026-10-31 02:58:44,892 INFO 8/150 Q-WYBI6N69 answer 8969 ms
+2026-10-31 02:58:44,896 INFO 9/150 Q-TLYLNMJ9 answer 7490 ms
+2026-10-31 02:58:56,337 INFO 10/150 Q-AT5RUPZU refuse 14135 ms
+2026-10-31 02:58:56,337 INFO 11/150 Q-LUUDDHXJ refuse 8797 ms
+2026-10-31 02:58:56,338 INFO 12/150 Q-CSR04HLM answer 5701 ms
+2026-10-31 02:58:56,338 INFO 13/150 Q-MKR7R76E refuse 6326 ms
+2026-10-31 02:58:56,338 INFO 14/150 Q-ZKZ3H35O refuse 5352 ms
+2026-10-31 02:58:59,385 INFO 15/150 Q-LWY12PK8 answer 8167 ms
+2026-10-31 02:58:59,385 INFO 16/150 Q-5ZSCR0YX answer 1430 ms
+2026-10-31 02:59:00,839 INFO 17/150 Q-B12NSYC9 answer 7143 ms
+2026-10-31 02:59:02,661 INFO 18/150 Q-26Z7YI2S answer 7141 ms
+2026-10-31 02:59:04,461 INFO 19/150 Q-N8O9PQUJ answer 8123 ms
+2026-10-31 02:59:07,110 INFO 20/150 Q-JCUP1B6H answer 7725 ms
+2026-10-31 02:59:08,835 INFO 21/150 Q-BBDHETLG clarify 8006 ms
+2026-10-31 02:59:11,435 INFO 22/150 Q-B2K1ZV99 answer 8768 ms
+2026-10-31 02:59:11,435 INFO 23/150 Q-HG6BN7Q0 refuse 5572 ms
+2026-10-31 02:59:21,254 INFO 24/150 Q-QLBUSRQ0 answer 6668 ms
+2026-10-31 02:59:21,254 INFO 25/150 Q-VT5PZAVI answer 7475 ms
+2026-10-31 02:59:21,255 INFO 26/150 Q-DIP6XIEG answer 1 ms
+2026-10-31 02:59:21,255 INFO 27/150 Q-XSZ6NVAF refuse 8235 ms
+2026-10-31 02:59:21,255 INFO 28/150 Q-UP7IZIQF refuse 4647 ms
+2026-10-31 02:59:21,255 INFO 29/150 Q-GCGS0PKO answer 6686 ms
+2026-10-31 02:59:21,255 INFO 30/150 Q-9TCNOOAL clarify 6487 ms
+2026-10-31 02:59:25,660 INFO 31/150 Q-IJL3PG1X refuse 8589 ms
+2026-10-31 02:59:25,660 INFO 32/150 Q-7QL6AVO5 clarify 6458 ms
+2026-10-31 02:59:27,892 INFO 33/150 Q-G7XBIT2N refuse 6727 ms
+2026-10-31 02:59:29,283 INFO 34/150 Q-OW3H9TWN refuse 8029 ms
+2026-10-31 02:59:31,273 INFO 35/150 Q-FTJKC20S answer 6700 ms
+2026-10-31 02:59:33,687 INFO 36/150 Q-NKY4MFFV refuse 8017 ms
+2026-10-31 02:59:35,323 INFO 37/150 Q-NZY9V2L6 clarify 7431 ms
+2026-10-31 02:59:37,585 INFO 38/150 Q-B8AO5EPW answer 8302 ms
+2026-10-31 02:59:37,585 INFO 39/150 Q-EAJHV6TK refuse 1283 ms
+2026-10-31 02:59:39,694 INFO 40/150 Q-PNVLFI30 answer 7137 ms
+2026-10-31 02:59:40,882 INFO 41/150 Q-82YV25PF refuse 7205 ms
+2026-10-31 02:59:42,748 INFO 42/150 Q-WLMZBXVK answer 7416 ms
+2026-10-31 02:59:44,876 INFO 43/150 Q-NB4W13P1 answer 7291 ms
+2026-10-31 02:59:47,387 INFO 44/150 Q-741UXCOR answer 7693 ms
+2026-10-31 02:59:47,455 INFO 45/150 Q-WCXL9NPW refuse 6568 ms
+2026-10-31 02:59:50,278 INFO 46/150 Q-5BE894Y9 refuse 7539 ms
+2026-10-31 02:59:50,883 INFO 47/150 Q-5J9MELVU clarify 6007 ms
+2026-10-31 02:59:54,803 INFO 48/150 Q-2JDZB59S answer 7416 ms
+2026-10-31 02:59:54,803 INFO 49/150 Q-72YC7U7H answer 6744 ms
+2026-10-31 02:59:57,291 INFO 50/150 Q-CFBT45V2 refuse 7013 ms
+2026-10-31 02:59:58,458 INFO 51/150 Q-MV08P3DL answer 7569 ms
+2026-10-31 03:00:01,048 INFO 52/150 Q-R0GVT7Q8 answer 6855 ms
+2026-10-31 03:00:02,084 INFO 53/150 Q-I21GWEX9 refuse 7281 ms
+2026-10-31 03:00:04,088 INFO 54/150 Q-AMWY5I08 clarify 6797 ms
+2026-10-31 03:00:05,814 INFO 55/150 Q-TE0UGUZQ answer 7361 ms
+2026-10-31 03:00:08,961 INFO 56/150 Q-2T6XSXYB refuse 7912 ms
+2026-10-31 03:00:08,961 INFO 57/150 Q-VXWTLL2Y clarify 5530 ms
+2026-10-31 03:00:12,147 INFO 58/150 Q-M7F6N7CQ answer 8058 ms
+2026-10-31 03:00:13,043 INFO 59/150 Q-MDUP7IMZ answer 7229 ms
+2026-10-31 03:00:16,318 INFO 60/150 Q-PIXS6SVK answer 8698 ms
+2026-10-31 03:00:16,321 INFO 61/150 Q-3DC8D6M9 refuse 6467 ms
+2026-10-31 03:00:19,063 INFO 62/150 Q-RZEYWOCX refuse 6911 ms
+2026-10-31 03:00:20,124 INFO 63/150 Q-36SGG0EQ answer 7081 ms
+2026-10-31 03:00:23,780 INFO 64/150 Q-H6QPIENN refuse 8352 ms
+2026-10-31 03:00:23,780 INFO 65/150 Q-V8V73RAI answer 6902 ms
+2026-10-31 03:00:25,081 INFO 66/150 Q-Z9WT7M4H clarify 6017 ms
+2026-10-31 03:00:27,522 INFO 67/150 Q-WQQARNNZ answer 7399 ms
+2026-10-31 03:00:37,706 INFO 68/150 Q-4LGTZDXP clarify 7177 ms
+2026-10-31 03:00:37,711 INFO 69/150 Q-O51CGHE7 answer 7314 ms
+2026-10-31 03:00:37,711 INFO 70/150 Q-SAU0ORRM answer 7114 ms
+2026-10-31 03:00:37,712 INFO 71/150 Q-IPMXDGV5 answer 5718 ms
+2026-10-31 03:00:37,712 INFO 72/150 Q-1T8C5HBB refuse 6879 ms
+2026-10-31 03:00:37,712 INFO 73/150 Q-RQHNQJRJ refuse 1 ms
+2026-10-31 03:00:37,712 INFO 74/150 Q-7Y6WIS2G answer 6610 ms
+2026-10-31 03:00:37,712 INFO 75/150 Q-4SH7I33M answer 5955 ms
+2026-10-31 03:00:40,917 INFO 76/150 Q-EALW21VL clarify 6785 ms
+2026-10-31 03:00:44,048 INFO 77/150 Q-YQXB0A29 refuse 7188 ms
+2026-10-31 03:00:45,344 INFO 78/150 Q-AFI6MTCA answer 7670 ms
+2026-10-31 03:00:45,344 INFO 79/150 Q-Q98R0V79 clarify 6711 ms
+2026-10-31 03:00:48,404 INFO 80/150 Q-H73U75UJ refuse 7488 ms
+2026-10-31 03:00:50,039 INFO 81/150 Q-16DS70P0 refuse 6002 ms
+2026-10-31 03:00:57,005 INFO 82/150 Q-BCFSUVF5 refuse 7078 ms
+2026-10-31 03:00:57,006 INFO 83/150 Q-7REIEJUB answer 5504 ms
+2026-10-31 03:00:57,006 INFO 84/150 Q-UC5KUVJ2 clarify 7425 ms
+2026-10-31 03:00:57,006 INFO 85/150 Q-4N2YV3BX clarify 7585 ms
+2026-10-31 03:00:57,421 INFO 86/150 Q-44VR40B7 refuse 7381 ms
+2026-10-31 03:01:00,200 INFO 87/150 Q-UN714T0Z answer 7432 ms
+2026-10-31 03:01:00,204 INFO 88/150 Q-MXLRREMX refuse 1816 ms
+2026-10-31 03:01:04,274 INFO 89/150 Q-1DW69UPJ clarify 7276 ms
+2026-10-31 03:01:04,279 INFO 90/150 Q-JCVVX32M answer 6819 ms
+2026-10-31 03:01:04,290 INFO 91/150 Q-OO16NDEH answer 5235 ms
+2026-10-31 03:01:07,263 INFO 92/150 Q-QS00G3B4 clarify 7062 ms
+2026-10-31 03:01:10,432 INFO 93/150 Q-F4JXO3LS clarify 7388 ms
+2026-10-31 03:01:10,432 INFO 94/150 Q-K3TJP6GV answer 5569 ms
+2026-10-31 03:01:23,412 INFO 95/150 Q-O8EW5M77 answer 11311 ms
+2026-10-31 03:01:23,412 INFO 96/150 Q-QHOASXQA answer 6059 ms
+2026-10-31 03:01:23,412 INFO 97/150 Q-6WATHHTW answer 1768 ms
+2026-10-31 03:01:23,413 INFO 98/150 Q-EH1FDBSV clarify 6235 ms
+2026-10-31 03:01:23,413 INFO 99/150 Q-FHBHWMTC clarify 7085 ms
+2026-10-31 03:01:23,418 INFO 100/150 Q-3A1BK8Z0 answer 5209 ms
+2026-10-31 03:01:23,418 INFO 101/150 Q-V1K02NYN answer 6793 ms
+2026-10-31 03:01:23,418 INFO 102/150 Q-R9E7Q5VL refuse 6837 ms
+2026-10-31 03:01:24,872 INFO 103/150 Q-TQ7CEURV answer 7979 ms
+2026-10-31 03:01:28,152 INFO 104/150 Q-9XF00OH4 answer 7861 ms
+2026-10-31 03:01:37,492 INFO 105/150 Q-CSW3VJPS answer 15016 ms
+2026-10-31 03:01:37,493 INFO 106/150 Q-OKUPNJN8 refuse 7641 ms
+2026-10-31 03:01:37,493 INFO 107/150 Q-ZCVF8ECL refuse 7375 ms
+2026-10-31 03:01:37,493 INFO 108/150 Q-10HI3LDB answer 6293 ms
+2026-10-31 03:01:37,509 INFO 109/150 Q-Q5OAUJ4Q answer 6393 ms
+2026-10-31 03:01:52,859 INFO 110/150 Q-D6K9KQMY answer 5282 ms
+2026-10-31 03:01:52,866 INFO 111/150 Q-FMP5SPB4 answer 8795 ms
+2026-10-31 03:01:52,878 INFO 112/150 Q-OCQIPLXY clarify 6529 ms
+2026-10-31 03:01:52,884 INFO 113/150 Q-XKL4RNC2 refuse 7102 ms
+2026-10-31 03:01:57,716 WARNING Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 7 column 2 [type=json_invalid, input_value='{\n  "operation": "new_s...uct_type": "cycle",\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_i
+2026-10-31 03:02:03,536 INFO 114/150 Q-9M69KBXA refuse 26085 ms
+2026-10-31 03:02:03,537 INFO 115/150 Q-5ANSRN3H clarify 6156 ms
+2026-10-31 03:02:03,537 INFO 116/150 Q-VVGR30B0 refuse 1339 ms
+2026-10-31 03:02:03,537 INFO 117/150 Q-LXMCLJUW answer 6700 ms
+2026-10-31 03:02:03,538 INFO 118/150 Q-H479AOMG refuse 6794 ms
+2026-10-31 03:02:03,538 INFO 119/150 Q-H7IWJX25 answer 8110 ms
+2026-10-31 03:02:03,538 INFO 120/150 Q-U0ZG8U38 clarify 6608 ms
+2026-10-31 03:02:03,538 INFO 121/150 Q-9NIREILP answer 1479 ms
+2026-10-31 03:02:03,538 INFO 122/150 Q-Z5IP8AOU clarify 6002 ms
+2026-10-31 03:02:05,552 INFO 123/150 Q-Z739P7NK answer 8503 ms
+2026-10-31 03:02:05,558 INFO 124/150 Q-CZI3VAVS clarify 6668 ms
+2026-10-31 03:02:07,785 INFO 125/150 Q-DLA5NOTA answer 7445 ms
+2026-10-31 03:02:10,915 INFO 126/150 Q-RZ35EPND answer 7378 ms
+2026-10-31 03:02:13,716 INFO 127/150 Q-B2IWLQZQ answer 9345 ms
+2026-10-31 03:02:13,718 INFO 128/150 Q-18IQ968N answer 7571 ms
+2026-10-31 03:02:13,718 INFO 129/150 Q-GJMQAF2A answer 2294 ms
+2026-10-31 03:02:17,109 INFO 130/150 Q-XLGKVDRM refuse 7028 ms
+2026-10-31 03:02:17,695 INFO 131/150 Q-QESX84E6 clarify 6780 ms
+2026-10-31 03:02:27,140 INFO 132/150 Q-RQGDGOTG answer 14012 ms
+2026-10-31 03:02:27,147 INFO 133/150 Q-NL6OPBMT clarify 7258 ms
+2026-10-31 03:02:27,147 INFO 134/150 Q-U74FYCE9 clarify 5954 ms
+2026-10-31 03:02:27,159 INFO 135/150 Q-7GDNIEIF answer 6459 ms
+2026-10-31 03:02:35,270 INFO 136/150 Q-EFIHUKHT refuse 14303 ms
+2026-10-31 03:02:38,799 INFO 137/150 Q-HTQYHGG9 answer 6223 ms
+2026-10-31 03:02:38,805 INFO 138/150 Q-PQ0GVJFN answer 9519 ms
+2026-10-31 03:02:38,809 INFO 139/150 Q-JZ0FU2W3 answer 1 ms
+2026-10-31 03:02:38,811 INFO 140/150 Q-QH4M6YRK clarify 5967 ms
+2026-10-31 03:02:38,811 INFO 141/150 Q-YCTUW153 refuse 6860 ms
+2026-10-31 03:02:38,812 INFO 142/150 Q-VODCG6UT refuse 7388 ms
+2026-10-31 03:02:54,324 INFO 143/150 Q-4Z6LMSPN refuse 7523 ms
+2026-10-31 03:02:54,324 INFO 144/150 Q-4XKRPR85 answer 12811 ms
+2026-10-31 03:02:54,324 INFO 145/150 Q-M8UCB0GT clarify 7658 ms
+2026-10-31 03:02:54,325 INFO 146/150 Q-EA6OQZMV answer 1869 ms
+2026-10-31 03:02:54,325 INFO 147/150 Q-N9GGNMY1 answer 6676 ms
+2026-10-31 03:02:54,325 INFO 148/150 Q-MSSDMI20 clarify 6880 ms
+2026-10-31 03:02:54,326 INFO 149/150 Q-X94T4LUM answer 6147 ms
+2026-10-31 03:02:54,326 INFO 150/150 Q-G3SQO6UW answer 4610 ms
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py --submission /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/test.jsonl --truth /home/shasank/shasank/Hackathons/talent ap/annotation/results/test_provisional_truth.jsonl --data-dir /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/test/score.json --details
+================================================================
+R3 Grounded Shopping Assistant — score on 150 questions
+================================================================
+PRIMARY SCORE            : 0.9083   (best 1.0, can be negative)
+Action accuracy          : 0.913
+Refusal  P/R/F1          : 0.795 / 0.921 / 0.854
+Clarify  P/R/F1          : 0.966 / 0.933 / 0.949
+Grounded (action right)  : 1.000
+Helpfulness (action right): 0.982
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 7006.77 / 9666.8
+Tokens mean in/out       : 1851.55 / 239.31
+Score by question type   :
+   answer_attribute             +0.977  (n=15)
+   answer_compare               +1.000  (n=2)
+   answer_filter                +0.926  (n=14)
+   answer_lookup                +0.895  (n=19)
+   answer_policy                +0.740  (n=13)
+   answer_stock                 +0.833  (n=6)
+   answer_superlative           +0.923  (n=13)
+   clarify_ambiguous            +0.933  (n=30)
+   refuse_out_of_catalogue      +0.913  (n=23)
+   refuse_policy_gap            +1.000  (n=3)
+   refuse_unanswerable          +0.917  (n=12)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/test/score.json  (+ score_details.jsonl)
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/evaluation/heldout/questions.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/heldout.jsonl --workers 4
+2026-10-31 03:03:02,123 INFO 1/136 H-001 answer 6824 ms
+2026-10-31 03:03:02,266 INFO 2/136 H-002 refuse 6951 ms
+2026-10-31 03:03:02,266 INFO 3/136 H-003 answer 6953 ms
+2026-10-31 03:03:03,131 INFO 4/136 H-004 answer 7873 ms
+2026-10-31 03:03:09,252 INFO 5/136 H-005 answer 7146 ms
+2026-10-31 03:03:09,253 INFO 6/136 H-006 answer 6553 ms
+2026-10-31 03:03:09,434 INFO 7/136 H-007 answer 7168 ms
+2026-10-31 03:03:10,264 INFO 8/136 H-008 answer 7128 ms
+2026-10-31 03:03:16,638 INFO 9/136 H-009 answer 7964 ms
+2026-10-31 03:03:16,638 INFO 10/136 H-010 answer 6455 ms
+2026-10-31 03:03:16,638 INFO 11/136 H-011 answer 6649 ms
+2026-10-31 03:03:17,156 INFO 12/136 H-012 answer 6901 ms
+2026-10-31 03:03:22,692 INFO 13/136 H-013 answer 6992 ms
+2026-10-31 03:03:22,692 INFO 14/136 H-014 answer 6593 ms
+2026-10-31 03:03:23,388 INFO 15/136 H-015 answer 6749 ms
+2026-10-31 03:03:23,797 INFO 16/136 H-016 answer 6642 ms
+2026-10-31 03:03:29,167 INFO 17/136 H-017 answer 6490 ms
+2026-10-31 03:03:29,167 INFO 18/136 H-018 answer 6440 ms
+2026-10-31 03:03:30,720 INFO 19/136 H-019 refuse 7337 ms
+2026-10-31 03:03:31,327 INFO 20/136 H-020 refuse 7530 ms
+2026-10-31 03:03:44,477 INFO 21/136 H-021 clarify 15345 ms
+2026-10-31 03:03:44,477 INFO 22/136 H-022 answer 8298 ms
+2026-10-31 03:03:44,483 INFO 23/136 H-023 refuse 5871 ms
+2026-10-31 03:03:44,483 INFO 24/136 H-024 answer 7321 ms
+2026-10-31 03:03:44,483 INFO 25/136 H-025 refuse 7426 ms
+2026-10-31 03:03:44,483 INFO 26/136 H-026 refuse 5602 ms
+2026-10-31 03:03:45,724 INFO 27/136 H-027 answer 7076 ms
+2026-10-31 03:03:50,201 INFO 28/136 H-028 answer 7128 ms
+2026-10-31 03:03:51,536 INFO 29/136 H-029 answer 7518 ms
+2026-10-31 03:03:52,067 INFO 30/136 H-030 answer 7585 ms
+2026-10-31 03:03:52,738 INFO 31/136 H-031 refuse 7013 ms
+2026-10-31 03:03:56,992 INFO 32/136 H-032 answer 6797 ms
+2026-10-31 03:04:00,564 INFO 33/136 H-033 refuse 9022 ms
+2026-10-31 03:04:00,565 INFO 34/136 H-034 answer 7340 ms
+2026-10-31 03:04:00,565 INFO 35/136 H-035 answer 6793 ms
+2026-10-31 03:04:03,827 INFO 36/136 H-036 refuse 6835 ms
+2026-10-31 03:04:06,400 INFO 37/136 H-037 refuse 6998 ms
+2026-10-31 03:04:07,401 INFO 38/136 H-038 answer 7865 ms
+2026-10-31 03:04:07,778 INFO 39/136 H-039 refuse 7220 ms
+2026-10-31 03:04:11,256 INFO 40/136 H-040 answer 7429 ms
+2026-10-31 03:04:13,056 INFO 41/136 H-041 clarify 6656 ms
+2026-10-31 03:04:14,823 INFO 42/136 H-042 clarify 7427 ms
+2026-10-31 03:04:14,823 INFO 43/136 H-043 clarify 6487 ms
+2026-10-31 03:04:17,467 INFO 44/136 H-044 clarify 6211 ms
+2026-10-31 03:04:20,837 INFO 45/136 H-045 clarify 7776 ms
+2026-10-31 03:04:20,838 INFO 46/136 H-046 clarify 5614 ms
+2026-10-31 03:04:21,943 INFO 47/136 H-047 clarify 7119 ms
+2026-10-31 03:04:24,535 INFO 48/136 H-048 clarify 7068 ms
+2026-10-31 03:04:26,808 INFO 49/136 H-049 clarify 6929 ms
+2026-10-31 03:04:28,731 INFO 50/136 H-050 clarify 7899 ms
+2026-10-31 03:04:28,731 INFO 51/136 H-051 clarify 5689 ms
+2026-10-31 03:04:31,461 INFO 52/136 H-052 clarify 6925 ms
+2026-10-31 03:04:33,881 INFO 53/136 H-053 clarify 7072 ms
+2026-10-31 03:04:34,623 INFO 54/136 H-054 clarify 6991 ms
+2026-10-31 03:04:36,042 INFO 55/136 H-055 clarify 7311 ms
+2026-10-31 03:04:37,628 INFO 56/136 H-056 clarify 6162 ms
+2026-10-31 03:04:41,111 INFO 57/136 H-057 clarify 7231 ms
+2026-10-31 03:04:42,054 INFO 58/136 H-058 clarify 7431 ms
+2026-10-31 03:04:42,054 INFO 59/136 H-059 clarify 5343 ms
+2026-10-31 03:04:44,327 INFO 60/136 H-060 refuse 6704 ms
+2026-10-31 03:04:46,884 INFO 61/136 H-061 clarify 5773 ms
+2026-10-31 03:04:47,113 INFO 62/136 H-062 clarify 5728 ms
+2026-10-31 03:04:48,087 INFO 63/136 H-063 clarify 6033 ms
+2026-10-31 03:04:51,714 INFO 64/136 H-064 clarify 7386 ms
+2026-10-31 03:05:00,003 INFO 65/136 H-065 answer 13106 ms
+2026-10-31 03:05:00,016 INFO 66/136 H-066 answer 12893 ms
+2026-10-31 03:05:00,016 INFO 67/136 H-067 answer 9108 ms
+2026-10-31 03:05:03,772 INFO 68/136 H-068 answer 12058 ms
+2026-10-31 03:05:11,680 INFO 69/136 H-069 answer 14485 ms
+2026-10-31 03:05:11,680 INFO 70/136 H-070 answer 10510 ms
+2026-10-31 03:05:11,681 INFO 71/136 H-071 answer 5288 ms
+2026-10-31 03:05:11,681 INFO 72/136 H-072 answer 5006 ms
+2026-10-31 03:05:11,681 INFO 73/136 H-073 answer 5503 ms
+2026-10-31 03:05:15,623 INFO 74/136 H-074 answer 6839 ms
+2026-10-31 03:05:16,593 INFO 75/136 H-075 answer 6093 ms
+2026-10-31 03:05:16,612 INFO 76/136 H-076 answer 5814 ms
+2026-10-31 03:05:19,010 INFO 77/136 H-077 answer 7329 ms
+2026-10-31 03:05:22,488 INFO 78/136 H-078 answer 6866 ms
+2026-10-31 03:05:24,327 INFO 79/136 H-079 answer 7728 ms
+2026-10-31 03:05:24,328 INFO 80/136 H-080 answer 7601 ms
+2026-10-31 03:05:26,625 INFO 81/136 H-081 answer 7616 ms
+2026-10-31 03:05:29,790 INFO 82/136 H-082 answer 7306 ms
+2026-10-31 03:05:31,119 INFO 83/136 H-083 answer 6907 ms
+2026-10-31 03:05:31,119 INFO 84/136 H-084 answer 6787 ms
+2026-10-31 03:05:33,502 INFO 85/136 H-085 answer 6877 ms
+2026-10-31 03:05:36,662 INFO 86/136 H-086 answer 6872 ms
+2026-10-31 03:05:38,406 INFO 87/136 H-087 answer 7298 ms
+2026-10-31 03:05:38,406 INFO 88/136 H-088 answer 6929 ms
+2026-10-31 03:05:40,634 INFO 89/136 H-089 answer 7133 ms
+2026-10-31 03:05:44,192 INFO 90/136 H-090 answer 7531 ms
+2026-10-31 03:05:45,014 INFO 91/136 H-091 refuse 6965 ms
+2026-10-31 03:05:46,354 INFO 92/136 H-092 refuse 7947 ms
+2026-10-31 03:05:48,164 INFO 93/136 H-093 refuse 7525 ms
+2026-10-31 03:06:04,293 WARNING Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+2026-10-31 03:06:10,349 INFO 94/136 H-094 refuse 26156 ms
+2026-10-31 03:06:10,354 INFO 95/136 H-095 refuse 6775 ms
+2026-10-31 03:06:10,354 INFO 96/136 H-096 refuse 6545 ms
+2026-10-31 03:06:10,357 INFO 97/136 H-097 refuse 7044 ms
+2026-10-31 03:06:10,357 INFO 98/136 H-098 refuse 5208 ms
+2026-10-31 03:06:10,358 INFO 99/136 H-099 refuse 12818 ms
+2026-10-31 03:06:10,358 INFO 100/136 H-100 refuse 6707 ms
+2026-10-31 03:06:10,358 INFO 101/136 H-101 refuse 4311 ms
+2026-10-31 03:06:10,358 INFO 102/136 H-102 refuse 5043 ms
+2026-10-31 03:06:10,358 INFO 103/136 H-103 refuse 4452 ms
+2026-10-31 03:06:10,961 INFO 104/136 H-104 refuse 5243 ms
+2026-10-31 03:06:11,500 INFO 105/136 H-105 refuse 5148 ms
+2026-10-31 03:06:11,704 INFO 106/136 H-106 refuse 5337 ms
+2026-10-31 03:06:17,404 INFO 107/136 H-107 refuse 7056 ms
+2026-10-31 03:06:17,415 INFO 108/136 H-108 answer 4550 ms
+2026-10-31 03:06:17,420 INFO 109/136 H-109 refuse 4589 ms
+2026-10-31 03:06:18,746 INFO 110/136 H-110 refuse 7038 ms
+2026-10-31 03:06:23,265 INFO 111/136 H-111 refuse 7754 ms
+2026-10-31 03:06:25,410 INFO 112/136 H-112 refuse 9322 ms
+2026-10-31 03:06:25,410 INFO 113/136 H-113 answer 2393 ms
+2026-10-31 03:06:25,410 INFO 114/136 H-114 answer 2154 ms
+2026-10-31 03:06:25,410 INFO 115/136 H-115 answer 1708 ms
+2026-10-31 03:06:30,597 INFO 116/136 H-116 answer 9707 ms
+2026-10-31 03:06:33,205 INFO 117/136 H-117 answer 11695 ms
+2026-10-31 03:06:33,205 INFO 118/136 H-118 answer 1622 ms
+2026-10-31 03:06:37,701 INFO 119/136 H-119 answer 12813 ms
+2026-10-31 03:06:37,701 INFO 120/136 H-120 answer 2184 ms
+2026-10-31 03:06:38,737 INFO 121/136 H-121 answer 11143 ms
+2026-10-31 03:06:38,742 INFO 122/136 H-122 answer 1525 ms
+2026-10-31 03:06:38,748 INFO 123/136 H-123 answer 2726 ms
+2026-10-31 03:06:38,748 INFO 124/136 H-124 answer 2503 ms
+2026-10-31 03:06:44,491 INFO 125/136 H-125 refuse 9643 ms
+2026-10-31 03:06:44,491 INFO 126/136 H-126 refuse 8479 ms
+2026-10-31 03:06:53,332 INFO 127/136 H-127 refuse 15631 ms
+2026-10-31 03:06:53,332 INFO 128/136 H-128 refuse 9283 ms
+2026-10-31 03:06:58,654 INFO 129/136 H-129 answer 6869 ms
+2026-10-31 03:06:58,654 INFO 130/136 H-130 answer 7608 ms
+2026-10-31 03:07:01,699 INFO 131/136 H-131 answer 7639 ms
+2026-10-31 03:07:01,699 INFO 132/136 H-132 answer 9574 ms
+2026-10-31 03:07:02,837 INFO 133/136 H-133 answer 5691 ms
+2026-10-31 03:07:02,837 INFO 134/136 H-134 answer 9131 ms
+2026-10-31 03:07:05,691 INFO 135/136 H-135 answer 5059 ms
+2026-10-31 03:07:05,691 INFO 136/136 H-136 answer 7305 ms
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py --submission /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/heldout.jsonl --truth /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/evaluation/heldout/truth.jsonl --data-dir /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/heldout/score.json --details
+================================================================
+R3 Grounded Shopping Assistant — score on 136 questions
+================================================================
+PRIMARY SCORE            : 0.9619   (best 1.0, can be negative)
+Action accuracy          : 0.963
+Refusal  P/R/F1          : 0.919 / 0.944 / 0.931
+Clarify  P/R/F1          : 0.958 / 0.958 / 0.958
+Grounded (action right)  : 1.000
+Helpfulness (action right): 0.995
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 7263.91 / 12814.42
+Tokens mean in/out       : 1928.57 / 244.69
+Score by question type   :
+   answer_attribute             +0.917  (n=12)
+   answer_compare               +1.000  (n=6)
+   answer_filter                +1.000  (n=16)
+   answer_lookup                +0.944  (n=18)
+   answer_policy                +0.985  (n=12)
+   answer_superlative           +1.000  (n=12)
+   clarify_ambiguous            +0.958  (n=24)
+   refuse_out_of_catalogue      +0.955  (n=22)
+   refuse_policy_gap            +1.000  (n=4)
+   refuse_unanswerable          +0.900  (n=10)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/heldout/score.json  (+ score_details.jsonl)
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/run.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --questions /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/evaluation/heldout/questions.csv --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/heldout.jsonl --workers 4
+2026-10-31 03:07:13,250 INFO 1/136 H-001 answer 6788 ms
+2026-10-31 03:07:13,475 INFO 2/136 H-002 refuse 6884 ms
+2026-10-31 03:07:19,351 INFO 3/136 H-003 clarify 12809 ms
+2026-10-31 03:07:19,351 INFO 4/136 H-004 answer 6657 ms
+2026-10-31 03:07:20,465 INFO 5/136 H-005 answer 7228 ms
+2026-10-31 03:07:20,465 INFO 6/136 H-006 answer 6682 ms
+2026-10-31 03:07:20,539 INFO 7/136 H-007 answer 7054 ms
+2026-10-31 03:07:26,812 INFO 8/136 H-008 answer 7463 ms
+2026-10-31 03:07:26,817 INFO 9/136 H-009 answer 6650 ms
+2026-10-31 03:07:26,817 INFO 10/136 H-010 answer 6340 ms
+2026-10-31 03:07:27,368 INFO 11/136 H-011 answer 6838 ms
+2026-10-31 03:07:33,396 INFO 12/136 H-012 answer 6805 ms
+2026-10-31 03:07:34,271 INFO 13/136 H-013 answer 7466 ms
+2026-10-31 03:07:34,276 INFO 14/136 H-014 answer 6657 ms
+2026-10-31 03:07:34,276 INFO 15/136 H-015 answer 6391 ms
+2026-10-31 03:07:39,901 INFO 16/136 H-016 answer 6505 ms
+2026-10-31 03:07:40,420 INFO 17/136 H-017 answer 6951 ms
+2026-10-31 03:07:40,420 INFO 18/136 H-018 answer 6648 ms
+2026-10-31 03:07:41,966 INFO 19/136 H-019 refuse 7690 ms
+2026-10-31 03:07:47,365 INFO 20/136 H-020 refuse 7459 ms
+2026-10-31 03:07:55,611 INFO 21/136 H-021 clarify 15194 ms
+2026-10-31 03:07:55,611 INFO 22/136 H-022 answer 7982 ms
+2026-10-31 03:07:55,612 INFO 23/136 H-023 refuse 7286 ms
+2026-10-31 03:07:55,612 INFO 24/136 H-024 answer 7644 ms
+2026-10-31 03:07:55,906 INFO 25/136 H-025 refuse 7507 ms
+2026-10-31 03:07:55,906 INFO 26/136 H-026 refuse 5346 ms
+2026-10-31 03:08:01,647 INFO 27/136 H-027 answer 7055 ms
+2026-10-31 03:08:01,718 INFO 28/136 H-028 answer 6714 ms
+2026-10-31 03:08:02,951 INFO 29/136 H-029 answer 7340 ms
+2026-10-31 03:08:03,001 INFO 30/136 H-030 answer 7095 ms
+2026-10-31 03:08:14,973 INFO 31/136 H-031 clarify 13326 ms
+2026-10-31 03:08:14,973 INFO 32/136 H-032 answer 6512 ms
+2026-10-31 03:08:14,973 INFO 33/136 H-033 refuse 8435 ms
+2026-10-31 03:08:14,974 INFO 34/136 H-034 answer 7403 ms
+2026-10-31 03:08:15,625 INFO 35/136 H-035 answer 7395 ms
+2026-10-31 03:08:18,564 INFO 36/136 H-036 refuse 8159 ms
+2026-10-31 03:08:24,939 INFO 37/136 H-037 clarify 13563 ms
+2026-10-31 03:08:24,939 INFO 38/136 H-038 answer 7897 ms
+2026-10-31 03:08:24,939 INFO 39/136 H-039 refuse 6920 ms
+2026-10-31 03:08:25,527 INFO 40/136 H-040 answer 6964 ms
+2026-10-31 03:08:29,097 INFO 41/136 H-041 clarify 6552 ms
+2026-10-31 03:08:29,866 INFO 42/136 H-042 clarify 6996 ms
+2026-10-31 03:08:32,139 INFO 43/136 H-043 clarify 7200 ms
+2026-10-31 03:08:32,139 INFO 44/136 H-044 clarify 5566 ms
+2026-10-31 03:08:36,770 INFO 45/136 H-045 clarify 7673 ms
+2026-10-31 03:08:36,776 INFO 46/136 H-046 clarify 5647 ms
+2026-10-31 03:08:38,365 INFO 47/136 H-047 clarify 7271 ms
+2026-10-31 03:08:38,958 INFO 48/136 H-048 clarify 6819 ms
+2026-10-31 03:08:42,214 INFO 49/136 H-049 clarify 6700 ms
+2026-10-31 03:08:43,865 INFO 50/136 H-050 clarify 7087 ms
+2026-10-31 03:08:43,865 INFO 51/136 H-051 clarify 5253 ms
+2026-10-31 03:08:45,594 INFO 52/136 H-052 clarify 6636 ms
+2026-10-31 03:08:48,984 INFO 53/136 H-053 clarify 6770 ms
+2026-10-31 03:08:50,686 INFO 54/136 H-054 clarify 7067 ms
+2026-10-31 03:08:57,726 INFO 55/136 H-055 clarify 13868 ms
+2026-10-31 03:08:57,726 INFO 56/136 H-056 clarify 5726 ms
+2026-10-31 03:08:57,731 INFO 57/136 H-057 clarify 7074 ms
+2026-10-31 03:08:57,741 INFO 58/136 H-058 clarify 7056 ms
+2026-10-31 03:08:57,747 INFO 59/136 H-059 clarify 4760 ms
+2026-10-31 03:09:03,064 INFO 60/136 H-060 refuse 7007 ms
+2026-10-31 03:09:03,069 INFO 61/136 H-061 clarify 5531 ms
+2026-10-31 03:09:03,272 INFO 62/136 H-062 clarify 5546 ms
+2026-10-31 03:09:05,047 INFO 63/136 H-063 clarify 7295 ms
+2026-10-31 03:09:08,852 INFO 64/136 H-064 clarify 7240 ms
+2026-10-31 03:09:15,652 INFO 65/136 H-065 answer 12588 ms
+2026-10-31 03:09:15,652 INFO 66/136 H-066 answer 12351 ms
+2026-10-31 03:09:16,454 INFO 67/136 H-067 answer 11418 ms
+2026-10-31 03:09:20,896 INFO 68/136 H-068 answer 12045 ms
+2026-10-31 03:09:30,094 INFO 69/136 H-069 answer 14467 ms
+2026-10-31 03:09:30,095 INFO 70/136 H-070 answer 10450 ms
+2026-10-31 03:09:30,095 INFO 71/136 H-071 answer 5149 ms
+2026-10-31 03:09:30,095 INFO 72/136 H-072 answer 5216 ms
+2026-10-31 03:09:30,095 INFO 73/136 H-073 answer 5651 ms
+2026-10-31 03:09:38,800 INFO 74/136 H-074 clarify 12699 ms
+2026-10-31 03:09:38,801 INFO 75/136 H-075 answer 5971 ms
+2026-10-31 03:09:38,801 INFO 76/136 H-076 answer 5299 ms
+2026-10-31 03:09:38,801 INFO 77/136 H-077 answer 7111 ms
+2026-10-31 03:09:38,806 INFO 78/136 H-078 answer 6240 ms
+2026-10-31 03:09:40,308 INFO 79/136 H-079 answer 7755 ms
+2026-10-31 03:09:44,664 INFO 80/136 H-080 answer 7464 ms
+2026-10-31 03:09:46,121 INFO 81/136 H-081 answer 7798 ms
+2026-10-31 03:09:46,126 INFO 82/136 H-082 answer 6448 ms
+2026-10-31 03:09:46,597 INFO 83/136 H-083 answer 6289 ms
+2026-10-31 03:09:51,146 INFO 84/136 H-084 answer 6481 ms
+2026-10-31 03:09:52,127 INFO 85/136 H-085 answer 6878 ms
+2026-10-31 03:09:52,573 INFO 86/136 H-086 answer 6451 ms
+2026-10-31 03:09:53,341 INFO 87/136 H-087 answer 6744 ms
+2026-10-31 03:09:57,953 INFO 88/136 H-088 answer 6808 ms
+2026-10-31 03:09:58,837 INFO 89/136 H-089 answer 6710 ms
+2026-10-31 03:09:59,279 INFO 90/136 H-090 answer 6702 ms
+2026-10-31 03:10:03,173 INFO 91/136 H-091 clarify 9832 ms
+2026-10-31 03:10:05,232 INFO 92/136 H-092 refuse 7278 ms
+2026-10-31 03:10:12,018 INFO 93/136 H-093 clarify 13181 ms
+2026-10-31 03:10:12,018 INFO 94/136 H-094 clarify 10546 ms
+2026-10-31 03:10:12,023 INFO 95/136 H-095 refuse 6397 ms
+2026-10-31 03:10:17,227 INFO 96/136 H-096 refuse 11995 ms
+2026-10-31 03:10:22,391 INFO 97/136 H-097 refuse 12821 ms
+2026-10-31 03:10:22,395 INFO 98/136 H-098 clarify 9992 ms
+2026-10-31 03:10:23,892 INFO 99/136 H-099 clarify 11874 ms
+2026-10-31 03:10:23,892 INFO 100/136 H-100 refuse 6026 ms
+2026-10-31 03:10:23,922 INFO 101/136 H-101 refuse 4111 ms
+2026-10-31 03:10:27,681 INFO 102/136 H-102 refuse 5283 ms
+2026-10-31 03:10:28,396 INFO 103/136 H-103 refuse 5143 ms
+2026-10-31 03:10:29,131 INFO 104/136 H-104 refuse 5239 ms
+2026-10-31 03:10:29,164 INFO 105/136 H-105 refuse 5237 ms
+2026-10-31 03:10:32,754 INFO 106/136 H-106 refuse 5075 ms
+2026-10-31 03:10:40,958 INFO 107/136 H-107 clarify 12562 ms
+2026-10-31 03:10:40,963 INFO 108/136 H-108 clarify 10172 ms
+2026-10-31 03:10:40,969 INFO 109/136 H-109 refuse 4535 ms
+2026-10-31 03:10:40,969 INFO 110/136 H-110 refuse 6252 ms
+2026-10-31 03:10:40,969 INFO 111/136 H-111 refuse 5278 ms
+2026-10-31 03:10:51,718 INFO 112/136 H-112 clarify 12740 ms
+2026-10-31 03:10:51,718 INFO 113/136 H-113 answer 1082 ms
+2026-10-31 03:10:51,718 INFO 114/136 H-114 answer 848 ms
+2026-10-31 03:10:51,718 INFO 115/136 H-115 answer 999 ms
+2026-10-31 03:10:51,723 INFO 116/136 H-116 answer 6576 ms
+2026-10-31 03:10:51,724 INFO 117/136 H-117 answer 8131 ms
+2026-10-31 03:10:51,724 INFO 118/136 H-118 answer 1156 ms
+2026-10-31 03:10:51,724 INFO 119/136 H-119 answer 6346 ms
+2026-10-31 03:10:51,724 INFO 120/136 H-120 answer 964 ms
+2026-10-31 03:10:54,092 INFO 121/136 H-121 answer 6402 ms
+2026-10-31 03:10:54,092 INFO 122/136 H-122 answer 1126 ms
+2026-10-31 03:10:54,092 INFO 123/136 H-123 answer 938 ms
+2026-10-31 03:10:54,092 INFO 124/136 H-124 answer 1142 ms
+2026-10-31 03:10:55,896 INFO 125/136 H-125 refuse 5868 ms
+2026-10-31 03:10:57,236 INFO 126/136 H-126 refuse 6383 ms
+2026-10-31 03:11:04,672 INFO 127/136 H-127 refuse 12959 ms
+2026-10-31 03:11:04,672 INFO 128/136 H-128 refuse 6799 ms
+2026-10-31 03:11:08,956 INFO 129/136 H-129 answer 6017 ms
+2026-10-31 03:11:08,956 INFO 130/136 H-130 answer 7048 ms
+2026-10-31 03:11:17,350 INFO 131/136 H-131 clarify 12081 ms
+2026-10-31 03:11:17,350 INFO 132/136 H-132 answer 8038 ms
+2026-10-31 03:11:23,370 INFO 133/136 H-133 answer 5595 ms
+2026-10-31 03:11:23,370 INFO 134/136 H-134 answer 16889 ms
+2026-10-31 03:11:26,546 INFO 135/136 H-135 answer 5443 ms
+2026-10-31 03:11:26,546 INFO 136/136 H-136 clarify 16436 ms
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/evaluate.py --submission /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/heldout.jsonl --truth /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/evaluation/heldout/truth.jsonl --data-dir /home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/heldout/score.json --details
+================================================================
+R3 Grounded Shopping Assistant — score on 136 questions
+================================================================
+PRIMARY SCORE            : 0.8693   (best 1.0, can be negative)
+Action accuracy          : 0.875
+Refusal  P/R/F1          : 0.929 / 0.722 / 0.812
+Clarify  P/R/F1          : 0.605 / 0.958 / 0.742
+Grounded (action right)  : 0.992
+Helpfulness (action right): 0.987
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 7426.92 / 13217.59
+Tokens mean in/out       : 2182.53 / 268.58
+Score by question type   :
+   answer_attribute             +0.917  (n=12)
+   answer_compare               +1.000  (n=6)
+   answer_filter                +0.875  (n=16)
+   answer_lookup                +0.889  (n=18)
+   answer_policy                +0.985  (n=12)
+   answer_superlative           +0.867  (n=12)
+   clarify_ambiguous            +0.958  (n=24)
+   refuse_out_of_catalogue      +0.636  (n=22)
+   refuse_policy_gap            +1.000  (n=4)
+   refuse_unanswerable          +0.800  (n=10)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/heldout/score.json  (+ score_details.jsonl)
+RUN rewrite /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/evaluation/run_paired.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/rewrite/paired --workers 4
+PASS S01 en       route=product plan=True lang=english
+PASS S01 hi_latn  route=product plan=True lang=hindi
+FAIL S01 hi_deva  route=None plan=False lang=english
+PASS S02 en       route=product plan=True lang=english
+PASS S02 hi_latn  route=product plan=True lang=hindi
+FAIL S02 hi_deva  route=product plan=False lang=english
+PASS S03 en       route=product plan=True lang=english
+PASS S03 hi_latn  route=product plan=True lang=hindi
+FAIL S03 hi_deva  route=product plan=False lang=english
+PASS S04 en       route=product plan=True lang=english
+PASS S04 hi_latn  route=product plan=True lang=hindi
+FAIL S04 hi_deva  route=product plan=False lang=english
+PASS S05 en       route=product plan=True lang=english
+PASS S05 hi_latn  route=product plan=True lang=hindi
+FAIL S05 hi_deva  route=product plan=False lang=english
+PASS S06 en       route=product plan=True lang=english
+PASS S06 hi_latn  route=product plan=True lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 86 column 90 [type=json_invalid, input_value='{\n  "operation": "new_s...न टी-शर्ट', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 85 column 0 [type=json_invalid, input_value='{\n  "operation": "new_s...",\n      "op": "ne",\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+FAIL S06 hi_deva  route=None plan=False lang=english
+FAIL S07 en       route=product plan=False lang=english
+FAIL S07 hi_latn  route=product plan=False lang=hindi
+FAIL S07 hi_deva  route=product plan=False lang=english
+FAIL S08 en       route=product plan=False lang=english
+FAIL S08 hi_latn  route=product plan=False lang=hindi
+FAIL S08 hi_deva  route=product plan=False lang=english
+FAIL S09 en       route=product plan=False lang=hindi
+FAIL S09 hi_latn  route=product plan=False lang=hindi
+FAIL S09 hi_deva  route=product plan=False lang=english
+PASS S10 en       route=product plan=True lang=english
+PASS S10 hi_latn  route=product plan=True lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 90 column 2 [type=json_invalid, input_value='{\n  "operation": "new_s...e_constraints": [],\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 90 column 2 [type=json_invalid, input_value='{\n  "operation": "new_s...e_constraints": [],\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+FAIL S10 hi_deva  route=None plan=False lang=english
+PASS S11 en       route=product plan=True lang=english
+PASS S11 hi_latn  route=product plan=True lang=hindi
+FAIL S11 hi_deva  route=product plan=True lang=english
+PASS S12 en       route=product plan=True lang=english
+PASS S12 hi_latn  route=product plan=True lang=hindi
+FAIL S12 hi_deva  route=product plan=False lang=english
+PASS S13 en       route=product plan=True lang=english
+PASS S13 hi_latn  route=product plan=True lang=hindi
+FAIL S13 hi_deva  route=product plan=False lang=english
+PASS S14 en       route=product plan=True lang=english
+PASS S14 hi_latn  route=product plan=True lang=hindi
+FAIL S14 hi_deva  route=product plan=False lang=english
+FAIL S15 en       route=product plan=False lang=english
+PASS S15 hi_latn  route=product plan=True lang=hindi
+FAIL S15 hi_deva  route=product plan=False lang=english
+PASS S16 en       route=product plan=True lang=english
+PASS S16 hi_latn  route=product plan=True lang=hindi
+FAIL S16 hi_deva  route=product plan=False lang=english
+PASS S17 en       route=product plan=True lang=english
+PASS S17 hi_latn  route=product plan=True lang=hindi
+FAIL S17 hi_deva  route=product plan=False lang=english
+PASS S18 en       route=product plan=True lang=english
+PASS S18 hi_latn  route=product plan=True lang=hindi
+FAIL S18 hi_deva  route=product plan=False lang=english
+FAIL S19 en       route=product plan=False lang=english
+FAIL S19 hi_latn  route=product plan=False lang=hindi
+FAIL S19 hi_deva  route=product plan=False lang=english
+PASS S20 en       route=product plan=True lang=english
+PASS S20 hi_latn  route=product plan=True lang=hindi
+FAIL S20 hi_deva  route=product plan=False lang=english
+PASS S21 en       route=product plan=True lang=english
+PASS S21 hi_latn  route=product plan=True lang=hindi
+FAIL S21 hi_deva  route=product plan=True lang=english
+PASS S22 en       route=product plan=True lang=english
+PASS S22 hi_latn  route=product plan=True lang=hindi
+FAIL S22 hi_deva  route=product plan=False lang=english
+PASS S23 en       route=product plan=True lang=english
+PASS S23 hi_latn  route=product plan=True lang=hindi
+FAIL S23 hi_deva  route=product plan=True lang=english
+PASS P01 en       route=policy plan=- lang=english
+PASS P01 hi_latn  route=policy plan=- lang=hindi
+FAIL P01 hi_deva  route=policy plan=- lang=english
+PASS P02 en       route=policy plan=- lang=english
+PASS P02 hi_latn  route=policy plan=- lang=hindi
+FAIL P02 hi_deva  route=policy plan=- lang=english
+PASS P03 en       route=policy plan=- lang=english
+PASS P03 hi_latn  route=policy plan=- lang=hindi
+FAIL P03 hi_deva  route=policy plan=- lang=english
+PASS M01 en       route=both plan=True lang=english
+Model attempt 1 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+PASS M01 hi_latn  route=both plan=True lang=hindi
+FAIL M01 hi_deva  route=both plan=True lang=english
+FAIL M02 en       route=product plan=True lang=english
+FAIL M02 hi_latn  route=product plan=True lang=hindi
+FAIL M02 hi_deva  route=product plan=False lang=english
+Model attempt 1 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+Model attempt 1 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+FAIL M03 en       route=both plan=True lang=hindi
+FAIL M03 hi_latn  route=both plan=False lang=hindi
+FAIL M03 hi_deva  route=both plan=False lang=english
+PASS L01 en       route=product plan=True lang=english
+FAIL L01 hi_latn  route=product plan=True lang=hindi
+PASS L01 hi_deva  route=product plan=True lang=english
+PASS L02 en       route=product plan=True lang=hindi
+PASS L02 hi_latn  route=product plan=True lang=hindi
+FAIL L02 hi_deva  route=product plan=True lang=english
+FAIL T01 en       route=product plan=True lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 36 column 3 [type=json_invalid, input_value='{\n  "operation": "refin...\n  "targets": [],\n  "', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 32 column 0 [type=json_invalid, input_value='{\n  "operation": "refin...rted_product": false,\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+FAIL T01 hi_latn  route=None plan=False lang=hindi
+FAIL T01 hi_deva  route=product plan=True lang=english
+FAIL T02 en       route=product plan=True lang=hindi
+FAIL T02 hi_latn  route=product plan=False lang=hindi
+FAIL T02 hi_deva  route=product plan=False lang=english
+FAIL T03 en       route=None plan=False lang=english
+FAIL T03 hi_latn  route=None plan=False lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 36 column 2 [type=json_invalid, input_value='{\n  "operation": "refin...,\n  "targets": [],\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+FAIL T03 hi_deva  route=None plan=False lang=english
+PASS T04 en       route=product plan=True lang=english
+PASS T04 hi_latn  route=product plan=True lang=hindi
+FAIL T04 hi_deva  route=product plan=True lang=english
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 35 column 12 [type=json_invalid, input_value='{\n  "operation": "refin...  }\n  ],\n  "targets":', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+FAIL T05 en       route=None plan=False lang=english
+FAIL T05 hi_latn  route=product plan=False lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 37 column 0 [type=json_invalid, input_value='{\n  "operation": "refin...rted_product": false,\n', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 26 column 31 [type=json_invalid, input_value='{\n  "operation": "refin...vidence": "काँच', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invali
+FAIL T05 hi_deva  route=None plan=False lang=english
+FAIL T06 en       route=None plan=False lang=english
+FAIL T06 hi_latn  route=None plan=False lang=hindi
+FAIL T06 hi_deva  route=product plan=False lang=english
+{
+  "variants": 111,
+  "overall": {
+    "pass": {
+      "pass": 51,
+      "of": 111
+    },
+    "plan_ok": {
+      "pass": 58,
+      "of": 102
+    },
+    "route_ok": {
+      "pass": 97,
+      "of": 111
+    },
+    "language_ok": {
+      "pass": 70,
+      "of": 111
+    }
+  },
+  "cases_all_languages_pass": 0,
+  "cases_consistent_outcome": 11,
+  "cases": 37,
+  "cases_sha256": "43a4013e08b3aa7bc784f002cb2a83923c927bff6395652d51148ec1d4002bfb",
+  "model": "gemma4-e4b-q4_0",
+  "normalization_mode": "rewrite",
+  "workers": 4,
+  "wall_seconds": 338.0884120800001
+}
+RUN conflict_retry /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/evaluation/run_paired.py --model gemma4-e4b-q4_0 --base-url http://127.0.0.1:8093/v1 --out /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2/conflict_retry/paired --workers 4
+PASS S01 en       route=product plan=True lang=english
+PASS S01 hi_latn  route=product plan=True lang=hindi
+FAIL S01 hi_deva  route=None plan=False lang=english
+PASS S02 en       route=product plan=True lang=english
+PASS S02 hi_latn  route=product plan=True lang=hindi
+FAIL S02 hi_deva  route=product plan=False lang=english
+PASS S03 en       route=product plan=True lang=english
+PASS S03 hi_latn  route=product plan=True lang=hindi
+FAIL S03 hi_deva  route=product plan=False lang=english
+PASS S04 en       route=product plan=True lang=english
+PASS S04 hi_latn  route=product plan=True lang=hindi
+FAIL S04 hi_deva  route=None plan=False lang=english
+PASS S05 en       route=product plan=True lang=english
+PASS S05 hi_latn  route=product plan=True lang=hindi
+FAIL S05 hi_deva  route=product plan=False lang=english
+PASS S06 en       route=product plan=True lang=english
+PASS S06 hi_latn  route=product plan=True lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 86 column 90 [type=json_invalid, input_value='{\n  "operation": "new_s...न टी-शर्ट', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 86 column 90 [type=json_invalid, input_value='{\n  "operation": "new_s...न टी-शर्ट', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+FAIL S06 hi_deva  route=None plan=False lang=english
+FAIL S07 en       route=product plan=False lang=english
+FAIL S07 hi_latn  route=product plan=False lang=hindi
+FAIL S07 hi_deva  route=product plan=False lang=english
+FAIL S08 en       route=product plan=False lang=english
+FAIL S08 hi_latn  route=product plan=False lang=hindi
+FAIL S08 hi_deva  route=product plan=False lang=english
+FAIL S09 en       route=product plan=False lang=hindi
+FAIL S09 hi_latn  route=product plan=False lang=hindi
+FAIL S09 hi_deva  route=product plan=False lang=english
+PASS S10 en       route=product plan=True lang=english
+PASS S10 hi_latn  route=product plan=True lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 90 column 2 [type=json_invalid, input_value='{\n  "operation": "new_s...e_constraints": [],\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 90 column 2 [type=json_invalid, input_value='{\n  "operation": "new_s...e_constraints": [],\n  ', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_
+FAIL S10 hi_deva  route=None plan=False lang=english
+PASS S11 en       route=product plan=True lang=english
+PASS S11 hi_latn  route=product plan=True lang=hindi
+FAIL S11 hi_deva  route=None plan=True lang=english
+PASS S12 en       route=product plan=True lang=english
+PASS S12 hi_latn  route=product plan=True lang=hindi
+FAIL S12 hi_deva  route=None plan=False lang=english
+PASS S13 en       route=product plan=True lang=english
+PASS S13 hi_latn  route=product plan=True lang=hindi
+FAIL S13 hi_deva  route=None plan=False lang=english
+PASS S14 en       route=product plan=True lang=english
+PASS S14 hi_latn  route=product plan=True lang=hindi
+FAIL S14 hi_deva  route=None plan=False lang=english
+FAIL S15 en       route=product plan=False lang=english
+PASS S15 hi_latn  route=product plan=True lang=hindi
+FAIL S15 hi_deva  route=product plan=False lang=english
+PASS S16 en       route=product plan=True lang=english
+PASS S16 hi_latn  route=product plan=True lang=hindi
+FAIL S16 hi_deva  route=product plan=False lang=english
+PASS S17 en       route=product plan=True lang=english
+PASS S17 hi_latn  route=product plan=True lang=hindi
+FAIL S17 hi_deva  route=product plan=False lang=english
+PASS S18 en       route=product plan=True lang=english
+PASS S18 hi_latn  route=product plan=True lang=hindi
+FAIL S18 hi_deva  route=product plan=False lang=english
+FAIL S19 en       route=product plan=False lang=english
+FAIL S19 hi_latn  route=product plan=False lang=hindi
+FAIL S19 hi_deva  route=None plan=False lang=english
+PASS S20 en       route=product plan=True lang=english
+PASS S20 hi_latn  route=product plan=True lang=hindi
+FAIL S20 hi_deva  route=product plan=False lang=english
+PASS S21 en       route=product plan=True lang=english
+PASS S21 hi_latn  route=product plan=True lang=hindi
+FAIL S21 hi_deva  route=product plan=True lang=english
+PASS S22 en       route=product plan=True lang=english
+PASS S22 hi_latn  route=product plan=True lang=hindi
+FAIL S22 hi_deva  route=product plan=False lang=english
+PASS S23 en       route=product plan=True lang=english
+FAIL S23 hi_latn  route=None plan=True lang=hindi
+FAIL S23 hi_deva  route=policy plan=True lang=english
+PASS P01 en       route=policy plan=- lang=english
+PASS P01 hi_latn  route=policy plan=- lang=hindi
+FAIL P01 hi_deva  route=policy plan=- lang=english
+PASS P02 en       route=policy plan=- lang=english
+PASS P02 hi_latn  route=policy plan=- lang=hindi
+FAIL P02 hi_deva  route=policy plan=- lang=english
+PASS P03 en       route=policy plan=- lang=english
+PASS P03 hi_latn  route=policy plan=- lang=hindi
+FAIL P03 hi_deva  route=policy plan=- lang=english
+Model attempt 1 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+Model attempt 1 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+FAIL M01 en       route=policy plan=False lang=english
+Model attempt 2 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+FAIL M01 hi_latn  route=None plan=False lang=hindi
+FAIL M01 hi_deva  route=both plan=True lang=english
+FAIL M02 en       route=product plan=True lang=english
+FAIL M02 hi_latn  route=None plan=False lang=hindi
+FAIL M02 hi_deva  route=None plan=False lang=english
+FAIL M03 en       route=both plan=True lang=hindi
+FAIL M03 hi_latn  route=both plan=False lang=hindi
+FAIL M03 hi_deva  route=None plan=False lang=english
+PASS L01 en       route=product plan=True lang=english
+FAIL L01 hi_latn  route=product plan=True lang=hindi
+PASS L01 hi_deva  route=product plan=True lang=english
+PASS L02 en       route=product plan=True lang=hindi
+PASS L02 hi_latn  route=product plan=True lang=hindi
+FAIL L02 hi_deva  route=product plan=True lang=english
+FAIL T01 en       route=product plan=True lang=hindi
+FAIL T01 hi_latn  route=None plan=False lang=hindi
+FAIL T01 hi_deva  route=product plan=True lang=english
+FAIL T02 en       route=None plan=False lang=hindi
+FAIL T02 hi_latn  route=None plan=False lang=hindi
+FAIL T02 hi_deva  route=product plan=False lang=english
+FAIL T03 en       route=None plan=False lang=english
+FAIL T03 hi_latn  route=None plan=False lang=hindi
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 36 column 22 [type=json_invalid, input_value='{\n  "operation": "refin...n  "unsupported_product', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/jso
+FAIL T03 hi_deva  route=None plan=False lang=english
+PASS T04 en       route=product plan=True lang=english
+PASS T04 hi_latn  route=product plan=True lang=hindi
+FAIL T04 hi_deva  route=product plan=True lang=english
+Model attempt 1 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a string at line 26 column 31 [type=json_invalid, input_value='{\n  "operation": "refin...vidence": "काँच', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invali
+Model attempt 2 failed: ValidationError: 1 validation error for CurrentTurnExtraction
+  Invalid JSON: EOF while parsing a value at line 31 column 14 [type=json_invalid, input_value='{\n  "operation": "refin...\n    {\n      "field":', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json
+FAIL T05 en       route=None plan=False lang=english
+FAIL T05 hi_latn  route=None plan=False lang=hindi
+FAIL T05 hi_deva  route=None plan=False lang=english
+FAIL T06 en       route=None plan=False lang=english
+Model attempt 1 failed: ValidationError: 1 validation error for DialogueAct
+  Invalid JSON: EOF while parsing a value at line 1 column 0 [type=json_invalid, input_value='', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid
+FAIL T06 hi_latn  route=None plan=False lang=hindi
+FAIL T06 hi_deva  route=product plan=False lang=english
+{
+  "variants": 111,
+  "overall": {
+    "pass": {
+      "pass": 48,
+      "of": 111
+    },
+    "plan_ok": {
+      "pass": 54,
+      "of": 102
+    },
+    "route_ok": {
+      "pass": 83,
+      "of": 111
+    },
+    "language_ok": {
+      "pass": 70,
+      "of": 111
+    }
+  },
+  "cases_all_languages_pass": 0,
+  "cases_consistent_outcome": 12,
+  "cases": 37,
+  "cases_sha256": "43a4013e08b3aa7bc784f002cb2a83923c927bff6395652d51148ec1d4002bfb",
+  "model": "gemma4-e4b-q4_0",
+  "normalization_mode": "conflict_retry",
+  "workers": 4,
+  "wall_seconds": 367.2910885279998
+}
+COMPLETE /home/shasank/shasank/Hackathons/talent ap/grounded-shopping/FULL_CODE/results/conflict_retry_20261031_r2

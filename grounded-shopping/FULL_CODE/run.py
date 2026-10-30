@@ -5,12 +5,63 @@ import csv
 import hashlib
 import json
 import logging
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
 from shopping.config import Settings
 from shopping.engine import ShoppingAssistant
 from shopping.llm import LocalModel
+
+
+def batch_predict(settings, cache_dir, rows, workers, out):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    trace_path = out.with_name(out.stem + "_traces.jsonl")
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["conversation_id"], []).append(row)
+    local = threading.local()
+
+    def conversation(group):
+        # A model's mutable calls list and conversation state belong to one thread.
+        if not hasattr(local, "assistant"):
+            local.assistant = ShoppingAssistant(settings, LocalModel(settings, cache_dir))
+        app = local.assistant
+        output = []
+        for row in group:
+            result, trace = app.respond(row["question_text"], row["conversation_id"])
+            output.append((row, result, trace))
+        return output
+
+    started = time.perf_counter()
+    with (
+        out.open("w") as predictions,
+        trace_path.open("w") as traces,
+        ThreadPoolExecutor(max_workers=workers) as pool,
+    ):
+        i = 0
+        for output in pool.map(conversation, groups.values()):
+            for row, result, trace in output:
+                i += 1
+                result = {"question_id": row["question_id"], **result}
+                predictions.write(json.dumps(result, ensure_ascii=False) + "\n")
+                predictions.flush()
+                traces.write(
+                    json.dumps({"question_id": row["question_id"], **trace}, ensure_ascii=False)
+                    + "\n"
+                )
+                traces.flush()
+                logging.info(
+                    "%s/%s %s %s %.0f ms",
+                    i,
+                    len(rows),
+                    row["question_id"],
+                    result["action"],
+                    result["latency_ms"],
+                )
+    return time.perf_counter() - started
 
 
 def main():
@@ -24,7 +75,12 @@ def main():
         "--cache-dir", type=Path, help="Optional replay cache; disable for live latency benchmarks"
     )
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--workers", type=int, default=1, help="Concurrent independent conversations"
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers must be positive")
     app_dir = Path(__file__).parent
     # Runtime behaviour also depends on the glossary and prompt templates.
     runtime = ("*.py", "glossary.json", "prompt_templates/*.txt")
@@ -67,26 +123,7 @@ def main():
     rows.sort(key=lambda r: (r["conversation_id"], int(r["turn"])))
     if args.limit:
         rows = rows[: args.limit]
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    trace_path = args.out.with_name(args.out.stem + "_traces.jsonl")
-    with args.out.open("w") as predictions, trace_path.open("w") as traces:
-        for i, row in enumerate(rows, 1):
-            result, trace = assistant.respond(row["question_text"], row["conversation_id"])
-            result = {"question_id": row["question_id"], **result}
-            predictions.write(json.dumps(result, ensure_ascii=False) + "\n")
-            predictions.flush()
-            traces.write(
-                json.dumps({"question_id": row["question_id"], **trace}, ensure_ascii=False) + "\n"
-            )
-            traces.flush()
-            logging.info(
-                "%s/%s %s %s %.0f ms",
-                i,
-                len(rows),
-                row["question_id"],
-                result["action"],
-                result["latency_ms"],
-            )
+    wall_seconds = batch_predict(settings, args.cache_dir, rows, args.workers, args.out)
     source_changed = any(
         hashlib.sha256(p.read_bytes()).hexdigest() != hashes[str(p.relative_to(app_dir))]
         for p in sources
@@ -103,7 +140,13 @@ def main():
         "answer_keys_read_by_app": False,
         "cache_enabled": args.cache_dir is not None,
         "n_predictions": len(rows),
-        "parser_version": "2.3",
+        "parser_version": "2.3"
+        if settings.normalization_mode == "rewrite"
+        else "2.3-conflict-retry",
+        "normalization_mode": settings.normalization_mode,
+        "workers": args.workers,
+        "wall_seconds": wall_seconds,
+        "questions_per_second": len(rows) / wall_seconds,
         "data_dir": str(settings.data_dir.resolve()),
         "data_sha256": {
             name: hashlib.sha256((settings.data_dir / name).read_bytes()).hexdigest()

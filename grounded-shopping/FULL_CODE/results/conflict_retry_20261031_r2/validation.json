@@ -1,0 +1,12 @@
+{
+  "pytest": {
+    "command": "python -m pytest -q grounded-shopping/FULL_CODE/tests",
+    "passed": 129,
+    "failed": 0
+  },
+  "ruff": "passed for shopping, tests, run.py, evaluation/run_paired.py, evaluation/run_conflict_experiment.py",
+  "default_mode": "rewrite (V2.3)",
+  "candidate_enable": "R3_NORMALIZATION_MODE=conflict_retry",
+  "initial_incomplete_run": "../conflict_retry_20261031/STOPPED.json",
+  "model": "Gemma 4 E4B Q4_0; both modes on same four-slot server"
+}

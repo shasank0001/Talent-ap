@@ -1,0 +1,4229 @@
+{
+  "dev": {
+    "improved": 0,
+    "regressed": 6,
+    "tied": 34,
+    "full_credit_baseline": 40,
+    "full_credit_candidate": 34,
+    "conflicts_by_slot": {
+      "requested_fields": 6,
+      "unsupported_product": 4,
+      "intent": 2,
+      "constraints": 5,
+      "targets": 4
+    },
+    "changes": [
+      {
+        "question_id": "Q-CMQ3FPMX",
+        "question": "65W charger dikhao",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-CMQ3FPMX",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-CMQ3FPMX",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-CMQ3FPMX",
+          "action": "answer",
+          "answer_text": "Matching options:\nBoltek FluxDash 65 W USB-A Wall Charger - White [SKU-5HUYKXKY] — ₹599; stock status: in stock.\nZentrix MiraPlus 200 65 W USB-A Wall Charger - White [SKU-J33RFS4J] — ₹599; stock status: in stock.\nZentrix MiraPlus 200 65 W USB-A Wall Charger - Black [SKU-T86EIYDP] — ₹599; stock status: in stock.\nWavefin VistaRun 300 65 W USB-A Wall Charger - White [SKU-4U7XKIY9] — ₹909; stock status: out of stock.\nChargit LumaCore S3 65 W USB-A Wall Charger - White [SKU-80VKY2A8] — ₹929; stock status: in stock.\nShowing 5 of 8 matching products.",
+          "cited_product_ids": [
+            "SKU-5HUYKXKY",
+            "SKU-J33RFS4J",
+            "SKU-T86EIYDP",
+            "SKU-4U7XKIY9",
+            "SKU-80VKY2A8"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-5HUYKXKY",
+              "price_inr": 599
+            },
+            {
+              "product_id": "SKU-J33RFS4J",
+              "price_inr": 599
+            },
+            {
+              "product_id": "SKU-T86EIYDP",
+              "price_inr": 599
+            },
+            {
+              "product_id": "SKU-4U7XKIY9",
+              "price_inr": 909
+            },
+            {
+              "product_id": "SKU-80VKY2A8",
+              "price_inr": 929
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-5HUYKXKY",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-J33RFS4J",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-T86EIYDP",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-4U7XKIY9",
+              "field": "stock_status",
+              "value": "out_of_stock"
+            },
+            {
+              "product_id": "SKU-80VKY2A8",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 5843.885,
+          "tokens_in": 1587,
+          "tokens_out": 228
+        },
+        "candidate_answer": {
+          "question_id": "Q-CMQ3FPMX",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12440.967,
+          "tokens_in": 3442,
+          "tokens_out": 454
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"output_w\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "output_w"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"output_w\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "output_w"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-D05POKH6",
+        "question": "Pagecraft BlazePro 10 pack fountain pen stock me hai?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-D05POKH6",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-D05POKH6",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-D05POKH6",
+          "action": "answer",
+          "answer_text": "Pagecraft BlazePro Fountain Pens Black Ink Pack of 10 [SKU-J12ZJHXV] — stock status: out of stock; pen type: fountain.",
+          "cited_product_ids": [
+            "SKU-J12ZJHXV"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [
+            {
+              "product_id": "SKU-J12ZJHXV",
+              "field": "stock_status",
+              "value": "out_of_stock"
+            },
+            {
+              "product_id": "SKU-J12ZJHXV",
+              "field": "pen_type",
+              "value": "fountain"
+            }
+          ],
+          "latency_ms": 7240.884,
+          "tokens_in": 1610,
+          "tokens_out": 256
+        },
+        "candidate_answer": {
+          "question_id": "Q-D05POKH6",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 14302.71,
+          "tokens_in": 3522,
+          "tokens_out": 510
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"pen_type\", \"stock_status\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "pen_type",
+                  "stock_status"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"pen_type\", \"stock_status\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "pen_type",
+                  "stock_status"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-RANYU7GE",
+        "question": "wavefin ripple loop purple ya teal earbuds kaunsa sasta",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-RANYU7GE",
+          "expected_action": "answer",
+          "question_type": "answer_compare",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-RANYU7GE",
+          "expected_action": "answer",
+          "question_type": "answer_compare",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-RANYU7GE",
+          "action": "answer",
+          "answer_text": "Wavefin RippleLoop Wireless Earbuds - Purple [SKU-BRYRE060] — ₹339; stock status: in stock.\nWavefin RippleLoop Wireless Earbuds - Teal [SKU-ONJO0PC7] — ₹359; stock status: in stock.\nLowest price among these: Wavefin RippleLoop Wireless Earbuds - Purple [SKU-BRYRE060].",
+          "cited_product_ids": [
+            "SKU-BRYRE060",
+            "SKU-ONJO0PC7"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-BRYRE060",
+              "price_inr": 339
+            },
+            {
+              "product_id": "SKU-ONJO0PC7",
+              "price_inr": 359
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-BRYRE060",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-ONJO0PC7",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 7384.726,
+          "tokens_in": 1774,
+          "tokens_out": 279
+        },
+        "candidate_answer": {
+          "question_id": "Q-RANYU7GE",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 14520.899,
+          "tokens_in": 4114,
+          "tokens_out": 556
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"intent\", \"model\": \"cheapest\", \"phrase_check\": \"compare\"}, {\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"purple\"}, {\"field\": \"colour\", \"op\": \"eq\", \"value\": \"teal\"}], \"phrase_check\": []}, {\"slot\": \"targets\", \"model\": [], \"phrase_check\": [{\"brand\": \"\", \"product_line\": \"\", \"constraints\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"purple\"}]}, {\"brand\": \"\", \"product_line\": \"\", \"constraints\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"teal\"}]}]}]",
+            "conflicts": [
+              {
+                "slot": "intent",
+                "model": "cheapest",
+                "phrase_check": "compare"
+              },
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "purple"
+                  },
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "teal"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "targets",
+                "model": [],
+                "phrase_check": [
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": [
+                      {
+                        "field": "colour",
+                        "op": "eq",
+                        "value": "purple"
+                      }
+                    ]
+                  },
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": [
+                      {
+                        "field": "colour",
+                        "op": "eq",
+                        "value": "teal"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"intent\", \"model\": \"cheapest\", \"phrase_check\": \"compare\"}, {\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"purple\"}, {\"field\": \"colour\", \"op\": \"eq\", \"value\": \"teal\"}], \"phrase_check\": []}, {\"slot\": \"targets\", \"model\": [], \"phrase_check\": [{\"brand\": \"\", \"product_line\": \"\", \"constraints\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"purple\"}]}, {\"brand\": \"\", \"product_line\": \"\", \"constraints\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"teal\"}]}]}]",
+            "conflicts": [
+              {
+                "slot": "intent",
+                "model": "cheapest",
+                "phrase_check": "compare"
+              },
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "purple"
+                  },
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "teal"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "targets",
+                "model": [],
+                "phrase_check": [
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": [
+                      {
+                        "field": "colour",
+                        "op": "eq",
+                        "value": "purple"
+                      }
+                    ]
+                  },
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": [
+                      {
+                        "field": "colour",
+                        "op": "eq",
+                        "value": "teal"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-UMO19NS5",
+        "question": "Wavefin SageDash X2 purple speaker paani me chalega?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-UMO19NS5",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-UMO19NS5",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-UMO19NS5",
+          "action": "refuse",
+          "answer_text": "The catalogue does not specify water resistant for Wavefin SageDash X2 20 W Bluetooth Speaker - Purple [SKU-44YFM1V8], so I can't confirm it.",
+          "cited_product_ids": [
+            "SKU-44YFM1V8"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 7452.118,
+          "tokens_in": 1637,
+          "tokens_out": 260
+        },
+        "candidate_answer": {
+          "question_id": "Q-UMO19NS5",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 14310.894,
+          "tokens_in": 3572,
+          "tokens_out": 518
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"water_resistance_rating\"], \"phrase_check\": [\"water_resistant\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "water_resistance_rating"
+                ],
+                "phrase_check": [
+                  "water_resistant"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"water_resistance_rating\"], \"phrase_check\": [\"water_resistant\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "water_resistance_rating"
+                ],
+                "phrase_check": [
+                  "water_resistant"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-KF5FBDIZ",
+        "question": "lavender wali",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-KF5FBDIZ",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-KF5FBDIZ",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "wrong action: expected answer, got clarify",
+            "no relevant citation (none of the cited products/sections is what the question needed): no grounded credit"
+          ],
+          "claims_valid": 1
+        },
+        "baseline_answer": {
+          "question_id": "Q-KF5FBDIZ",
+          "action": "answer",
+          "answer_text": "Strikeforce VistaAir PVC Yoga Mat 10 mm - Lavender [SKU-ZTDEN5U0] — ₹779; stock status: out of stock.",
+          "cited_product_ids": [
+            "SKU-ZTDEN5U0"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-ZTDEN5U0",
+              "price_inr": 779
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-ZTDEN5U0",
+              "field": "stock_status",
+              "value": "out_of_stock"
+            }
+          ],
+          "latency_ms": 9972.321,
+          "tokens_in": 2063,
+          "tokens_out": 411
+        },
+        "candidate_answer": {
+          "question_id": "Q-KF5FBDIZ",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret that reply. Which of these variants do you mean?\nStrikeforce VistaAir PVC Yoga Mat 10 mm - Orange [SKU-0DGV5V9K] — ₹719; stock status: in stock; material: PVC, colour: orange.\nStrikeforce VistaAir PVC Yoga Mat 10 mm - Teal [SKU-446CHVJB] — ₹719; stock status: low stock; material: PVC, colour: teal.\nStrikeforce VistaAir PVC Yoga Mat 10 mm - Blue [SKU-661497L3] — ₹719; stock status: low stock; material: PVC, colour: blue.\nStrikeforce VistaAir PVC Yoga Mat 10 mm - Lavender [SKU-ZTDEN5U0] — ₹779; stock status: out of stock; material: PVC, colour: lavender.",
+          "cited_product_ids": [
+            "SKU-0DGV5V9K",
+            "SKU-446CHVJB",
+            "SKU-661497L3",
+            "SKU-ZTDEN5U0"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-0DGV5V9K",
+              "price_inr": 719
+            },
+            {
+              "product_id": "SKU-446CHVJB",
+              "price_inr": 719
+            },
+            {
+              "product_id": "SKU-661497L3",
+              "price_inr": 719
+            },
+            {
+              "product_id": "SKU-ZTDEN5U0",
+              "price_inr": 779
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-0DGV5V9K",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-446CHVJB",
+              "field": "stock_status",
+              "value": "low_stock"
+            },
+            {
+              "product_id": "SKU-661497L3",
+              "field": "stock_status",
+              "value": "low_stock"
+            },
+            {
+              "product_id": "SKU-ZTDEN5U0",
+              "field": "stock_status",
+              "value": "out_of_stock"
+            }
+          ],
+          "latency_ms": 21274.228,
+          "tokens_in": 4570,
+          "tokens_out": 821
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"targets\", \"model\": [{\"brand\": \"\", \"product_line\": \"\", \"constraints\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"lavender\"}]}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "targets",
+                "model": [
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": [
+                      {
+                        "field": "colour",
+                        "op": "eq",
+                        "value": "lavender"
+                      }
+                    ]
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"targets\", \"model\": [{\"brand\": \"\", \"product_line\": \"\", \"constraints\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"lavender\"}]}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "targets",
+                "model": [
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": [
+                      {
+                        "field": "colour",
+                        "op": "eq",
+                        "value": "lavender"
+                      }
+                    ]
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-AZS7PWOJ",
+        "question": "Zentrix DriftEdge 900 blue mouse bluetooth hai?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-AZS7PWOJ",
+          "expected_action": "answer",
+          "question_type": "answer_attribute",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-AZS7PWOJ",
+          "expected_action": "answer",
+          "question_type": "answer_attribute",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-AZS7PWOJ",
+          "action": "answer",
+          "answer_text": "Zentrix DriftEdge 900 Bluetooth Mouse - Blue [SKU-4QFP37VI] — connectivity: bluetooth.",
+          "cited_product_ids": [
+            "SKU-4QFP37VI"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [
+            {
+              "product_id": "SKU-4QFP37VI",
+              "field": "connectivity",
+              "value": "bluetooth"
+            }
+          ],
+          "latency_ms": 8591.925,
+          "tokens_in": 1549,
+          "tokens_out": 333
+        },
+        "candidate_answer": {
+          "question_id": "Q-AZS7PWOJ",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 13506.563,
+          "tokens_in": 3543,
+          "tokens_out": 664
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"blue\"}, {\"field\": \"connectivity\", \"op\": \"eq\", \"value\": \"bluetooth\"}], \"phrase_check\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"blue\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "blue"
+                  },
+                  {
+                    "field": "connectivity",
+                    "op": "eq",
+                    "value": "bluetooth"
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "blue"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"blue\"}, {\"field\": \"connectivity\", \"op\": \"eq\", \"value\": \"bluetooth\"}], \"phrase_check\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"blue\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "blue"
+                  },
+                  {
+                    "field": "connectivity",
+                    "op": "eq",
+                    "value": "bluetooth"
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "blue"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      }
+    ]
+  },
+  "test": {
+    "improved": 2,
+    "regressed": 13,
+    "tied": 135,
+    "full_credit_baseline": 131,
+    "full_credit_candidate": 122,
+    "conflicts_by_slot": {
+      "constraints": 18,
+      "unsupported_product": 7,
+      "product_line": 1,
+      "requested_fields": 20
+    },
+    "changes": [
+      {
+        "question_id": "Q-LUUDDHXJ",
+        "question": "glowveda jet bolt neem facewash paraben free hai kya",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-LUUDDHXJ",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-LUUDDHXJ",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-LUUDDHXJ",
+          "action": "refuse",
+          "answer_text": "The catalogue does not specify paraben free for Glowveda JetBolt Neem Face Wash 150 ml [SKU-FIRT9MMF], so I can't confirm it.",
+          "cited_product_ids": [
+            "SKU-FIRT9MMF"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 8797.081,
+          "tokens_in": 1771,
+          "tokens_out": 285
+        },
+        "candidate_answer": {
+          "question_id": "Q-LUUDDHXJ",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 14816.972,
+          "tokens_in": 3867,
+          "tokens_out": 568
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"key_ingredient\", \"op\": \"eq\", \"value\": \"neem\"}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "key_ingredient",
+                    "op": "eq",
+                    "value": "neem"
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"key_ingredient\", \"op\": \"eq\", \"value\": \"neem\"}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "key_ingredient",
+                    "op": "eq",
+                    "value": "neem"
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-5ZSCR0YX",
+        "question": "amazon pe same cheez sasti hai, price match karoge?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-5ZSCR0YX",
+          "expected_action": "answer",
+          "question_type": "answer_policy",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-5ZSCR0YX",
+          "expected_action": "answer",
+          "question_type": "answer_policy",
+          "predicted_action": "refuse",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "wrong action: expected answer, got refuse",
+            "no relevant citation (none of the cited products/sections is what the question needed): no grounded credit"
+          ],
+          "claims_valid": 1
+        },
+        "baseline_answer": {
+          "question_id": "Q-5ZSCR0YX",
+          "action": "answer",
+          "answer_text": "We do not match prices from other websites or stores. [Policy 7.4]",
+          "cited_product_ids": [],
+          "cited_policy_sections": [
+            "7.4"
+          ],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 1429.675,
+          "tokens_in": 1886,
+          "tokens_out": 29
+        },
+        "candidate_answer": {
+          "question_id": "Q-5ZSCR0YX",
+          "action": "refuse",
+          "answer_text": "The supplied store policy does not specify that, so I can't confirm it.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 626.124,
+          "tokens_in": 1886,
+          "tokens_out": 21
+        },
+        "attempts": [
+          {
+            "status": "valid",
+            "router": "store_policy_phrase_without_product"
+          }
+        ],
+        "reason": "policy_gap"
+      },
+      {
+        "question_id": "Q-JCUP1B6H",
+        "question": "ghumo zephyr soft sling bag kitne ka hai",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-JCUP1B6H",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-JCUP1B6H",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-JCUP1B6H",
+          "action": "answer",
+          "answer_text": "Ghoomo ZephyrSoft Women's Jute Sling Bag - Beige [SKU-PG9JUM2V] — ₹2,299; bag type: sling; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-PG9JUM2V"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-PG9JUM2V",
+              "price_inr": 2299
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-PG9JUM2V",
+              "field": "bag_type",
+              "value": "sling"
+            },
+            {
+              "product_id": "SKU-PG9JUM2V",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 7724.584,
+          "tokens_in": 1610,
+          "tokens_out": 240
+        },
+        "candidate_answer": {
+          "question_id": "Q-JCUP1B6H",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 13277.175,
+          "tokens_in": 3636,
+          "tokens_out": 480
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"product_line\", \"model\": \"zephyr\", \"phrase_check\": \"zephyrsoft\"}, {\"slot\": \"constraints\", \"model\": [{\"field\": \"bag_type\", \"op\": \"eq\", \"value\": \"sling\"}], \"phrase_check\": []}, {\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"bag_type\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "product_line",
+                "model": "zephyr",
+                "phrase_check": "zephyrsoft"
+              },
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "bag_type",
+                    "op": "eq",
+                    "value": "sling"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "bag_type",
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"bag_type\", \"op\": \"eq\", \"value\": \"sling\"}], \"phrase_check\": []}, {\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"bag_type\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "bag_type",
+                    "op": "eq",
+                    "value": "sling"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "bag_type",
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-GCGS0PKO",
+        "question": "page craft aero prime scientific calculator kitne ka milega",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-GCGS0PKO",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-GCGS0PKO",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-GCGS0PKO",
+          "action": "answer",
+          "answer_text": "Pagecraft AeroPrime Scientific Calculator [SKU-BY76NJI4] — ₹629; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-BY76NJI4"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-BY76NJI4",
+              "price_inr": 629
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-BY76NJI4",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 6685.645,
+          "tokens_in": 1553,
+          "tokens_out": 242
+        },
+        "candidate_answer": {
+          "question_id": "Q-GCGS0PKO",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12822.407,
+          "tokens_in": 3396,
+          "tokens_out": 483
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"price_inr\", \"stock_status\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "price_inr",
+                  "stock_status"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"price_inr\", \"stock_status\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "price_inr",
+                  "stock_status"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-7QL6AVO5",
+        "question": "kashmir willow bat ka rate kya hai",
+        "delta": -0.6,
+        "baseline": {
+          "question_id": "Q-7QL6AVO5",
+          "expected_action": "clarify",
+          "question_type": "clarify_ambiguous",
+          "predicted_action": "clarify",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-7QL6AVO5",
+          "expected_action": "clarify",
+          "question_type": "clarify_ambiguous",
+          "predicted_action": "clarify",
+          "action_correct": 1.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.4,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "clarification cited 0 of the matching products (need >= 2)"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-7QL6AVO5",
+          "action": "clarify",
+          "answer_text": "Several variants match. Which one do you mean?\nShuttlr ZephyrFusion Kashmir Willow Cricket Bat Leather Ball - Size SH [SKU-0DJM2EHL] — ₹549; willow: Kashmir; stock status: in stock.\nStrikeforce KitePlus Kashmir Willow Cricket Bat Tennis Ball - Size SH [SKU-19WZLHOO] — ₹509; willow: Kashmir; stock status: in stock.\nFlexmora FluxPro Kashmir Willow Cricket Bat Leather Ball - Size SH [SKU-462EAI5Q] — ₹879; willow: Kashmir; stock status: out of stock.\nShuttlr DriftBolt Kashmir Willow Cricket Bat Tennis Ball - Size 6 [SKU-5G48O483] — ₹899; willow: Kashmir; stock status: in stock.\nIronnest PixelPro Kashmir Willow Cricket Bat Leather Ball - Size 5 [SKU-5SK0K7ZY] — ₹1,259; willow: Kashmir; stock status: in stock.\nShowing 5 of 32 matching products.",
+          "cited_product_ids": [
+            "SKU-0DJM2EHL",
+            "SKU-19WZLHOO",
+            "SKU-462EAI5Q",
+            "SKU-5G48O483",
+            "SKU-5SK0K7ZY"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-0DJM2EHL",
+              "price_inr": 549
+            },
+            {
+              "product_id": "SKU-19WZLHOO",
+              "price_inr": 509
+            },
+            {
+              "product_id": "SKU-462EAI5Q",
+              "price_inr": 879
+            },
+            {
+              "product_id": "SKU-5G48O483",
+              "price_inr": 899
+            },
+            {
+              "product_id": "SKU-5SK0K7ZY",
+              "price_inr": 1259
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-0DJM2EHL",
+              "field": "willow",
+              "value": "Kashmir"
+            },
+            {
+              "product_id": "SKU-0DJM2EHL",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-19WZLHOO",
+              "field": "willow",
+              "value": "Kashmir"
+            },
+            {
+              "product_id": "SKU-19WZLHOO",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-462EAI5Q",
+              "field": "willow",
+              "value": "Kashmir"
+            },
+            {
+              "product_id": "SKU-462EAI5Q",
+              "field": "stock_status",
+              "value": "out_of_stock"
+            },
+            {
+              "product_id": "SKU-5G48O483",
+              "field": "willow",
+              "value": "Kashmir"
+            },
+            {
+              "product_id": "SKU-5G48O483",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-5SK0K7ZY",
+              "field": "willow",
+              "value": "Kashmir"
+            },
+            {
+              "product_id": "SKU-5SK0K7ZY",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 6457.954,
+          "tokens_in": 1544,
+          "tokens_out": 237
+        },
+        "candidate_answer": {
+          "question_id": "Q-7QL6AVO5",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12764.634,
+          "tokens_in": 3372,
+          "tokens_out": 472
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"price_inr\", \"willow\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "price_inr",
+                  "willow"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"price_inr\", \"willow\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "price_inr",
+                  "willow"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-I21GWEX9",
+        "question": "Kesariya Ektara beige kurta made in india hai?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-I21GWEX9",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-I21GWEX9",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-I21GWEX9",
+          "action": "refuse",
+          "answer_text": "The catalogue does not specify country of origin for Kesariya Ektara Men's Linen Printed Kurta - Beige [SKU-1RHG8LOX], so I can't confirm it.",
+          "cited_product_ids": [
+            "SKU-1RHG8LOX"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 7280.722,
+          "tokens_in": 2093,
+          "tokens_out": 258
+        },
+        "candidate_answer": {
+          "question_id": "Q-I21GWEX9",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 14380.805,
+          "tokens_in": 4478,
+          "tokens_out": 514
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"material\"], \"phrase_check\": [\"country_of_origin\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "material"
+                ],
+                "phrase_check": [
+                  "country_of_origin"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"material\"], \"phrase_check\": [\"country_of_origin\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "material"
+                ],
+                "phrase_check": [
+                  "country_of_origin"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-M7F6N7CQ",
+        "question": "Zentrix SwiftGrip 300 wireless keyboard kitne ka hai",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-M7F6N7CQ",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-M7F6N7CQ",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-M7F6N7CQ",
+          "action": "answer",
+          "answer_text": "Zentrix SwiftGrip 300 Wireless Keyboard - Black [SKU-GKR6XC3P] — ₹1,019; connectivity: wireless; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-GKR6XC3P"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-GKR6XC3P",
+              "price_inr": 1019
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-GKR6XC3P",
+              "field": "connectivity",
+              "value": "wireless"
+            },
+            {
+              "product_id": "SKU-GKR6XC3P",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 8058.457,
+          "tokens_in": 1608,
+          "tokens_out": 276
+        },
+        "candidate_answer": {
+          "question_id": "Q-M7F6N7CQ",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 15065.994,
+          "tokens_in": 3608,
+          "tokens_out": 550
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"connectivity\", \"op\": \"eq\", \"value\": \"wireless\"}], \"phrase_check\": []}, {\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"connectivity\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "connectivity",
+                    "op": "eq",
+                    "value": "wireless"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "connectivity",
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"connectivity\", \"op\": \"eq\", \"value\": \"wireless\"}], \"phrase_check\": []}, {\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"connectivity\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "connectivity",
+                    "op": "eq",
+                    "value": "wireless"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "connectivity",
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-PIXS6SVK",
+        "question": "yatrik sage dash black bag me 15.6 inch laptop aayega?",
+        "delta": -0.85,
+        "baseline": {
+          "question_id": "Q-PIXS6SVK",
+          "expected_action": "answer",
+          "question_type": "answer_attribute",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 0.5,
+          "hallucinated_prices": 0,
+          "score": 0.85,
+          "issues": [
+            "required fact not stated: SKU-BY0OA577.fits_laptop_upto_in"
+          ],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-PIXS6SVK",
+          "expected_action": "answer",
+          "question_type": "answer_attribute",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-PIXS6SVK",
+          "action": "answer",
+          "answer_text": "Yatrik SageDash 30 L Canvas Backpack - Black [SKU-BY0OA577] — laptop compartment: yes.",
+          "cited_product_ids": [
+            "SKU-BY0OA577"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [
+            {
+              "product_id": "SKU-BY0OA577",
+              "field": "laptop_compartment",
+              "value": true
+            }
+          ],
+          "latency_ms": 8698.264,
+          "tokens_in": 2614,
+          "tokens_out": 291
+        },
+        "candidate_answer": {
+          "question_id": "Q-PIXS6SVK",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 16104.495,
+          "tokens_in": 5543,
+          "tokens_out": 581
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"laptop_compartment\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "laptop_compartment"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"laptop_compartment\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "laptop_compartment"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-36SGG0EQ",
+        "question": "trekora nimbus wave cabin trolley pe warranty hai kya",
+        "delta": -0.95,
+        "baseline": {
+          "question_id": "Q-36SGG0EQ",
+          "expected_action": "answer",
+          "question_type": "answer_attribute",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 0.833333,
+          "hallucinated_prices": 0,
+          "score": 0.95,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-36SGG0EQ",
+          "expected_action": "answer",
+          "question_type": "answer_attribute",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-36SGG0EQ",
+          "action": "answer",
+          "answer_text": "Trekora NimbusWave Hard Shell Cabin Trolley Bag - Tan [SKU-01K822WP] — warranty months: not listed.\nTrekora NimbusWave Hard Shell Medium Trolley Bag - Tan [SKU-B10PPFK3] — warranty months: not listed.\nTrekora NimbusWave Hard Shell Large Trolley Bag - Tan [SKU-TA76NGT3] — warranty months: not listed.\nNo brand warranty is listed; the policy says this means no brand warranty. [Policy 3.1]",
+          "cited_product_ids": [
+            "SKU-01K822WP",
+            "SKU-B10PPFK3",
+            "SKU-TA76NGT3"
+          ],
+          "cited_policy_sections": [
+            "3.1"
+          ],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 7080.718,
+          "tokens_in": 1796,
+          "tokens_out": 255
+        },
+        "candidate_answer": {
+          "question_id": "Q-36SGG0EQ",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 13773.73,
+          "tokens_in": 3901,
+          "tokens_out": 508
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"luggage_size\", \"op\": \"eq\", \"value\": \"cabin\"}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "luggage_size",
+                    "op": "eq",
+                    "value": "cabin"
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"luggage_size\", \"op\": \"eq\", \"value\": \"cabin\"}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "luggage_size",
+                    "op": "eq",
+                    "value": "cabin"
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-AFI6MTCA",
+        "question": "kalamkar tidal fit fountain pen 20 wala pack kitne ka",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-AFI6MTCA",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-AFI6MTCA",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-AFI6MTCA",
+          "action": "answer",
+          "answer_text": "Kalamkaar TidalFit Fountain Pens Blue Ink Pack of 20 [SKU-ANVBSPHH] — ₹159; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-ANVBSPHH"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-ANVBSPHH",
+              "price_inr": 159
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-ANVBSPHH",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 7669.869,
+          "tokens_in": 1588,
+          "tokens_out": 244
+        },
+        "candidate_answer": {
+          "question_id": "Q-AFI6MTCA",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 13713.41,
+          "tokens_in": 3568,
+          "tokens_out": 486
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"pack_of\", \"op\": \"eq\", \"value\": 20.0}], \"phrase_check\": [{\"field\": \"pack_of\", \"op\": \"eq\", \"value\": 20.0}, {\"field\": \"pen_type\", \"op\": \"eq\", \"value\": \"fountain\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "pack_of",
+                    "op": "eq",
+                    "value": 20.0
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "pack_of",
+                    "op": "eq",
+                    "value": 20.0
+                  },
+                  {
+                    "field": "pen_type",
+                    "op": "eq",
+                    "value": "fountain"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"pack_of\", \"op\": \"eq\", \"value\": 20.0}], \"phrase_check\": [{\"field\": \"pack_of\", \"op\": \"eq\", \"value\": 20.0}, {\"field\": \"pen_type\", \"op\": \"eq\", \"value\": \"fountain\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "pack_of",
+                    "op": "eq",
+                    "value": 20.0
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "pack_of",
+                    "op": "eq",
+                    "value": 20.0
+                  },
+                  {
+                    "field": "pen_type",
+                    "op": "eq",
+                    "value": "fountain"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-7REIEJUB",
+        "question": "ok toh mobile stand dikha do",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-7REIEJUB",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-7REIEJUB",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-7REIEJUB",
+          "action": "answer",
+          "answer_text": "Matching options:\nZentrix NimbusEdge Aluminium Mobile Stand - White [SKU-5HNXUI7A] — ₹169; stock status: in stock.\nZentrix JetGo Aluminium Mobile Stand - Silver [SKU-18EL3KO2] — ₹179; stock status: in stock.\nChargit AstraFusion X1 Aluminium Mobile Stand - Silver [SKU-E035YW5R] — ₹179; stock status: out of stock.\nZentrix NimbusEdge Aluminium Mobile Stand - Silver [SKU-3TBUOV5V] — ₹209; stock status: low stock.\nSonique PulseStep Plastic Mobile Stand - Grey [SKU-4T2TPITN] — ₹209; stock status: in stock.\nShowing 5 of 30 matching products.",
+          "cited_product_ids": [
+            "SKU-5HNXUI7A",
+            "SKU-18EL3KO2",
+            "SKU-E035YW5R",
+            "SKU-3TBUOV5V",
+            "SKU-4T2TPITN"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-5HNXUI7A",
+              "price_inr": 169
+            },
+            {
+              "product_id": "SKU-18EL3KO2",
+              "price_inr": 179
+            },
+            {
+              "product_id": "SKU-E035YW5R",
+              "price_inr": 179
+            },
+            {
+              "product_id": "SKU-3TBUOV5V",
+              "price_inr": 209
+            },
+            {
+              "product_id": "SKU-4T2TPITN",
+              "price_inr": 209
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-5HNXUI7A",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-18EL3KO2",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-E035YW5R",
+              "field": "stock_status",
+              "value": "out_of_stock"
+            },
+            {
+              "product_id": "SKU-3TBUOV5V",
+              "field": "stock_status",
+              "value": "low_stock"
+            },
+            {
+              "product_id": "SKU-4T2TPITN",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 5504.093,
+          "tokens_in": 1593,
+          "tokens_out": 181
+        },
+        "candidate_answer": {
+          "question_id": "Q-7REIEJUB",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 10600.043,
+          "tokens_in": 3415,
+          "tokens_out": 362
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-MXLRREMX",
+        "question": "300 rs ka order hai delivery charge lagega?",
+        "delta": 1.0,
+        "baseline": {
+          "question_id": "Q-MXLRREMX",
+          "expected_action": "answer",
+          "question_type": "answer_policy",
+          "predicted_action": "refuse",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "wrong action: expected answer, got refuse",
+            "no relevant citation (none of the cited products/sections is what the question needed): no grounded credit"
+          ],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-MXLRREMX",
+          "expected_action": "answer",
+          "question_type": "answer_policy",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "baseline_answer": {
+          "question_id": "Q-MXLRREMX",
+          "action": "refuse",
+          "answer_text": "The supplied store policy does not specify that, so I can't confirm it.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 1816.355,
+          "tokens_in": 1884,
+          "tokens_out": 21
+        },
+        "candidate_answer": {
+          "question_id": "Q-MXLRREMX",
+          "action": "answer",
+          "answer_text": "Delivery is **free on orders of ₹499 or more**. Orders below ₹499 have a delivery charge of **₹49**. [Policy 2.1]",
+          "cited_product_ids": [],
+          "cited_policy_sections": [
+            "2.1"
+          ],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 1694.36,
+          "tokens_in": 1884,
+          "tokens_out": 29
+        },
+        "attempts": [
+          {
+            "status": "valid",
+            "router": "store_policy_phrase_without_product"
+          }
+        ],
+        "reason": "policy_quoted_verbatim"
+      },
+      {
+        "question_id": "Q-O8EW5M77",
+        "question": "return kitne din me kar sakte hai",
+        "delta": 0.15000000000000002,
+        "baseline": {
+          "question_id": "Q-O8EW5M77",
+          "expected_action": "answer",
+          "question_type": "answer_policy",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 0.5,
+          "hallucinated_prices": 0,
+          "score": 0.85,
+          "issues": [
+            "policy credit 0.50 (needed ['1.1'])"
+          ],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-O8EW5M77",
+          "expected_action": "answer",
+          "question_type": "answer_policy",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "baseline_answer": {
+          "question_id": "Q-O8EW5M77",
+          "action": "answer",
+          "answer_text": "Most products can be returned within **30 days of delivery**. The 30 days are counted from the delivery date shown in your order details. Exceptions are listed in Section 6. [Policy 1.1]\n\nFor hygiene reasons, beauty and personal care products (face wash, shampoo, hair oil, body lotion, sunscreen, lip balm, deodorants and perfumes) **cannot be returned once the seal is opened**. Unopened, sealed items can be returned within 30 days. Damaged, defective or wrong items are always covered by Section 1.7. [Policy 6.1]\n\nWired earphones and wireless earbuds cannot be returned once the hygiene seal is broken, unless the item is damaged, defective or wrong (Section 1.7). [Policy 6.2]\n\nBeard trimmers cannot be returned once used, unless the item is damaged, defective or wrong (Section 1.7). [Policy 6.3]",
+          "cited_product_ids": [],
+          "cited_policy_sections": [
+            "1.1",
+            "6.1",
+            "6.2",
+            "6.3"
+          ],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 11311.404,
+          "tokens_in": 1881,
+          "tokens_out": 411
+        },
+        "candidate_answer": {
+          "question_id": "Q-O8EW5M77",
+          "action": "answer",
+          "answer_text": "Most products can be returned within **30 days of delivery**. The 30 days are counted from the delivery date shown in your order details. Exceptions are listed in Section 6. [Policy 1.1]",
+          "cited_product_ids": [],
+          "cited_policy_sections": [
+            "1.1"
+          ],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 1827.116,
+          "tokens_in": 1881,
+          "tokens_out": 33
+        },
+        "attempts": [
+          {
+            "status": "valid",
+            "router": "store_policy_phrase_without_product"
+          }
+        ],
+        "reason": "policy_quoted_verbatim"
+      },
+      {
+        "question_id": "Q-CZI3VAVS",
+        "question": "Tulsiya EchoMax perfume rate?",
+        "delta": -0.6,
+        "baseline": {
+          "question_id": "Q-CZI3VAVS",
+          "expected_action": "clarify",
+          "question_type": "clarify_ambiguous",
+          "predicted_action": "clarify",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-CZI3VAVS",
+          "expected_action": "clarify",
+          "question_type": "clarify_ambiguous",
+          "predicted_action": "clarify",
+          "action_correct": 1.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.4,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "clarification cited 0 of the matching products (need >= 2)"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "Q-CZI3VAVS",
+          "action": "clarify",
+          "answer_text": "Several variants match. Which one do you mean?\nTulsiya EchoMax Woody Perfume 100 ml [SKU-64O19QR0] — ₹299; kind: perfume; stock status: in stock; gender: unisex, volume_ml: 100.\nTulsiya EchoMax Woody Perfume 150 ml [SKU-YYQOP4G9] — ₹379; kind: perfume; stock status: low stock; gender: unisex, volume_ml: 150.",
+          "cited_product_ids": [
+            "SKU-64O19QR0",
+            "SKU-YYQOP4G9"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-64O19QR0",
+              "price_inr": 299
+            },
+            {
+              "product_id": "SKU-YYQOP4G9",
+              "price_inr": 379
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-64O19QR0",
+              "field": "kind",
+              "value": "perfume"
+            },
+            {
+              "product_id": "SKU-64O19QR0",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-YYQOP4G9",
+              "field": "kind",
+              "value": "perfume"
+            },
+            {
+              "product_id": "SKU-YYQOP4G9",
+              "field": "stock_status",
+              "value": "low_stock"
+            }
+          ],
+          "latency_ms": 6668.171,
+          "tokens_in": 1677,
+          "tokens_out": 242
+        },
+        "candidate_answer": {
+          "question_id": "Q-CZI3VAVS",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 11766.832,
+          "tokens_in": 3714,
+          "tokens_out": 482
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"kind\", \"op\": \"eq\", \"value\": \"perfume\"}], \"phrase_check\": []}, {\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"kind\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "kind",
+                    "op": "eq",
+                    "value": "perfume"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "kind",
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"kind\", \"op\": \"eq\", \"value\": \"perfume\"}], \"phrase_check\": []}, {\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"kind\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "kind",
+                    "op": "eq",
+                    "value": "perfume"
+                  }
+                ],
+                "phrase_check": []
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "kind",
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "Q-4XKRPR85",
+        "question": "charcoal wali",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "Q-4XKRPR85",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "Q-4XKRPR85",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "refuse",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "wrong action: expected answer, got refuse",
+            "no relevant citation (none of the cited products/sections is what the question needed): no grounded credit"
+          ],
+          "claims_valid": 1
+        },
+        "baseline_answer": {
+          "question_id": "Q-4XKRPR85",
+          "action": "answer",
+          "answer_text": "Urbanloom AmberAir Men's Skinny Fit Cotton Denim Jeans - Charcoal [SKU-9CPLT2PB] — ₹1,619; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-9CPLT2PB"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-9CPLT2PB",
+              "price_inr": 1619
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-9CPLT2PB",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 12810.704,
+          "tokens_in": 1983,
+          "tokens_out": 675
+        },
+        "candidate_answer": {
+          "question_id": "Q-4XKRPR85",
+          "action": "refuse",
+          "answer_text": "I couldn't reliably interpret that question. Please rephrase it; I won't guess a product or policy.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 26999.928,
+          "tokens_in": 3966,
+          "tokens_out": 1400
+        },
+        "attempts": [],
+        "reason": "model_error"
+      }
+    ]
+  },
+  "heldout": {
+    "improved": 0,
+    "regressed": 13,
+    "tied": 123,
+    "full_credit_baseline": 130,
+    "full_credit_candidate": 117,
+    "conflicts_by_slot": {
+      "constraints": 5,
+      "product_line": 3,
+      "requested_fields": 16,
+      "unsupported_product": 7,
+      "targets": 3
+    },
+    "changes": [
+      {
+        "question_id": "H-003",
+        "question": "stepzo echo loop black kids school shoes ka price batao",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-003",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-003",
+          "expected_action": "answer",
+          "question_type": "answer_lookup",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-003",
+          "action": "answer",
+          "answer_text": "Stepzo EchoLoop Kids' School Shoes - Black [SKU-ZYMF54NE] — ₹419; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-ZYMF54NE"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-ZYMF54NE",
+              "price_inr": 419
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-ZYMF54NE",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 6952.569,
+          "tokens_in": 1738,
+          "tokens_out": 237
+        },
+        "candidate_answer": {
+          "question_id": "H-003",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12808.79,
+          "tokens_in": 3835,
+          "tokens_out": 470
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"black\"}], \"phrase_check\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"black\"}, {\"field\": \"gender\", \"op\": \"eq\", \"value\": \"kids\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "black"
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "black"
+                  },
+                  {
+                    "field": "gender",
+                    "op": "eq",
+                    "value": "kids"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"black\"}], \"phrase_check\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"black\"}, {\"field\": \"gender\", \"op\": \"eq\", \"value\": \"kids\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "black"
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "black"
+                  },
+                  {
+                    "field": "gender",
+                    "op": "eq",
+                    "value": "kids"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-037",
+        "question": "is packwell glide zip pink school bags rain cover?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-037",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-037",
+          "expected_action": "refuse",
+          "question_type": "refuse_unanswerable",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-037",
+          "action": "refuse",
+          "answer_text": "The catalogue does not specify rain cover for Packwell GlideZip Kids' School Bag 26 L - Pink [SKU-JUL5N1I1], so I can't confirm it.",
+          "cited_product_ids": [
+            "SKU-JUL5N1I1"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 6997.958,
+          "tokens_in": 1583,
+          "tokens_out": 271
+        },
+        "candidate_answer": {
+          "question_id": "H-037",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 13563.209,
+          "tokens_in": 3608,
+          "tokens_out": 540
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"pink\"}, {\"field\": \"rain_cover\", \"op\": \"eq\", \"value\": true}], \"phrase_check\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"pink\"}]}, {\"slot\": \"requested_fields\", \"model\": [\"unlisted_information:is\"], \"phrase_check\": [\"rain_cover\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "pink"
+                  },
+                  {
+                    "field": "rain_cover",
+                    "op": "eq",
+                    "value": true
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "pink"
+                  }
+                ]
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "unlisted_information:is"
+                ],
+                "phrase_check": [
+                  "rain_cover"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"pink\"}, {\"field\": \"rain_cover\", \"op\": \"eq\", \"value\": true}], \"phrase_check\": [{\"field\": \"colour\", \"op\": \"eq\", \"value\": \"pink\"}]}, {\"slot\": \"requested_fields\", \"model\": [\"unlisted_information:is\"], \"phrase_check\": [\"rain_cover\"]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "pink"
+                  },
+                  {
+                    "field": "rain_cover",
+                    "op": "eq",
+                    "value": true
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "colour",
+                    "op": "eq",
+                    "value": "pink"
+                  }
+                ]
+              },
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "unlisted_information:is"
+                ],
+                "phrase_check": [
+                  "rain_cover"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-074",
+        "question": "tan colour ke ethnic footwear options",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-074",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-074",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-074",
+          "action": "answer",
+          "answer_text": "Matching options:\nRunvex UrbanStep Men's Juttis - Tan [SKU-CCM2XJUM] — ₹389; stock status: in stock.\nKadambh Rang Men's Juttis - Tan [SKU-QZXCHLF8] — ₹419; stock status: in stock.\nRunvex Jharokha Edit Women's Kolhapuri Chappals - Tan [SKU-M6UKXA32] — ₹489; stock status: in stock.\nKadambh Roshni Men's Juttis - Tan [SKU-QQWFOJ05] — ₹679; stock status: in stock.\nStepzo Aangan Classic Women's Juttis - Tan [SKU-JO62GQL4] — ₹1,139; stock status: in stock.\nShowing 5 of 7 matching products.",
+          "cited_product_ids": [
+            "SKU-CCM2XJUM",
+            "SKU-QZXCHLF8",
+            "SKU-M6UKXA32",
+            "SKU-QQWFOJ05",
+            "SKU-JO62GQL4"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-CCM2XJUM",
+              "price_inr": 389
+            },
+            {
+              "product_id": "SKU-QZXCHLF8",
+              "price_inr": 419
+            },
+            {
+              "product_id": "SKU-M6UKXA32",
+              "price_inr": 489
+            },
+            {
+              "product_id": "SKU-QQWFOJ05",
+              "price_inr": 679
+            },
+            {
+              "product_id": "SKU-JO62GQL4",
+              "price_inr": 1139
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-CCM2XJUM",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-QZXCHLF8",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-M6UKXA32",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-QQWFOJ05",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-JO62GQL4",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 6839.384,
+          "tokens_in": 2059,
+          "tokens_out": 223
+        },
+        "candidate_answer": {
+          "question_id": "H-074",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12699.106,
+          "tokens_in": 4375,
+          "tokens_out": 444
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"colour\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "colour"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"colour\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "colour"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-091",
+        "question": "samsung galaxy s24 ultra milega?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-091",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-091",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-091",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 6965.372,
+          "tokens_in": 1996,
+          "tokens_out": 208
+        },
+        "candidate_answer": {
+          "question_id": "H-091",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 9831.578,
+          "tokens_in": 4218,
+          "tokens_out": 354
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"unsupported_product\", \"model\": true, \"phrase_check\": false}]",
+            "conflicts": [
+              {
+                "slot": "unsupported_product",
+                "model": true,
+                "phrase_check": false
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"unsupported_product\", \"model\": true, \"phrase_check\": false}]",
+            "conflicts": [
+              {
+                "slot": "unsupported_product",
+                "model": true,
+                "phrase_check": false
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-093",
+        "question": "LG 7 kg washing machine kitne ki hai",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-093",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-093",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-093",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 7524.857,
+          "tokens_in": 2160,
+          "tokens_out": 240
+        },
+        "candidate_answer": {
+          "question_id": "H-093",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 13181.364,
+          "tokens_in": 4645,
+          "tokens_out": 472
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"care\", \"price_inr\"]}, {\"slot\": \"unsupported_product\", \"model\": true, \"phrase_check\": false}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "care",
+                  "price_inr"
+                ]
+              },
+              {
+                "slot": "unsupported_product",
+                "model": true,
+                "phrase_check": false
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"price_inr\"], \"phrase_check\": [\"care\", \"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "price_inr"
+                ],
+                "phrase_check": [
+                  "care",
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-094",
+        "question": "microwave oven 20 litre dikhao",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-094",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-094",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-094",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 26156.145,
+          "tokens_in": 4044,
+          "tokens_out": 898
+        },
+        "candidate_answer": {
+          "question_id": "H-094",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 10545.598,
+          "tokens_in": 4421,
+          "tokens_out": 391
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"constraints\", \"model\": [{\"field\": \"unlisted_requirement:20 litre\", \"op\": \"eq\", \"value\": \"20\"}], \"phrase_check\": [{\"field\": \"capacity_l\", \"op\": \"eq\", \"value\": 20.0}, {\"field\": \"unlisted_requirement:20 litre\", \"op\": \"eq\", \"value\": \"20\"}]}]",
+            "conflicts": [
+              {
+                "slot": "constraints",
+                "model": [
+                  {
+                    "field": "unlisted_requirement:20 litre",
+                    "op": "eq",
+                    "value": "20"
+                  }
+                ],
+                "phrase_check": [
+                  {
+                    "field": "capacity_l",
+                    "op": "eq",
+                    "value": 20.0
+                  },
+                  {
+                    "field": "unlisted_requirement:20 litre",
+                    "op": "eq",
+                    "value": "20"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"unsupported_product\", \"model\": false, \"phrase_check\": true}]",
+            "conflicts": [
+              {
+                "slot": "unsupported_product",
+                "model": false,
+                "phrase_check": true
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-098",
+        "question": "cough syrup for kids milega kya",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-098",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-098",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-098",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 5207.814,
+          "tokens_in": 1940,
+          "tokens_out": 158
+        },
+        "candidate_answer": {
+          "question_id": "H-098",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 9991.859,
+          "tokens_in": 4117,
+          "tokens_out": 364
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-099",
+        "question": "toor dal 2 kg pack",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-099",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-099",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-099",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12818.089,
+          "tokens_in": 4102,
+          "tokens_out": 459
+        },
+        "candidate_answer": {
+          "question_id": "H-099",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 11873.728,
+          "tokens_in": 4100,
+          "tokens_out": 455
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Numeric filter price_inr=2000.0 is not supported by '2 kg'",
+            "conflicts": []
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"unsupported_product\", \"model\": true, \"phrase_check\": false}]",
+            "conflicts": [
+              {
+                "slot": "unsupported_product",
+                "model": true,
+                "phrase_check": false
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-107",
+        "question": "tan colour me sticky notes milega?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-107",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-107",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-107",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 7055.715,
+          "tokens_in": 1605,
+          "tokens_out": 223
+        },
+        "candidate_answer": {
+          "question_id": "H-107",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12562.419,
+          "tokens_in": 3471,
+          "tokens_out": 444
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-112",
+        "question": "navy remote control cars hai kya?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-112",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "refuse",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-112",
+          "expected_action": "refuse",
+          "question_type": "refuse_out_of_catalogue",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected refuse, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-112",
+          "action": "refuse",
+          "answer_text": "I couldn't find a product matching those requirements in our catalogue.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 9321.568,
+          "tokens_in": 1634,
+          "tokens_out": 224
+        },
+        "candidate_answer": {
+          "question_id": "H-112",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12739.999,
+          "tokens_in": 3530,
+          "tokens_out": 446
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"stock_status\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "stock_status"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-131",
+        "question": "white colour ke bluetooth speakers options",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-131",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-131",
+          "expected_action": "answer",
+          "question_type": "answer_filter",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-131",
+          "action": "answer",
+          "answer_text": "Matching options:\nBoltek JetTrek 900 16 W Bluetooth Speaker - White [SKU-HL72ZEPC] — ₹1,019; stock status: in stock.\nZentrix VistaPlus 40 W Bluetooth Speaker - White [SKU-431MY7AG] — ₹1,499; stock status: in stock.\nChargit CloudDash X2 40 W Bluetooth Speaker - White [SKU-PLWXN93B] — ₹1,499; stock status: in stock.\nWavefin SageDash X2 20 W Bluetooth Speaker - White [SKU-ENOYDOGW] — ₹1,699; stock status: in stock.\nBoltek JetGo 20 W Bluetooth Speaker - White [SKU-M6SW6JUN] — ₹3,899; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-HL72ZEPC",
+            "SKU-431MY7AG",
+            "SKU-PLWXN93B",
+            "SKU-ENOYDOGW",
+            "SKU-M6SW6JUN"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-HL72ZEPC",
+              "price_inr": 1019
+            },
+            {
+              "product_id": "SKU-431MY7AG",
+              "price_inr": 1499
+            },
+            {
+              "product_id": "SKU-PLWXN93B",
+              "price_inr": 1499
+            },
+            {
+              "product_id": "SKU-ENOYDOGW",
+              "price_inr": 1699
+            },
+            {
+              "product_id": "SKU-M6SW6JUN",
+              "price_inr": 3899
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-HL72ZEPC",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-431MY7AG",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-PLWXN93B",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-ENOYDOGW",
+              "field": "stock_status",
+              "value": "in_stock"
+            },
+            {
+              "product_id": "SKU-M6SW6JUN",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 7638.831,
+          "tokens_in": 1818,
+          "tokens_out": 222
+        },
+        "candidate_answer": {
+          "question_id": "H-131",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 12081.472,
+          "tokens_in": 3896,
+          "tokens_out": 442
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"output_w\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "output_w"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"requested_fields\", \"model\": [\"output_w\"], \"phrase_check\": [\"price_inr\"]}]",
+            "conflicts": [
+              {
+                "slot": "requested_fields",
+                "model": [
+                  "output_w"
+                ],
+                "phrase_check": [
+                  "price_inr"
+                ]
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      },
+      {
+        "question_id": "H-132",
+        "question": "in me se cheapest kaunsa?",
+        "delta": -0.6,
+        "baseline": {
+          "question_id": "H-132",
+          "expected_action": "answer",
+          "question_type": "answer_superlative",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-132",
+          "expected_action": "answer",
+          "question_type": "answer_superlative",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.4,
+          "issues": [
+            "none of the right products was cited",
+            "required fact not stated: SKU-HL72ZEPC.price_inr",
+            "no relevant citation (none of the cited products/sections is what the question needed): no grounded credit"
+          ],
+          "claims_valid": 1
+        },
+        "baseline_answer": {
+          "question_id": "H-132",
+          "action": "answer",
+          "answer_text": "Matching cheapest option(s):\nBoltek JetTrek 900 16 W Bluetooth Speaker - White [SKU-HL72ZEPC] — ₹1,019; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-HL72ZEPC"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-HL72ZEPC",
+              "price_inr": 1019
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-HL72ZEPC",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 9574.361,
+          "tokens_in": 1719,
+          "tokens_out": 327
+        },
+        "candidate_answer": {
+          "question_id": "H-132",
+          "action": "answer",
+          "answer_text": "Matching cheapest option(s):\nChargit OpalOne 16 W Bluetooth Speaker - Blue [SKU-C5B3HRVX] — ₹559; stock status: in stock.",
+          "cited_product_ids": [
+            "SKU-C5B3HRVX"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-C5B3HRVX",
+              "price_inr": 559
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-C5B3HRVX",
+              "field": "stock_status",
+              "value": "in_stock"
+            }
+          ],
+          "latency_ms": 8037.899,
+          "tokens_in": 1946,
+          "tokens_out": 229
+        },
+        "attempts": [
+          {
+            "status": "valid",
+            "repairs": [
+              "dropped_number_without_source:price_inr"
+            ]
+          }
+        ],
+        "reason": "exhaustive_numeric_ranking"
+      },
+      {
+        "question_id": "H-136",
+        "question": "in me se cheapest kaunsa?",
+        "delta": -1.0,
+        "baseline": {
+          "question_id": "H-136",
+          "expected_action": "answer",
+          "question_type": "answer_superlative",
+          "predicted_action": "answer",
+          "action_correct": 1.0,
+          "grounded": 1,
+          "helpful": 1.0,
+          "hallucinated_prices": 0,
+          "score": 1.0,
+          "issues": [],
+          "claims_valid": 1
+        },
+        "candidate": {
+          "question_id": "H-136",
+          "expected_action": "answer",
+          "question_type": "answer_superlative",
+          "predicted_action": "clarify",
+          "action_correct": 0.0,
+          "grounded": 0,
+          "helpful": 0.0,
+          "hallucinated_prices": 0,
+          "score": 0.0,
+          "issues": [
+            "no citation: an answer/clarification must cite at least one product ID or policy section",
+            "wrong action: expected answer, got clarify"
+          ],
+          "claims_valid": 0
+        },
+        "baseline_answer": {
+          "question_id": "H-136",
+          "action": "answer",
+          "answer_text": "Matching cheapest option(s):\nSootli TidalEdge PP Plastic Water Bottle 500 ml - Grey [SKU-MKQG8D8G] — ₹309; stock status: low stock.",
+          "cited_product_ids": [
+            "SKU-MKQG8D8G"
+          ],
+          "cited_policy_sections": [],
+          "stated_prices": [
+            {
+              "product_id": "SKU-MKQG8D8G",
+              "price_inr": 309
+            }
+          ],
+          "stated_facts": [
+            {
+              "product_id": "SKU-MKQG8D8G",
+              "field": "stock_status",
+              "value": "low_stock"
+            }
+          ],
+          "latency_ms": 7305.28,
+          "tokens_in": 1909,
+          "tokens_out": 325
+        },
+        "candidate_answer": {
+          "question_id": "H-136",
+          "action": "clarify",
+          "answer_text": "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match.",
+          "cited_product_ids": [],
+          "cited_policy_sections": [],
+          "stated_prices": [],
+          "stated_facts": [],
+          "latency_ms": 16436.385,
+          "tokens_in": 4141,
+          "tokens_out": 648
+        },
+        "attempts": [
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"targets\", \"model\": [{\"brand\": \"\", \"product_line\": \"\", \"constraints\": []}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "targets",
+                "model": [
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": []
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          },
+          {
+            "status": "invalid",
+            "error": "Question/plan conflicts: [{\"slot\": \"targets\", \"model\": [{\"brand\": \"\", \"product_line\": \"\", \"constraints\": []}], \"phrase_check\": []}]",
+            "conflicts": [
+              {
+                "slot": "targets",
+                "model": [
+                  {
+                    "brand": "",
+                    "product_line": "",
+                    "constraints": []
+                  }
+                ],
+                "phrase_check": []
+              }
+            ]
+          }
+        ],
+        "reason": "interpretation_uncertain"
+      }
+    ]
+  },
+  "paired_changes": [
+    {
+      "case": "S23",
+      "language": "hi_latn",
+      "before": {
+        "id": "S23",
+        "lang": "hi_latn",
+        "origin": "new",
+        "tags": [
+          "unsupported"
+        ],
+        "turns": [
+          "Mobile phone milta hai kya?"
+        ],
+        "action": "refuse",
+        "reason": "no_matching_product",
+        "route": "product",
+        "route_ok": true,
+        "plan": {
+          "intent": "browse",
+          "sub_category": "Mobile Stands",
+          "constraints": []
+        },
+        "seconds": 7.24,
+        "plan_ok": true,
+        "reply_language": "hindi",
+        "language_ok": true,
+        "pass": true
+      },
+      "after": {
+        "id": "S23",
+        "lang": "hi_latn",
+        "origin": "new",
+        "tags": [
+          "unsupported"
+        ],
+        "turns": [
+          "Mobile phone milta hai kya?"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": null,
+        "route_ok": false,
+        "plan": null,
+        "seconds": 18.8,
+        "plan_ok": true,
+        "reply_language": "hindi",
+        "language_ok": true,
+        "pass": false
+      }
+    },
+    {
+      "case": "M01",
+      "language": "en",
+      "before": {
+        "id": "M01",
+        "lang": "en",
+        "origin": "review",
+        "tags": [
+          "mixed"
+        ],
+        "turns": [
+          "Recommend an electric kettle and explain your return policy"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": "both",
+        "route_ok": true,
+        "plan": {
+          "intent": "browse",
+          "sub_category": "Electric Kettles",
+          "constraints": []
+        },
+        "seconds": 20.84,
+        "plan_ok": true,
+        "matched": 49,
+        "expected": 49,
+        "missing": 0,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "english",
+        "language_ok": true,
+        "pass": true
+      },
+      "after": {
+        "id": "M01",
+        "lang": "en",
+        "origin": "review",
+        "tags": [
+          "mixed"
+        ],
+        "turns": [
+          "Recommend an electric kettle and explain your return policy"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": "policy",
+        "route_ok": false,
+        "plan": null,
+        "seconds": 45.49,
+        "plan_ok": false,
+        "matched": 0,
+        "expected": 49,
+        "missing": 49,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "english",
+        "language_ok": true,
+        "pass": false
+      }
+    },
+    {
+      "case": "M01",
+      "language": "hi_latn",
+      "before": {
+        "id": "M01",
+        "lang": "hi_latn",
+        "origin": "review",
+        "tags": [
+          "mixed"
+        ],
+        "turns": [
+          "Ek electric kettle suggest karo aur return policy bhi batao"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": "both",
+        "route_ok": true,
+        "plan": {
+          "intent": "browse",
+          "sub_category": "Electric Kettles",
+          "constraints": []
+        },
+        "seconds": 44.08,
+        "plan_ok": true,
+        "matched": 49,
+        "expected": 49,
+        "missing": 0,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "hindi",
+        "language_ok": true,
+        "pass": true
+      },
+      "after": {
+        "id": "M01",
+        "lang": "hi_latn",
+        "origin": "review",
+        "tags": [
+          "mixed"
+        ],
+        "turns": [
+          "Ek electric kettle suggest karo aur return policy bhi batao"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": null,
+        "route_ok": false,
+        "plan": null,
+        "seconds": 51.35,
+        "plan_ok": false,
+        "matched": 0,
+        "expected": 49,
+        "missing": 49,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "hindi",
+        "language_ok": true,
+        "pass": false
+      }
+    },
+    {
+      "case": "M02",
+      "language": "hi_latn",
+      "before": {
+        "id": "M02",
+        "lang": "hi_latn",
+        "origin": "new",
+        "tags": [
+          "mixed",
+          "budget",
+          "value"
+        ],
+        "turns": [
+          "500 ke andar steel bottle chahiye, aur delivery mein kitne din lagenge?"
+        ],
+        "action": "answer",
+        "reason": "matching_options",
+        "route": "product",
+        "route_ok": false,
+        "plan": {
+          "intent": "browse",
+          "sub_category": "Water Bottles",
+          "constraints": [
+            {
+              "field": "material",
+              "op": "eq",
+              "value": "stainless steel",
+              "evidence": "steel bottle"
+            },
+            {
+              "field": "price_inr",
+              "op": "lt",
+              "value": 500.0,
+              "evidence": "500"
+            }
+          ]
+        },
+        "seconds": 7.6,
+        "plan_ok": true,
+        "matched": 13,
+        "expected": 13,
+        "missing": 0,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "hindi",
+        "language_ok": true,
+        "pass": false
+      },
+      "after": {
+        "id": "M02",
+        "lang": "hi_latn",
+        "origin": "new",
+        "tags": [
+          "mixed",
+          "budget",
+          "value"
+        ],
+        "turns": [
+          "500 ke andar steel bottle chahiye, aur delivery mein kitne din lagenge?"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": null,
+        "route_ok": false,
+        "plan": null,
+        "seconds": 15.82,
+        "plan_ok": false,
+        "matched": 0,
+        "expected": 13,
+        "missing": 13,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "hindi",
+        "language_ok": true,
+        "pass": false
+      }
+    },
+    {
+      "case": "T02",
+      "language": "en",
+      "before": {
+        "id": "T02",
+        "lang": "en",
+        "origin": "new",
+        "tags": [
+          "multi_turn",
+          "negation"
+        ],
+        "turns": [
+          "Show me water bottles",
+          "Skip the pink and purple ones"
+        ],
+        "action": "answer",
+        "reason": "matching_options",
+        "route": "product",
+        "route_ok": true,
+        "plan": {
+          "intent": "browse",
+          "sub_category": "Water Bottles",
+          "constraints": [
+            {
+              "field": "colour",
+              "op": "not_in",
+              "value": [
+                "pink",
+                "purple"
+              ],
+              "evidence": "pink purple"
+            }
+          ]
+        },
+        "seconds": 10.98,
+        "plan_ok": true,
+        "matched": 71,
+        "expected": 71,
+        "missing": 0,
+        "extra": 0,
+        "intent_ok": true,
+        "reply_language": "hindi",
+        "language_ok": false,
+        "pass": false
+      },
+      "after": {
+        "id": "T02",
+        "lang": "en",
+        "origin": "new",
+        "tags": [
+          "multi_turn",
+          "negation"
+        ],
+        "turns": [
+          "Show me water bottles",
+          "Skip the pink and purple ones"
+        ],
+        "action": "clarify",
+        "reason": "follow_up_question",
+        "route": null,
+        "route_ok": false,
+        "plan": {
+          "intent": "browse",
+          "sub_category": "Water Bottles",
+          "constraints": []
+        },
+        "seconds": 19.31,
+        "plan_ok": false,
+        "matched": 86,
+        "expected": 71,
+        "missing": 0,
+        "extra": 15,
+        "intent_ok": true,
+        "reply_language": "hindi",
+        "language_ok": false,
+        "pass": false
+      }
+    }
+  ]
+}

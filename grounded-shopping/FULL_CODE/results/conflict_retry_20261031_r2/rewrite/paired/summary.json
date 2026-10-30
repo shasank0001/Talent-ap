@@ -1,0 +1,517 @@
+{
+  "variants": 111,
+  "overall": {
+    "pass": {
+      "pass": 51,
+      "of": 111
+    },
+    "plan_ok": {
+      "pass": 58,
+      "of": 102
+    },
+    "route_ok": {
+      "pass": 97,
+      "of": 111
+    },
+    "language_ok": {
+      "pass": 70,
+      "of": 111
+    }
+  },
+  "cases_all_languages_pass": 0,
+  "cases_consistent_outcome": 11,
+  "cases": 37,
+  "groups": {
+    "lang:en": {
+      "pass": {
+        "pass": 25,
+        "of": 37
+      },
+      "plan_ok": {
+        "pass": 26,
+        "of": 34
+      },
+      "route_ok": {
+        "pass": 33,
+        "of": 37
+      },
+      "language_ok": {
+        "pass": 33,
+        "of": 37
+      }
+    },
+    "lang:hi_latn": {
+      "pass": {
+        "pass": 25,
+        "of": 37
+      },
+      "plan_ok": {
+        "pass": 24,
+        "of": 34
+      },
+      "route_ok": {
+        "pass": 33,
+        "of": 37
+      },
+      "language_ok": {
+        "pass": 36,
+        "of": 37
+      }
+    },
+    "lang:hi_deva": {
+      "pass": {
+        "pass": 1,
+        "of": 37
+      },
+      "plan_ok": {
+        "pass": 8,
+        "of": 34
+      },
+      "route_ok": {
+        "pass": 31,
+        "of": 37
+      },
+      "language_ok": {
+        "pass": 1,
+        "of": 37
+      }
+    },
+    "origin:new": {
+      "pass": {
+        "pass": 41,
+        "of": 90
+      },
+      "plan_ok": {
+        "pass": 46,
+        "of": 81
+      },
+      "route_ok": {
+        "pass": 77,
+        "of": 90
+      },
+      "language_ok": {
+        "pass": 57,
+        "of": 90
+      }
+    },
+    "origin:review": {
+      "pass": {
+        "pass": 10,
+        "of": 21
+      },
+      "plan_ok": {
+        "pass": 12,
+        "of": 21
+      },
+      "route_ok": {
+        "pass": 20,
+        "of": 21
+      },
+      "language_ok": {
+        "pass": 13,
+        "of": 21
+      }
+    },
+    "tag:boolean": {
+      "pass": {
+        "pass": 11,
+        "of": 18
+      },
+      "plan_ok": {
+        "pass": 12,
+        "of": 18
+      },
+      "route_ok": {
+        "pass": 18,
+        "of": 18
+      },
+      "language_ok": {
+        "pass": 12,
+        "of": 18
+      }
+    },
+    "tag:budget": {
+      "pass": {
+        "pass": 16,
+        "of": 30
+      },
+      "plan_ok": {
+        "pass": 22,
+        "of": 30
+      },
+      "route_ok": {
+        "pass": 24,
+        "of": 30
+      },
+      "language_ok": {
+        "pass": 19,
+        "of": 30
+      }
+    },
+    "tag:compositional": {
+      "pass": {
+        "pass": 19,
+        "of": 33
+      },
+      "plan_ok": {
+        "pass": 20,
+        "of": 33
+      },
+      "route_ok": {
+        "pass": 30,
+        "of": 33
+      },
+      "language_ok": {
+        "pass": 22,
+        "of": 33
+      }
+    },
+    "tag:correction": {
+      "pass": {
+        "pass": 0,
+        "of": 9
+      },
+      "plan_ok": {
+        "pass": 2,
+        "of": 9
+      },
+      "route_ok": {
+        "pass": 4,
+        "of": 9
+      },
+      "language_ok": {
+        "pass": 5,
+        "of": 9
+      }
+    },
+    "tag:exact_number": {
+      "pass": {
+        "pass": 5,
+        "of": 15
+      },
+      "plan_ok": {
+        "pass": 6,
+        "of": 15
+      },
+      "route_ok": {
+        "pass": 15,
+        "of": 15
+      },
+      "language_ok": {
+        "pass": 9,
+        "of": 15
+      }
+    },
+    "tag:gender": {
+      "pass": {
+        "pass": 4,
+        "of": 6
+      },
+      "plan_ok": {
+        "pass": 4,
+        "of": 6
+      },
+      "route_ok": {
+        "pass": 4,
+        "of": 6
+      },
+      "language_ok": {
+        "pass": 4,
+        "of": 6
+      }
+    },
+    "tag:language_request": {
+      "pass": {
+        "pass": 4,
+        "of": 6
+      },
+      "plan_ok": {
+        "pass": 6,
+        "of": 6
+      },
+      "route_ok": {
+        "pass": 6,
+        "of": 6
+      },
+      "language_ok": {
+        "pass": 4,
+        "of": 6
+      }
+    },
+    "tag:min_bound": {
+      "pass": {
+        "pass": 12,
+        "of": 18
+      },
+      "plan_ok": {
+        "pass": 14,
+        "of": 18
+      },
+      "route_ok": {
+        "pass": 17,
+        "of": 18
+      },
+      "language_ok": {
+        "pass": 12,
+        "of": 18
+      }
+    },
+    "tag:mixed": {
+      "pass": {
+        "pass": 2,
+        "of": 9
+      },
+      "plan_ok": {
+        "pass": 6,
+        "of": 9
+      },
+      "route_ok": {
+        "pass": 6,
+        "of": 9
+      },
+      "language_ok": {
+        "pass": 5,
+        "of": 9
+      }
+    },
+    "tag:multi_turn": {
+      "pass": {
+        "pass": 2,
+        "of": 18
+      },
+      "plan_ok": {
+        "pass": 6,
+        "of": 18
+      },
+      "route_ok": {
+        "pass": 10,
+        "of": 18
+      },
+      "language_ok": {
+        "pass": 10,
+        "of": 18
+      }
+    },
+    "tag:multiple": {
+      "pass": {
+        "pass": 0,
+        "of": 3
+      },
+      "plan_ok": {
+        "pass": 0,
+        "of": 3
+      },
+      "route_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "language_ok": {
+        "pass": 1,
+        "of": 3
+      }
+    },
+    "tag:negation": {
+      "pass": {
+        "pass": 14,
+        "of": 27
+      },
+      "plan_ok": {
+        "pass": 15,
+        "of": 27
+      },
+      "route_ok": {
+        "pass": 25,
+        "of": 27
+      },
+      "language_ok": {
+        "pass": 17,
+        "of": 27
+      }
+    },
+    "tag:policy": {
+      "pass": {
+        "pass": 6,
+        "of": 9
+      },
+      "plan_ok": {
+        "pass": 0,
+        "of": 0
+      },
+      "route_ok": {
+        "pass": 9,
+        "of": 9
+      },
+      "language_ok": {
+        "pass": 6,
+        "of": 9
+      }
+    },
+    "tag:product_mention": {
+      "pass": {
+        "pass": 2,
+        "of": 3
+      },
+      "plan_ok": {
+        "pass": 0,
+        "of": 0
+      },
+      "route_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "language_ok": {
+        "pass": 2,
+        "of": 3
+      }
+    },
+    "tag:range": {
+      "pass": {
+        "pass": 2,
+        "of": 3
+      },
+      "plan_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "route_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "language_ok": {
+        "pass": 2,
+        "of": 3
+      }
+    },
+    "tag:ranking": {
+      "pass": {
+        "pass": 6,
+        "of": 9
+      },
+      "plan_ok": {
+        "pass": 6,
+        "of": 9
+      },
+      "route_ok": {
+        "pass": 9,
+        "of": 9
+      },
+      "language_ok": {
+        "pass": 6,
+        "of": 9
+      }
+    },
+    "tag:recipient": {
+      "pass": {
+        "pass": 0,
+        "of": 12
+      },
+      "plan_ok": {
+        "pass": 0,
+        "of": 12
+      },
+      "route_ok": {
+        "pass": 10,
+        "of": 12
+      },
+      "language_ok": {
+        "pass": 7,
+        "of": 12
+      }
+    },
+    "tag:refinement": {
+      "pass": {
+        "pass": 2,
+        "of": 3
+      },
+      "plan_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "route_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "language_ok": {
+        "pass": 2,
+        "of": 3
+      }
+    },
+    "tag:removal": {
+      "pass": {
+        "pass": 0,
+        "of": 3
+      },
+      "plan_ok": {
+        "pass": 0,
+        "of": 3
+      },
+      "route_ok": {
+        "pass": 0,
+        "of": 3
+      },
+      "language_ok": {
+        "pass": 2,
+        "of": 3
+      }
+    },
+    "tag:unisex": {
+      "pass": {
+        "pass": 0,
+        "of": 9
+      },
+      "plan_ok": {
+        "pass": 0,
+        "of": 9
+      },
+      "route_ok": {
+        "pass": 7,
+        "of": 9
+      },
+      "language_ok": {
+        "pass": 6,
+        "of": 9
+      }
+    },
+    "tag:unsupported": {
+      "pass": {
+        "pass": 2,
+        "of": 3
+      },
+      "plan_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "route_ok": {
+        "pass": 3,
+        "of": 3
+      },
+      "language_ok": {
+        "pass": 2,
+        "of": 3
+      }
+    },
+    "tag:value": {
+      "pass": {
+        "pass": 17,
+        "of": 36
+      },
+      "plan_ok": {
+        "pass": 19,
+        "of": 36
+      },
+      "route_ok": {
+        "pass": 30,
+        "of": 36
+      },
+      "language_ok": {
+        "pass": 24,
+        "of": 36
+      }
+    }
+  },
+  "cases_sha256": "43a4013e08b3aa7bc784f002cb2a83923c927bff6395652d51148ec1d4002bfb",
+  "model": "gemma4-e4b-q4_0",
+  "normalization_mode": "rewrite",
+  "workers": 4,
+  "wall_seconds": 338.0884120800001
+}

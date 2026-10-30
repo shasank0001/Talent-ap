@@ -5,7 +5,7 @@ import re
 from .catalogue import Catalogue, normalise
 from .context import ContextBuilder
 from .lexicon import term_pattern
-from .normalization import RANKING_WORDS, canonicalize
+from .normalization import RANKING_WORDS, NormalizationConflict, canonicalize
 from .prompts import PARSER_SYSTEM
 from .schema import Conversation, Extraction, QueryPlan
 from .validation import ExtractionValidator, source_present
@@ -35,7 +35,10 @@ MODIFIER_WORDS = (
 
 
 class Interpreter:
-    def __init__(self, catalogue: Catalogue, model):
+    def __init__(self, catalogue: Catalogue, model, normalization_mode: str = "rewrite"):
+        if normalization_mode not in {"rewrite", "conflict_retry"}:
+            raise ValueError(f"Unknown normalization mode: {normalization_mode}")
+        self.normalization_mode = normalization_mode
         self.catalogue = catalogue
         self.context = ContextBuilder(catalogue)
         self.model = model
@@ -189,16 +192,21 @@ class Interpreter:
                 trace["normalized_delta"] = plan.model_dump()
                 trace["normalization_repairs"] = notes
                 return self.policy_or_both(plan, trace) if policy_first else plan
-            except InterpretationError as error:
-                trace["interpretation_attempts"].append({"status": "invalid", "error": str(error)})
+            except (InterpretationError, NormalizationConflict) as error:
+                conflicts = error.conflicts if isinstance(error, NormalizationConflict) else []
+                trace["interpretation_attempts"].append(
+                    {"status": "invalid", "error": str(error), "conflicts": conflicts}
+                )
                 if attempt:
-                    raise
+                    raise InterpretationError(str(error)) from error
                 payload = {
                     **payload,
                     "validation_errors": str(error),
                     "rejected_extraction": extraction.model_dump(),
                     "repair_instruction": REPAIR_INSTRUCTION,
                 }
+                if conflicts:
+                    payload["normalization_conflicts"] = conflicts
         raise AssertionError("Unreachable bounded repair loop")
 
     def validate(
@@ -233,7 +241,20 @@ class Interpreter:
             unsupported_product=extraction.unsupported_product,
             remove_constraints=removals,
         )
-        plan, canonical_notes = canonicalize(plan, question, self.catalogue, state.plan)
+        if (
+            self.normalization_mode == "conflict_retry"
+            and not plan.requested_fields
+            and check.operation == "new_search"
+        ):
+            # This existing presentation default is not a shopper requirement/conflict.
+            plan.requested_fields = ["price_inr"]
+        plan, canonical_notes = canonicalize(
+            plan,
+            question,
+            self.catalogue,
+            state.plan,
+            report_only=self.normalization_mode == "conflict_retry",
+        )
         notes = check.notes + canonical_notes
         self.mark_unsupported(plan, extraction, question, context, check.operation, notes)
         # State operations are application decisions; vocabulary guards may not reset them.

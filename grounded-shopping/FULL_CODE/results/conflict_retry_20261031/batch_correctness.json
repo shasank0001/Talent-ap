@@ -1,0 +1,11 @@
+{
+  "n": 40,
+  "compared_fields": [
+    "action",
+    "cited_product_ids",
+    "cited_policy_sections",
+    "stated_prices",
+    "stated_facts"
+  ],
+  "changed_questions": []
+}
