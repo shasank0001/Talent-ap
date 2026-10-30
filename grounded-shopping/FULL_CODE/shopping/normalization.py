@@ -4,7 +4,6 @@ Each step preserves meaning: it may add a requirement the shopper explicitly typ
 representation, but never replaces a validated operator or bound with a weaker one.
 """
 
-import json
 import re
 
 from .catalogue import Catalogue, normalise
@@ -351,45 +350,10 @@ def apply_requested_fields(plan: QueryPlan, low: str, category: str, cat: Catalo
     return requested
 
 
-class NormalizationConflict(ValueError):
-    """Phrase rules disagree with a model plan; neither the caller nor its plan is edited."""
-
-    def __init__(self, conflicts: list[dict]):
-        self.conflicts = conflicts
-        super().__init__("Question/plan conflicts: " + json.dumps(conflicts, ensure_ascii=False))
-
-
-def semantic_value(value):
-    """Compare meaning-bearing slots, ignoring evidence text and collection order."""
-    if isinstance(value, dict):
-        return {
-            k: normalise(v)
-            if k in {"brand", "product_line"} and isinstance(v, str)
-            else semantic_value(v)
-            for k, v in value.items()
-            if k != "evidence"
-        }
-    if isinstance(value, list):
-        values = [semantic_value(v) for v in value]
-        return sorted(values, key=lambda v: json.dumps(v, sort_keys=True))
-    return value
-
-
 def canonicalize(
-    plan: QueryPlan,
-    text: str,
-    cat: Catalogue,
-    prior: QueryPlan | None,
-    *,
-    report_only: bool = False,
+    plan: QueryPlan, text: str, cat: Catalogue, prior: QueryPlan | None
 ) -> tuple[QueryPlan, list[str]]:
-    """V2.3 mappings, or a read-only conflict check for the opt-in retry experiment.
-
-    In report-only mode the proposed rewrite is never returned or applied. Semantic
-    differences are reported to the existing bounded repair loop. The same phrase
-    heuristics can still be wrong; unresolved disagreements must clarify, not rewrite.
-    """
-    original = plan
+    """Apply deterministic, catalogue-derived phrase mappings; retain unresolved names."""
     plan = plan.model_copy(deep=True)
     repairs: list[str] = []
     if plan.route == "policy":
@@ -419,14 +383,4 @@ def canonicalize(
         plan.unsupported_product = True
     if plan.intent != "compare":
         plan.targets = []
-    if report_only:
-        before, after = semantic_value(original.model_dump()), semantic_value(plan.model_dump())
-        conflicts = [
-            {"slot": key, "model": before[key], "phrase_check": after[key]}
-            for key in before
-            if before[key] != after[key]
-        ]
-        if conflicts:
-            raise NormalizationConflict(conflicts)
-        return original.model_copy(deep=True), []
     return plan, repairs

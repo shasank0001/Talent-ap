@@ -1,11 +1,12 @@
 """Interpret current-turn edits, validate their evidence, and repair once if needed."""
 
+import json
 import re
 
 from .catalogue import Catalogue, normalise
 from .context import ContextBuilder
 from .lexicon import term_pattern
-from .normalization import RANKING_WORDS, NormalizationConflict, canonicalize
+from .normalization import RANKING_WORDS, canonicalize
 from .prompts import PARSER_SYSTEM
 from .schema import Conversation, Extraction, QueryPlan
 from .validation import ExtractionValidator, source_present
@@ -13,6 +14,18 @@ from .validation import ExtractionValidator, source_present
 
 class InterpretationError(ValueError):
     """An uncertain interpretation is different from verified catalogue absence."""
+
+
+class NormalizationConflict(InterpretationError):
+    """Phrase rules would change what the model's plan finds: its route, refusal, ranking,
+    comparison targets or matched products. Both finished plans are kept for the fallback."""
+
+    def __init__(self, conflicts: list[dict], model_plan: QueryPlan, checked, notes: list[str]):
+        self.conflicts = conflicts
+        self.model_plan = model_plan
+        self.checked = checked
+        self.notes = notes
+        super().__init__("Question/plan conflicts: " + json.dumps(conflicts, ensure_ascii=False))
 
 
 __all__ = ["InterpretationError", "Interpreter", "source_present"]
@@ -27,6 +40,7 @@ PRODUCT_QUESTION = (
     r"|options|chahiye|\bvs\b|cheapest|sast[ai]|\d+\s*(?:k\b|rs|₹|ke andar|tak|se kam)|under \d"
 )
 SEARCH_INTENTS = {"browse", "cheapest", "most_expensive", "highest_rated", "compare"}
+ORDERING_INTENTS = {"cheapest", "most_expensive", "highest_rated", "compare"}
 MODIFIER_WORDS = (
     r"\b(?:only|just|make|it|actually|instead|change|to|the|one|ones|please|under|below|up"
     r"|without|remove|budget|limit|no|me|hai|h|ka|ki|ke|andar|se|kam|tak|colour|color"
@@ -34,11 +48,48 @@ MODIFIER_WORDS = (
 )
 
 
+def without_evidence(constraints) -> list[dict]:
+    """Constraint meaning in a stable order; evidence text is not part of it."""
+    values = [c.model_dump(exclude={"evidence"}) for c in constraints]
+    return sorted(values, key=lambda v: json.dumps(v, sort_keys=True, default=str))
+
+
+def search_meaning(plan: QueryPlan) -> dict:
+    return {
+        "sub_category": plan.sub_category,
+        "brand": plan.brand,
+        "product_line": plan.product_line,
+        "constraints": without_evidence(plan.constraints),
+        "remove_constraints": sorted(plan.remove_constraints),
+    }
+
+
+def target_meaning(plan: QueryPlan) -> list[dict]:
+    targets = [
+        {
+            "brand": normalise(t.brand),
+            "product_line": normalise(t.product_line),
+            "constraints": without_evidence(t.constraints),
+        }
+        for t in plan.targets
+    ]
+    return sorted(targets, key=lambda v: json.dumps(v, sort_keys=True, default=str))
+
+
 class Interpreter:
-    def __init__(self, catalogue: Catalogue, model, normalization_mode: str = "rewrite"):
+    def __init__(
+        self,
+        catalogue: Catalogue,
+        model,
+        normalization_mode: str = "rewrite",
+        conflict_fallback: str = "rewrite",
+    ):
         if normalization_mode not in {"rewrite", "conflict_retry"}:
             raise ValueError(f"Unknown normalization mode: {normalization_mode}")
+        if conflict_fallback not in {"rewrite", "model"}:
+            raise ValueError(f"Unknown conflict fallback: {conflict_fallback}")
         self.normalization_mode = normalization_mode
+        self.conflict_fallback = conflict_fallback
         self.catalogue = catalogue
         self.context = ContextBuilder(catalogue)
         self.model = model
@@ -183,31 +234,65 @@ class Interpreter:
         }
         trace["parser_context"] = context
         trace["interpretation_attempts"] = []
+
+        def accept(plan: QueryPlan, notes: list[str]) -> QueryPlan:
+            trace["normalized_delta"] = plan.model_dump()
+            trace["normalization_repairs"] = notes
+            return self.policy_or_both(plan, trace) if policy_first else plan
+
+        # The first conflict; V2.3 would have answered with its rewritten plan.
+        first: NormalizationConflict | None = None
         for attempt in range(2):
             extraction = self.model.structured(PARSER_SYSTEM, payload, schema)
             trace["extracted"] = extraction.model_dump()
             try:
                 plan, notes = self.validate(extraction, question, state, context)
                 trace["interpretation_attempts"].append({"status": "valid", "repairs": notes})
-                trace["normalized_delta"] = plan.model_dump()
-                trace["normalization_repairs"] = notes
-                return self.policy_or_both(plan, trace) if policy_first else plan
-            except (InterpretationError, NormalizationConflict) as error:
-                conflicts = error.conflicts if isinstance(error, NormalizationConflict) else []
+                return accept(plan, notes)
+            except InterpretationError as error:
+                conflict = error if isinstance(error, NormalizationConflict) else None
                 trace["interpretation_attempts"].append(
-                    {"status": "invalid", "error": str(error), "conflicts": conflicts}
+                    {
+                        "status": "conflict" if conflict else "invalid",
+                        "error": str(error),
+                        "conflicts": conflict.conflicts if conflict else [],
+                    }
                 )
                 if attempt:
-                    raise InterpretationError(str(error)) from error
+                    # An unresolved retry never answers worse than V2.3 would have.
+                    settled = self.settle(first, conflict, state, trace)
+                    if settled is None:
+                        raise
+                    return accept(*settled)
+                first = conflict
                 payload = {
                     **payload,
                     "validation_errors": str(error),
                     "rejected_extraction": extraction.model_dump(),
                     "repair_instruction": REPAIR_INSTRUCTION,
                 }
-                if conflicts:
-                    payload["normalization_conflicts"] = conflicts
+                if conflict:
+                    payload["normalization_conflicts"] = conflict.conflicts
         raise AssertionError("Unreachable bounded repair loop")
+
+    def settle(self, first, second, state: Conversation, trace: dict):
+        """Choose a plan after a retry that still conflicts or fails validation.
+
+        V2.3 answers with the rewrite of the first valid extraction. With fallback "model",
+        a model that gives the same search twice keeps its plan instead."""
+        if (
+            self.conflict_fallback == "model"
+            and first
+            and second
+            and not self.material_conflicts(first.model_plan, second.model_plan, state)
+        ):
+            trace["conflict_resolution"] = "model_repeated_its_plan"
+            return second.model_plan, [*second.notes, "kept_repeated_model_plan"]
+        settled = first or second
+        if settled is None:
+            return None
+        trace["conflict_resolution"] = "v2_3_rewrite_after_unresolved_conflict"
+        return settled.checked, settled.notes
 
     def validate(
         self, extraction: Extraction, question: str, state: Conversation, context: dict
@@ -241,40 +326,73 @@ class Interpreter:
             unsupported_product=extraction.unsupported_product,
             remove_constraints=removals,
         )
-        if (
-            self.normalization_mode == "conflict_retry"
-            and not plan.requested_fields
-            and check.operation == "new_search"
-        ):
-            # This existing presentation default is not a shopper requirement/conflict.
-            plan.requested_fields = ["price_inr"]
-        plan, canonical_notes = canonicalize(
-            plan,
-            question,
-            self.catalogue,
-            state.plan,
-            report_only=self.normalization_mode == "conflict_retry",
-        )
+        checked, canonical_notes = canonicalize(plan, question, self.catalogue, state.plan)
         notes = check.notes + canonical_notes
-        self.mark_unsupported(plan, extraction, question, context, check.operation, notes)
+        checked = self.finish(checked, extraction, question, context, check.operation, notes)
+        if self.normalization_mode == "conflict_retry":
+            # Phrase rules check the model's plan; only a difference in what it finds is sent
+            # back. Field lists, evidence and equivalent spellings keep the V2.3 rewrite.
+            model_plan = self.finish(
+                plan, extraction, question, context, check.operation, list(check.notes)
+            )
+            conflicts = self.material_conflicts(model_plan, checked, state)
+            if conflicts:
+                raise NormalizationConflict(conflicts, model_plan, checked, notes)
+        return checked, notes
+
+    def finish(self, plan, extraction, question, context, operation, notes) -> QueryPlan:
+        """Application rules applied to every plan, whichever reading it came from."""
+        self.mark_unsupported(plan, extraction, question, context, operation, notes)
         # State operations are application decisions; vocabulary guards may not reset them.
-        plan.operation = check.operation
-        plan.follow_up = check.operation != "new_search"
+        plan.operation = operation
+        plan.follow_up = operation != "new_search"
         ranked = plan.intent in {"cheapest", "most_expensive", "highest_rated"}
-        if (
-            check.operation == "new_search"
-            and ranked
-            and not re.search(RANKING_WORDS, question, re.I)
-        ):
+        if operation == "new_search" and ranked and not re.search(RANKING_WORDS, question, re.I):
             # A new search ranks only when this message asks; earlier turns do not carry over.
             plan.intent = "lookup"
             notes.append("ranking_intent_without_current_evidence")
-        if not plan.requested_fields and check.operation == "new_search":
+        if not plan.requested_fields and operation == "new_search":
             plan.requested_fields = ["price_inr"]
         # Compact duplicate conditions introduced by equivalent catalogue aliases.
         unique = {(c.field, c.op, str(c.value)): c for c in plan.constraints}
         plan.constraints = list(unique.values())
-        return plan, notes
+        return plan
+
+    def matches(self, plan: QueryPlan, state: Conversation) -> set[str]:
+        """Products the plan finds once merged into the active search, as the engine does."""
+        merged = Conversation(plan=state.plan.model_copy(deep=True) if state.plan else None)
+        rows, _ = self.catalogue.search(merged.update(plan.model_copy(deep=True)))
+        return {r["product_id"] for r in rows}
+
+    def material_conflicts(self, model: QueryPlan, checked: QueryPlan, state) -> list[dict]:
+        """Differences that change the answer: route, refusal, ranking, comparison targets or
+        the matched products. Requested fields and equivalent filters are not conflicts."""
+        conflicts = []
+
+        def differ(slot, mine, theirs, **extra):
+            if mine != theirs:
+                conflicts.append({"slot": slot, "model": mine, "phrase_check": theirs, **extra})
+
+        differ("route", model.route, checked.route)
+        differ("unsupported_product", model.unsupported_product, checked.unsupported_product)
+        ordering = [p.intent if p.intent in ORDERING_INTENTS else None for p in (model, checked)]
+        differ("intent", *ordering)
+        if "compare" in ordering:
+            differ("targets", *[target_meaning(p) for p in (model, checked)])
+        searching = model.route != "policy" and not (
+            model.unsupported_product or checked.unsupported_product
+        )
+        if searching:
+            found = [self.matches(p, state) for p in (model, checked)]
+            if found[0] != found[1]:
+                differ(
+                    "search",
+                    search_meaning(model),
+                    search_meaning(checked),
+                    model_matches=len(found[0]),
+                    phrase_check_matches=len(found[1]),
+                )
+        return conflicts
 
     def mark_unsupported(self, plan, extraction, question, context, operation, notes) -> None:
         """A model category counts only with shopper evidence; a named unsold class refuses."""

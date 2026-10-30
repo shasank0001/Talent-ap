@@ -142,8 +142,9 @@ def main():
         "n_predictions": len(rows),
         "parser_version": "2.3"
         if settings.normalization_mode == "rewrite"
-        else "2.3-conflict-retry",
+        else "2.3-conflict-retry-r2",
         "normalization_mode": settings.normalization_mode,
+        "conflict_fallback": settings.conflict_fallback,
         "workers": args.workers,
         "wall_seconds": wall_seconds,
         "questions_per_second": len(rows) / wall_seconds,

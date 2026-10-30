@@ -265,6 +265,7 @@ def main():
     summary["cases_sha256"] = hashlib.sha256(args.cases.read_bytes()).hexdigest()
     summary["model"] = settings.model
     summary["normalization_mode"] = settings.normalization_mode
+    summary["conflict_fallback"] = settings.conflict_fallback
     summary["workers"] = args.workers
     summary["wall_seconds"] = time.perf_counter() - started
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

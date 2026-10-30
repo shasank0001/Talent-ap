@@ -32,3 +32,6 @@ class Settings:
     max_shown: int = field(default_factory=lambda: int(env("R3_MAX_SHOWN", "5")))
     # Keep V2.3 as the default until the conflict/retry experiment is selected.
     normalization_mode: str = field(default_factory=lambda: env("R3_NORMALIZATION_MODE", "rewrite"))
+    # After an unresolved conflict: "rewrite" answers as V2.3; "model" keeps a plan the model
+    # repeated on its retry.
+    conflict_fallback: str = field(default_factory=lambda: env("R3_CONFLICT_FALLBACK", "rewrite"))
