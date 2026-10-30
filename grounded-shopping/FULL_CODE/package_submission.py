@@ -15,6 +15,9 @@ APP = Path(__file__).resolve().parent
 PROJECT = APP.parent
 CODE_ITEMS = [
     "shopping",
+    "api",
+    "web",
+    "serve_api.py",
     "tests",
     "evaluation",
     "run.py",
@@ -47,7 +50,9 @@ def sha256(path: Path) -> str:
 
 
 def copy_code(target: Path) -> None:
-    ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", ".ruff_cache")
+    ignore = shutil.ignore_patterns(
+        "__pycache__", "*.pyc", ".pytest_cache", ".ruff_cache", "node_modules", "dist"
+    )
     for item in CODE_ITEMS:
         source = APP / item
         destination = target / "FULL_CODE" / item

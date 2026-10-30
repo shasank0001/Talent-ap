@@ -1,0 +1,322 @@
+[
+ {
+  "question": "Sanchayo NimbusMax steel container set stock me hai?",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "Haan, 2 variants match. Aap kis piece count ki set ke baare mein pooch rahe hain?",
+  "check": "",
+  "reply_ms": 923.2
+ },
+ {
+  "question": "65W charger dikhao",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "8 products match. Aapko kis colour ki charger chahiye?",
+  "check": "",
+  "reply_ms": 898.4
+ },
+ {
+  "question": "king size cotton bedsheet sabse sasti jo stock me ho",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Yeh Rasoiya CoralGrip Cotton King Bedsheet with 1 Pillow Covers - Purple sabse sasti option hai jo stock mein hai. Iski price ₹759 hai, MRP ₹1,899 hai, aur discount ₹1,140 hai.",
+  "check": "",
+  "reply_ms": 1225.9
+ },
+ {
+  "question": "Pagecraft BlazePro 10 pack fountain pen stock me hai?",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Pagecraft BlazePro fountain pen stock mein nahi hai. 2 options show kar rahi hain.",
+  "check": "",
+  "reply_ms": 933.2
+ },
+ {
+  "question": "maggi noodles 12 pack",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "We are unable to help with that as the store does not sell groceries.",
+  "check": "",
+  "reply_ms": 711.0
+ },
+ {
+  "question": "crocin ki strip hai?",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, humare paas medicines nahi hain.",
+  "check": "",
+  "reply_ms": 633.9
+ },
+ {
+  "question": "earbuds ki seal khol di, return ho jayega?",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Hygiene reasons ke liye, agar seal khol di gayi hai toh beauty and personal care products return nahi honge. Wired earphones aur wireless earbuds bhi hygiene seal tooti hone ke baad return nahi honge, jab tak woh damaged, defective ya wrong na hon (Section 1.7) ke under na aaye.",
+  "check": "",
+  "reply_ms": 1557.5
+ },
+ {
+  "question": "wavefin ripple loop purple ya teal earbuds kaunsa sasta",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Purple earbuds ₹339 mein hain aur Teal earbuds ₹359 mein hain. Aap kaunsa select karna chahte hain?",
+  "check": "",
+  "reply_ms": 971.1
+ },
+ {
+  "question": "5.5 litre air fryer sabse sasta kaunsa",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Yeh Kitchora GlideSoft 200 Air Fryer 5.5 L 1700 W - Black sabse sasta option hai. Iski price ₹2,499 hai, jo MRP ₹6,299 se discount ₹3,800 ke saath hai.",
+  "check": "",
+  "reply_ms": 1211.5
+ },
+ {
+  "question": "Funkari TerraFusion 500 piece wala kitne ka hai aur stock me hai?",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Funkari TerraFusion Building Blocks 500 Pieces ka price ₹2,999 hai aur iska stock low stock mein hai.",
+  "check": "",
+  "reply_ms": 987.6
+ },
+ {
+  "question": "Chargit QuillBolt red earphones kitne ke",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Chargit QuillBolt Wired Earphones USB-C - Red ki price ₹249 hai.",
+  "check": "",
+  "reply_ms": 846.3
+ },
+ {
+  "question": "Wavefin SageDash X2 purple speaker paani me chalega?",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, the catalogue does not state the water resistance for the Wavefin SageDash X2 20 W Bluetooth Speaker - Purple.",
+  "check": "",
+  "reply_ms": 846.9
+ },
+ {
+  "question": "mixer kharab ho gaya warranty claim kaise karu",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "To claim warranty, please contact Saffron customer support with your order number and a short description or photos of the problem. You will coordinate with the brand's service partner. Keep the invoice that was emailed to you.",
+  "check": "",
+  "reply_ms": 1218.9
+ },
+ {
+  "question": "GST alag se lagega kya",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Price jo dikhaya ja raha hai woh selling price hai, jismein GST inclusive hai. MRP sirf reference ke liye hai.",
+  "check": "",
+  "reply_ms": 906.4
+ },
+ {
+  "question": "herbique astraair facewash kitne ka",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "Several variants match, but they differ in volume ml. Aap kis volume ka puch rahe ho?",
+  "check": "",
+  "reply_ms": 918.7
+ },
+ {
+  "question": "free delivery kitne ke order pe milti hai",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Delivery free hai ₹499 ya usse zyada ke orders pe milta hai.",
+  "check": "",
+  "reply_ms": 804.7
+ },
+ {
+  "question": "6 mm yoga mat chahiye",
+  "action": "answer",
+  "source": "template_fallback",
+  "text": "Matching options:\nIronnest CloudLoop Natural Rubber Yoga Mat 6 mm - Orange [SKU-5W0FD1HO] — ₹199; stock status: in stock.\nShuttlr OrbitSoft PVC Yoga Mat 6 mm - Orange [SKU-6PW6M3FE] — ₹199; stock status: in stock.\nShuttlr OrbitSoft PVC Yoga Mat 6 mm - Teal [SKU-CJ3N0DJO] — ₹199; stock status: in stock.\nShuttlr OrbitSoft PVC Yoga Mat 6 mm - Pink [SKU-GZ3JAM3V] — ₹199; stock status: in stock.\nIronnest CloudLoop Natural Rubber Yoga Mat 6 mm - Teal [SKU-KCXA35VJ] — ₹249; stock status: in stock.\nShowing 5 of 21 matching products.",
+  "check": "ReplyRejected: claims 5 matches; there are 21",
+  "reply_ms": 1086.1
+ },
+ {
+  "question": "TPE wali 600 ke andar",
+  "action": "answer",
+  "source": "template_fallback",
+  "text": "Matching options:\nIronnest CloudBolt TPE Yoga Mat 6 mm - Blue [SKU-IM2C5BRN] — ₹419; stock status: in stock.\nIronnest RipplePro TPE Yoga Mat 6 mm - Lavender [SKU-627ONMPW] — ₹499; stock status: in stock.\nIronnest RipplePro TPE Yoga Mat 6 mm - Green [SKU-M02FE2U3] — ₹499; stock status: low stock.\nIronnest RipplePro TPE Yoga Mat 6 mm - Pink [SKU-P55ZL55V] — ₹499; stock status: in stock.\nIronnest RipplePro TPE Yoga Mat 6 mm - Purple [SKU-RR7PVSXM] — ₹499; stock status: in stock.\nShowing 5 of 6 matching products.",
+  "check": "ReplyRejected: claims 600 matches; there are 6",
+  "reply_ms": 1157.0
+ },
+ {
+  "question": "krida ion flex football rate?",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "We have two variants matching. Are you looking for the Black or Blue one?",
+  "check": "",
+  "reply_ms": 915.3
+ },
+ {
+  "question": "redmi note 13 price",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "We do not have phones in the store.",
+  "check": "",
+  "reply_ms": 698.0
+ },
+ {
+  "question": "Strikeforce VistaAir teal mat kitni moti hai",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Strikeforce VistaAir PVC Yoga Mat Strikeforce VistaAir PVC Yoga Mat 10 mm - Teal ki thickness 10 mm hai.",
+  "check": "",
+  "reply_ms": 977.9
+ },
+ {
+  "question": "Sanchayo DriftZip lunch box kitne ka",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Sanchayo DriftZip Stainless Steel Lunch Box Sanchayo DriftZip Stainless Steel Lunch Box with 3 Containers - Blue ka price ₹899 hai.",
+  "check": "",
+  "reply_ms": 957.4
+ },
+ {
+  "question": "Trailnest DriftAir pink running shoe water resistant hai?",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, the catalogue does not state if the Trailnest DriftAir Women's Running Shoes - Pink is water resistant.",
+  "check": "",
+  "reply_ms": 1002.8
+ },
+ {
+  "question": "yatrik vega dash brown duffel me shoe compartment hai?",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Haan, Yatrik VegaDash 35 L Duffel Bag - Brown mein shoe compartment hai.",
+  "check": "",
+  "reply_ms": 854.3
+ },
+ {
+  "question": "strikeforce vistaair yoga mat kitne ki hai",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "Several variants match, but they differ in colour. Aapko kis colour ka mat chahiye?",
+  "check": "",
+  "reply_ms": 1237.1
+ },
+ {
+  "question": "lavender wali",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "The price for Strikeforce VistaAir PVC Yoga Mat 10 mm - Lavender is ₹779.",
+  "check": "",
+  "reply_ms": 954.0
+ },
+ {
+  "question": "saffron coins ya loyalty points kaise milte hai",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, we don't have saffron coins or loyalty points information.",
+  "check": "",
+  "reply_ms": 781.8
+ },
+ {
+  "question": "HP printer ka cartridge milega",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, humare paas yeh product available nahi hai.",
+  "check": "",
+  "reply_ms": 732.6
+ },
+ {
+  "question": "Zentrix DriftEdge 900 white mouse price",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "The price for the Zentrix DriftEdge 900 Bluetooth Mouse - White is ₹719.",
+  "check": "",
+  "reply_ms": 1026.0
+ },
+ {
+  "question": "groomex breeze prime coconut hair oil price",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "We have two variants of Groomex BreezePrime Coconut Hair Oil. Which volume are you looking for?",
+  "check": "",
+  "reply_ms": 1052.0
+ },
+ {
+  "question": "black yoga mat ka price",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "Aapko 8 variants match kar rahe hain, lekin material mein difference hai. Aap kis material ke mat ki baat kar rahe hain?",
+  "check": "",
+  "reply_ms": 1397.2
+ },
+ {
+  "question": "groomex nova air vitamin c facewash 100ml paraben free?",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "We are unable to confirm if the product is paraben free based on the available information.",
+  "check": "",
+  "reply_ms": 986.4
+ },
+ {
+  "question": "kridaa halogrip gloves price?",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "The price for the Kridaa HaloGrip Gym Gloves - Grey is ₹699.",
+  "check": "",
+  "reply_ms": 882.8
+ },
+ {
+  "question": "bajaj pulsar bike ka price",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, hum vehicles nahi rakhte hain.",
+  "check": "",
+  "reply_ms": 686.7
+ },
+ {
+  "question": "ironnest ripple flex blue yoga mat kitne ki",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Ironnest RippleFlex Blue Yoga Mat ki price ₹839 hai.",
+  "check": "",
+  "reply_ms": 896.6
+ },
+ {
+  "question": "silver payal dikhao",
+  "action": "refuse",
+  "source": "model_verified",
+  "text": "Sorry, humare paas jewellery nahi hai.",
+  "check": "",
+  "reply_ms": 759.3
+ },
+ {
+  "question": "Zentrix DriftEdge 900 blue mouse bluetooth hai?",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "Yes, the Zentrix DriftEdge 900 Bluetooth Mouse - Blue has bluetooth connectivity.",
+  "check": "",
+  "reply_ms": 841.4
+ },
+ {
+  "question": "funkari terra fusion 100 pcs blocks price",
+  "action": "answer",
+  "source": "model_verified",
+  "text": "The price for the Funkari TerraFusion Building Blocks 100 Pieces is ₹1,599.",
+  "check": "",
+  "reply_ms": 977.3
+ },
+ {
+  "question": "green running shoes kitne ke hai",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "Green running shoes ke liye 8 variants match kar rahe hain. Kya aapko gender ke hisaab se koi specific option chahiye?",
+  "check": "",
+  "reply_ms": 1423.7
+ },
+ {
+  "question": "Chandni kurti kitne ki hai",
+  "action": "clarify",
+  "source": "model_verified",
+  "text": "Aap kis colour ya material ke Chandni kurti ke baare mein pooch rahe hain? Several variants match, please specify which one?",
+  "check": "",
+  "reply_ms": 7016.8
+ }
+]

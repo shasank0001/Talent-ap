@@ -12,7 +12,7 @@ from .config import Settings
 from .interpretation import InterpretationError, Interpreter
 from .llm import LocalModel, ModelError
 from .prompts import POLICY_SYSTEM
-from .schema import Conversation, PolicySelection, QueryPlan
+from .schema import Constraint, Conversation, PolicySelection, QueryPlan
 
 
 def empty_answer(text: str) -> dict:
@@ -59,7 +59,11 @@ class ShoppingAssistant:
             sections[match[1]] = match[3].strip()
         return sections
 
-    def respond(self, text: str, conversation_id: str = "interactive") -> tuple[dict, dict]:
+    def respond(
+        self, text: str, conversation_id: str = "interactive", selected_id: str | None = None
+    ) -> tuple[dict, dict]:
+        """Answer one turn. `selected_id` is a variant the shopper picked from a clarification;
+        it is resolved exactly against the pending candidates instead of being re-parsed."""
         started = time.perf_counter()
         call_start = len(self.model.calls)
         conversation = self.conversations.setdefault(conversation_id, Conversation())
@@ -70,7 +74,9 @@ class ShoppingAssistant:
                 trace["reason"] = "empty_question"
             else:
                 previous_pending = list(conversation.pending_ids)
-                delta = self.interpreter.extract(text, conversation, trace)
+                delta = self.selection(conversation, selected_id, trace) or (
+                    self.interpreter.extract(text, conversation, trace)
+                )
                 comparison = self.resolve_comparison_target(conversation, delta)
                 if comparison is not None:
                     plan = comparison
@@ -128,6 +134,14 @@ class ShoppingAssistant:
         trace["calls"] = calls
         trace["state_after"] = conversation.model_dump()
         return result, trace
+
+    @staticmethod
+    def selection(conversation: Conversation, selected_id: str | None, trace: dict):
+        if not selected_id or selected_id not in conversation.pending_ids:
+            return None
+        trace["selected_product"] = selected_id
+        picked = Constraint(field="product_id", value=selected_id, evidence="picked option")
+        return QueryPlan(operation="resolve_variant", follow_up=True, constraints=[picked])
 
     @staticmethod
     def resolve_comparison_target(conversation: Conversation, delta: QueryPlan) -> QueryPlan | None:

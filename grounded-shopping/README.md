@@ -12,8 +12,16 @@ Shoppers ask short, often Hinglish questions ("6 mm yoga mat chahiye", "TPE wali
 
 It keeps conversation state, so budgets, colours and materials carry over between turns. Every reply reports its latency and token use. Interfaces:
 
+- **Pucho, a web app** (React + FastAPI) with a single chat column:
+  - natural replies in the shopper's language (English or Hinglish), with verified product cards (stock, price/MRP, rating, key details) and policy citations;
+  - out-of-stock products are clearly marked as not orderable, and replies mention stock;
+  - one-tap choices when it asks which variant you mean;
+  - it asks back instead of refusing when a request names no product type ("kuch accha gift chahiye 1000 ke andar"), then reads the answer together with the original request;
+  - it replies to greetings and help questions, and offers budget chips when a search returns many matches;
+  - a **Products** panel listing the whole catalogue as searchable cards;
+  - a **`</>`** switch revealing developer details: per-reply trace, latency, tokens, session report and the wording toggle;
 - an interactive CLI chat;
-- batch mode, which writes the competition's `submission/R3_predictions.jsonl`.
+- batch mode, which writes the competition's `submission/R3_predictions.jsonl` (exact catalogue wording).
 
 ## How to run
 
@@ -35,7 +43,16 @@ export R3_MLX_MODEL_DIR="$PWD/models/gemma-4-e2b-it-4bit" R3_MLX_PYTHON="$PWD/.m
 FULL_CODE/serve_mlx.sh            # OpenAI-compatible API on http://127.0.0.1:8081/v1
 ```
 
-**Chat** (in a second terminal; `/reset` clears the conversation, `/quit` exits):
+**Web app** (in a second terminal). Build the UI once with Node 20+; the API then serves it on one port:
+
+```bash
+cd FULL_CODE/web && npm ci && npm run build && cd ..
+python serve_api.py               # open http://127.0.0.1:8000
+```
+
+For UI development, run `npm run dev` in `FULL_CODE/web` (it proxies `/api` to port 8000) next to `python serve_api.py`.
+
+**CLI chat** (`/reset` clears the conversation, `/quit` exits):
 
 ```bash
 cd FULL_CODE && python run.py
@@ -57,9 +74,10 @@ python FULL_CODE/benchmark.py --model "$R3_MLX_MODEL_DIR" --base-url http://127.
 
 ```bash
 cd FULL_CODE && python -m pytest -q && ruff check . && ruff format --check .
+cd web && npm test && npm run lint && npm run format:check
 ```
 
-The 66 tests use a fake model and synthetic catalogues, so they run in under a second with no server. They cover:
+The 96 Python tests use a fake model and synthetic catalogues, so they run in under a second with no server. They cover:
 
 - exact filters (navy is not blue, cotton is not cotton blend);
 - budget boundaries and minimum/maximum bounds;
@@ -69,7 +87,9 @@ The 66 tests use a fake model and synthetic catalogues, so they run in under a s
 - policy routing;
 - unsold product classes;
 - model outages;
-- price and fact verification.
+- price and fact verification;
+- the reply-wording verifier (typed prices, wrong counts, uncited brands and product IDs are all rejected);
+- the web API (input validation, picking an option).
 
 ## Architecture
 
@@ -90,6 +110,12 @@ shopper text ──► interpretation.py ──► validation.py ──► norma
 | `catalogue.py` | Exhaustive exact filtering and ranking over the full catalogue; similarity is only used to find name candidates. |
 | `engine.py` | Answer/clarify/refuse rules, policy quoting, comparison state, rendering, and a final verifier that every price and fact matches a cited record. |
 | `schema.py` | Pydantic models for plans and conversation state. |
+| `situations.py` | States in code-chosen words what was decided and why ("the catalogue does not state water resistance", "the store does not sell phones"). |
+| `responder.py` | Natural wording, verified. Gemma writes the reply using placeholders (`{P1}`, `{P1.price}`); code fills them from the catalogue. Any free-typed number that isn't a cited fact, a wrong match count, an uncited brand or a product ID rejects the wording, and the exact template is shown instead. |
+| `dialogue.py` | Web-only follow-ups. When the engine can't tell what the shopper wants, a small model call classifies the message (greeting, help, shopping without a product type, off-topic, unclear) and suggests catalogue categories. Code writes the question back and remembers the request so the next answer completes it. Unsold items are still refused. |
+| `presentation.py` | Builds what the UI shows: reply, product cards, policy citations and clarification choices. |
+| `api/main.py` | FastAPI adapter: validated input (length, ID format), restricted CORS, health check; serves the built React app. |
+| `web/` | React + TypeScript (Vite) chat UI. It only displays API data and never computes facts. |
 | `prompt_templates/` | The two system prompts, as reviewable text files. |
 
 `evaluation/make_heldout.py` builds the frozen held-out set; `evaluation/summarize.py` tabulates results.
@@ -120,6 +146,8 @@ What changed from V2.1 to V2.2, and why the scores moved:
 
 On held-out, V2.2 gains most on unanswerable-attribute refusals (0.50 → 1.00), attribute questions (0.66 → 0.92) and policy answers (0.43 → 0.67).
 
+**Web app wording.** Natural replies for all 40 dev questions: 38 passed verification and 2 fell back to exact wording. One fallback was a real catch (a wrong match count); the other was a false alarm in the count rule, fixed afterwards. Natural wording adds about 1.0 s per reply (median). The engine fixes made while building the UI (ranking intent not carried into a new search; exact selection of a picked option) left benchmark scores unchanged: dev 0.999, test key 0.876, held-out 0.878 (`FULL_CODE/results/mlx_v2_2_1`).
+
 Dev was used for debugging and is a development score. The test key and the held-out set are estimates of hidden-test performance; held-out is the better guide to generality, because nothing was tuned on it.
 
 V2.1 and V2.2 ran on the same machine, with the same MLX Gemma 4-bit model and settings (temperature 0, 700 output tokens). Earlier V1/V2.1 numbers measured on llama.cpp are kept in the research repository.
@@ -131,8 +159,9 @@ V2.1 and V2.2 ran on the same machine, with the same MLX Gemma 4-bit model and s
 | Where AI is used | Why it is used | Why it is not used elsewhere |
 |---|---|---|
 | Turning a Hinglish, typo-ridden question into a JSON query plan | Rules alone (the organisers' keyword baseline) score about 0.64. Shoppers misspell and split brand names and mix languages, which a model handles far better. | — |
+| Wording the web reply in the shopper's language | Template text is exact but robotic, and shoppers write Hinglish. | The model never states a fact: names and values come from placeholders that code fills, and a verifier rejects any unsupported number, brand, ID or count (the exact template is shown instead). The decision and its reason are fixed by code before the model sees them. |
 | Choosing which policy subsection answers a question | Policy questions are paraphrased freely; the full policy is only 30 subsections, so the model reads all of it. The output must be one of the real section IDs. | The model never writes policy text; the app quotes it verbatim. |
-| Nothing else | — | Filtering, ranking, the answer/clarify/refuse decision, prices, facts and rendering are all code. Each invented price costs −3, so no model output is ever printed as a fact. |
+| Nothing else | — | Picking an option from a clarification is resolved exactly by product ID, not re-interpreted. Filtering, ranking, the answer/clarify/refuse decision, prices, facts and rendering are all code. Each invented price costs −3, so no model output is ever printed as a fact. |
 
 **Deliberate choices, backed by experiments in the research repository.**
 
@@ -154,5 +183,6 @@ V2.1 and V2.2 ran on the same machine, with the same MLX Gemma 4-bit model and s
 - **Interpretation can still be wrong in ways the verifier cannot catch.** The verifier proves that every quoted price and fact is true for the cited product, not that the product is what the shopper meant.
 - **The model sometimes misses a requirement.** Code adds typed catalogue values, units, budgets and negations it can see. Requirements outside the catalogue's vocabulary may still be omitted.
 - **Policy selection is a model decision.** A wrong but real subsection can still be quoted.
+- **Natural wording is checked for facts, not for tone.** The verifier rejects unsupported numbers, names, IDs and counts, but a paraphrase can still be clumsy or slightly vague. The product cards and policy quotes under each reply are the exact source, and the toggle in the header switches to exact catalogue wording.
 - **Mixed questions carry one action label.** A turn with both a product and a policy question gets a single combined action.
 - **Development history.** V2.1 contained word lists taken from test questions. V2.2 removes them; its rules come from the catalogue, the policy, the dev set and general language only.

@@ -5,7 +5,7 @@ import re
 from .catalogue import Catalogue, normalise
 from .context import ContextBuilder
 from .lexicon import term_pattern
-from .normalization import canonicalize
+from .normalization import RANKING_WORDS, canonicalize
 from .prompts import PARSER_SYSTEM
 from .schema import Conversation, Extraction, QueryPlan
 from .validation import ExtractionValidator, source_present
@@ -221,6 +221,15 @@ class Interpreter:
         # State operations are application decisions; vocabulary guards may not reset them.
         plan.operation = check.operation
         plan.follow_up = check.operation != "new_search"
+        ranked = plan.intent in {"cheapest", "most_expensive", "highest_rated"}
+        if (
+            check.operation == "new_search"
+            and ranked
+            and not re.search(RANKING_WORDS, question, re.I)
+        ):
+            # A new search ranks only when this message asks; earlier turns do not carry over.
+            plan.intent = "lookup"
+            notes.append("ranking_intent_without_current_evidence")
         if not plan.requested_fields and check.operation == "new_search":
             plan.requested_fields = ["price_inr"]
         # Compact duplicate conditions introduced by equivalent catalogue aliases.

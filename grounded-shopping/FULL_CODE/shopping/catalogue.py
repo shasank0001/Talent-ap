@@ -11,6 +11,7 @@ from .lexicon import Lexicon
 from .schema import Constraint, QueryPlan, Target
 
 TOP_LEVEL_FILTERS = (
+    "product_id",
     "price_inr",
     "mrp_inr",
     "stock_status",

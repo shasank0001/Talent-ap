@@ -14,6 +14,10 @@ NUMERIC_FIELDS_WITHOUT_UNITS = {"price_inr", "mrp_inr", "pieces", "pack_of", "co
 STOCK_QUESTION = r"stock me hai|in stock\??|available.*(?:hai|h kya)|available h\b|\bmilega\b"
 STOCK_REQUIREMENT = r"stock me ho|available ho|jo available|jo stock|only.*in stock"
 PRICE_QUESTION = r"\bprice\b|\brate\b|kitne (?:ka|ke|ki)|kitni ki|\bcost\b|\bkitna\b.*\bka\b"
+RANKING_WORDS = (
+    r"sabse|cheapest|lowest|sast[ai]|most expensive|costliest|highest|meheng|mehng"
+    r"|best rated|top rated|rating"
+)
 FOLLOW_UP_WORDS = r"\b(?:wali|wala|wale|inme|inmein|in me|among these|in these|andar)\b"
 YES_NO_QUESTION = r"\?\s*$|\b(?:hai|h|kya|is it|does it|do they)\b\W*$|^(?:is|does|do)\b"
 # Fields that tell variants of one product apart; naming one selects a variant.

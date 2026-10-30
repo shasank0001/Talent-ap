@@ -194,3 +194,16 @@ def test_yes_no_about_named_item_requests_the_value(store):
     plan, _ = canonicalize(plan, "cloudgo kettle glass hai?", cat, None)
     # material is a variant field, so it still selects the variant.
     assert ("material", "glass") in {(c.field, c.value) for c in plan.constraints}
+
+
+def test_new_search_does_not_inherit_a_ranking_intent(store):
+    model = FakeModel(
+        [
+            Extraction(intent="cheapest", sub_category="Electric Kettles"),
+            Extraction(intent="cheapest", sub_category="Backpacks"),
+        ]
+    )
+    app = ShoppingAssistant(store, model)
+    app.respond("sabse sasti kettle", "c1")
+    _, trace = app.respond("black backpack kitne ka hai", "c1")
+    assert trace["effective_plan"]["intent"] != "cheapest"
