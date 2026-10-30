@@ -27,7 +27,8 @@ def main():
     out_dir = root / "results" / args.run_id
     if not args.score_only and out_dir.exists() and any(out_dir.iterdir()):
         parser.error(
-            "Run directory already contains results. Choose a new --run-id to preserve the comparison."
+            "Run directory already contains results. "
+            "Choose a new --run-id to preserve the comparison."
         )
     out_dir.mkdir(parents=True, exist_ok=True)
     # Record a source freeze before inference; references never enter model prompts.
@@ -53,6 +54,8 @@ def main():
                     args.base_url,
                     "--questions",
                     str(args.pack / f"data/questions_{split}.csv"),
+                    "--data-dir",
+                    str(args.pack / "data"),
                     "--out",
                     str(prediction),
                 ],

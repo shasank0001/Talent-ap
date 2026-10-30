@@ -1,0 +1,21 @@
+{
+  "seed": 20261030,
+  "questions": 136,
+  "by_type": {
+    "answer_attribute": 12,
+    "answer_compare": 6,
+    "answer_filter": 16,
+    "answer_lookup": 18,
+    "answer_policy": 12,
+    "answer_superlative": 12,
+    "clarify_ambiguous": 24,
+    "refuse_out_of_catalogue": 22,
+    "refuse_policy_gap": 4,
+    "refuse_unanswerable": 10
+  },
+  "sha256": {
+    "questions.csv": "51979607a769ca801c62e5057b8a22be743bbc65e6560dd0c6d2fa3002551b8f",
+    "truth.jsonl": "f58a47ac21573a754b382dc3fc40ceb2fc5d01c9d45ebfb8df5287972ae247fa"
+  },
+  "rule": "Frozen before V2.2 implementation. Never tune on its failures."
+}

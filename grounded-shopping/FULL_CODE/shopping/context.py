@@ -8,7 +8,7 @@ from pydantic import Field, create_model
 from rapidfuzz import fuzz
 
 from .catalogue import Catalogue, normalise, product_line
-from .normalization import category_hints
+from .lexicon import load_glossary
 from .schema import Constraint, Conversation, Extraction, FieldRequest, ParsedTarget
 
 TOP_FIELDS = {
@@ -24,25 +24,7 @@ TOP_FIELDS = {
     "discount_inr": {"type": "number", "unit": "INR", "requested_only": True},
 }
 
-VALUE_ALIASES = {
-    "material": {"steel": "stainless steel"},
-    "gender": {
-        "mens": "men",
-        "men's": "men",
-        "gents": "men",
-        "ladies": "women",
-        "women's": "women",
-    },
-    "puzzle_theme": {"animal": "animals"},
-    "animal": {"teddy": "teddy bear"},
-    "pen_type": {"ballpoint": "ball"},
-    "stock_status": {
-        "stock me ho": "available",
-        "in stock": "available",
-        "available ho": "available",
-    },
-    "connectivity": {"wireless": "bluetooth"},
-}
+VALUE_ALIASES = load_glossary()["value_aliases"]
 
 
 class ContextBuilder:
@@ -103,7 +85,8 @@ class ContextBuilder:
         return normalise(name) in normalise(question)
 
     def build(self, question: str, state: Conversation) -> dict:
-        explicit = category_hints(question)
+        explicit = self.catalogue.lexicon.category_hints(question)
+        weak = [] if explicit else self.catalogue.lexicon.value_category_hints(question)
         exact_names = [
             (b, line, category)
             for b, line, category in self.identities
@@ -111,7 +94,7 @@ class ContextBuilder:
         ]
         if explicit:
             exact_names = [v for v in exact_names if v[2] in explicit]
-        categories = explicit or sorted({v[2] for v in exact_names})
+        categories = explicit or sorted({v[2] for v in exact_names} | set(weak))
         if not categories and state.plan and state.plan.sub_category in self.specs:
             categories = [state.plan.sub_category]
         selected = categories[:4]
@@ -145,17 +128,21 @@ class ContextBuilder:
         ]
         return {
             "explicit_categories": explicit,
+            "weak_categories": weak,
             "allowed_categories": selected or self.catalogue.sub_categories,
             "category_fields": {c: self.specs[c] for c in selected},
             "fields": fields,
             "identity_candidates": candidates,
             "known_brands": sorted({b for b, _, c in relevant}),
-            "unknown_rule": "Unknown names/values stay explicit; never substitute a known candidate just to obtain matches.",
+            "unknown_rule": (
+                "Unknown names/values stay explicit; never substitute a known candidate "
+                "just to obtain matches."
+            ),
         }
 
     @staticmethod
     def schema(context: dict) -> type[Extraction]:
-        names = Literal[tuple(sorted(context["fields"]) + ["unknown"])]
+        names = Literal[tuple([*sorted(context["fields"]), "unknown"])]
         filters = create_model(
             "CurrentCategoryConstraint",
             __base__=Constraint,

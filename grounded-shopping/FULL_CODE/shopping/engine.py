@@ -3,6 +3,9 @@
 import json
 import re
 import time
+from typing import Literal
+
+from pydantic import Field, create_model
 
 from .catalogue import Catalogue, field_value
 from .config import Settings
@@ -40,6 +43,12 @@ class ShoppingAssistant:
         self.conversations: dict[str, Conversation] = {}
         self.policy_text = (settings.data_dir / "policy.md").read_text()
         self.policy_sections = self._policy_sections(self.policy_text)
+        # Constrained decoding may only emit real subsection IDs.
+        self.policy_schema = create_model(
+            "PolicySelection",
+            __base__=PolicySelection,
+            sections=(list[Literal[tuple(self.policy_sections)]], Field(default_factory=list)),
+        )
 
     @staticmethod
     def _policy_sections(text: str) -> dict[str, str]:
@@ -62,19 +71,24 @@ class ShoppingAssistant:
             else:
                 previous_pending = list(conversation.pending_ids)
                 delta = self.interpreter.extract(text, conversation, trace)
-                plan = delta if delta.route == "policy" else conversation.update(delta)
+                comparison = self.resolve_comparison_target(conversation, delta)
+                if comparison is not None:
+                    plan = comparison
+                else:
+                    plan = delta if delta.route == "policy" else conversation.update(delta)
                 trace["effective_plan"] = plan.model_dump()
                 if plan.route == "policy":
                     result = self.answer_policy(text, conversation, trace)
                 else:
-                    within_ids = previous_pending if delta.operation == "resolve_variant" else None
+                    resolving = delta.operation == "resolve_variant" and comparison is None
+                    within_ids = previous_pending if resolving else None
                     result = self.answer_products(plan, trace, within_ids)
                     if plan.route == "both":
                         policy = self.answer_policy(text, conversation, trace)
                         result = self.combine(result, policy)
-                conversation.pending_ids = (
-                    trace.get("candidate_ids", []) if result["action"] == "clarify" else []
-                )
+                clarifying = result["action"] == "clarify"
+                conversation.pending_ids = trace.get("candidate_ids", []) if clarifying else []
+                conversation.pending_target = trace.get("pending_target") if clarifying else None
             self.verify(result)
         except InterpretationError as exc:
             trace.update(reason="interpretation_uncertain", error=str(exc))
@@ -88,19 +102,23 @@ class ShoppingAssistant:
                     matches,
                     conversation.plan.requested_fields if conversation.plan else ["price_inr"],
                     "clarify",
-                    "I couldn't reliably interpret that reply. Which of these variants do you mean?",
+                    "I couldn't reliably interpret that reply. "
+                    "Which of these variants do you mean?",
                 )
             else:
                 result = empty_answer(
-                    "I couldn't reliably interpret those requirements. Could you rephrase the product, feature or constraint? I haven't established that the catalogue has no match."
+                    "I couldn't reliably interpret those requirements. Could you rephrase the "
+                    "product, feature or constraint? I haven't established that the catalogue "
+                    "has no match."
                 )
                 result["action"] = "clarify"
         except ModelError as exc:
             result = empty_answer(
-                "I couldn't reliably interpret that question. Please rephrase it; I won't guess a product or policy."
+                "I couldn't reliably interpret that question. Please rephrase it; "
+                "I won't guess a product or policy."
             )
             trace.update(reason="model_error", error=str(exc))
-        conversation.history = (conversation.history + [text])[-3:]
+        conversation.history = ([*conversation.history, text])[-3:]
         calls = self.model.calls[call_start:]
         result.update(
             latency_ms=round((time.perf_counter() - started) * 1000, 3),
@@ -111,6 +129,24 @@ class ShoppingAssistant:
         trace["state_after"] = conversation.model_dump()
         return result, trace
 
+    @staticmethod
+    def resolve_comparison_target(conversation: Conversation, delta: QueryPlan) -> QueryPlan | None:
+        """Apply a variant reply to the comparison target that asked for it; keep the others."""
+        index = conversation.pending_target
+        plan = conversation.plan
+        if index is None or plan is None or delta.route == "policy" or not delta.constraints:
+            return None
+        if delta.operation != "resolve_variant" or index >= len(plan.targets):
+            return None
+        plan = plan.model_copy(deep=True)
+        target = plan.targets[index]
+        changed = {c.field for c in delta.constraints}
+        target.constraints = [c for c in target.constraints if c.field not in changed]
+        target.constraints.extend(delta.constraints)
+        conversation.plan = plan
+        conversation.pending_target = None
+        return plan
+
     def answer_policy(self, text: str, conversation: Conversation, trace: dict) -> dict:
         selection = self.model.structured(
             POLICY_SYSTEM,
@@ -119,7 +155,7 @@ class ShoppingAssistant:
                 "history": conversation.history,
                 "complete_policy": self.policy_text,
             },
-            PolicySelection,
+            self.policy_schema,
         )
         trace["policy_selection"] = selection.model_dump()
         ids = list(dict.fromkeys(selection.sections))
@@ -143,90 +179,91 @@ class ShoppingAssistant:
         self, plan: QueryPlan, trace: dict, within_ids: list[str] | None = None
     ) -> dict:
         if plan.intent == "compare" and plan.targets:
-            resolved = []
-            traces = []
-            for target in plan.targets:
-                matches, detail = self.catalogue.search(plan, target)
-                traces.append(detail)
-                if not matches:
-                    trace.update(search=traces, reason="comparison_target_missing")
-                    return empty_answer(
-                        "I couldn't find every requested product in the catalogue, so I can't make that comparison."
-                    )
-                if len(matches) > 1 and len({r["price_inr"] for r in matches}) > 1:
-                    trace.update(
-                        search=traces,
-                        reason="comparison_target_ambiguous",
-                        candidate_ids=[r["product_id"] for r in matches],
-                    )
-                    return self.render(
-                        matches,
-                        ["price_inr"],
-                        "clarify",
-                        "Which variant do you mean for the comparison?",
-                    )
-                resolved.extend(matches)
-            matches = list({r["product_id"]: r for r in resolved}.values())
-            trace.update(
-                search=traces, candidate_ids=[r["product_id"] for r in matches], reason="comparison"
-            )
-            fields = list(dict.fromkeys(["price_inr"] + plan.requested_fields))
-            result = self.render(matches, fields, "answer")
-            best = min(matches, key=lambda r: r["price_inr"])
-            result["answer_text"] += (
-                f"\nLowest price among these: {best['title']} [{best['product_id']}]."
-            )
-            return result
+            return self.answer_comparison(plan, trace)
         matches, search_trace = self.catalogue.search(plan, within_ids=within_ids)
         trace.update(search=search_trace, candidate_ids=[r["product_id"] for r in matches])
         if within_ids is not None:
             trace["pending_candidate_scope"] = within_ids
         if not matches:
-            if within_ids:
-                trace.update(reason="pending_variant_not_resolved", candidate_ids=within_ids)
-                return self.render(
-                    [self.catalogue.by_id[p] for p in within_ids],
-                    plan.requested_fields or ["price_inr"],
-                    "clarify",
-                    "That reply doesn't identify a matching previous variant. Which of these did you mean?",
-                )
-            trace["reason"] = "no_matching_product"
-            return empty_answer(
-                "I couldn't find a product matching those requirements in our catalogue."
-            )
+            return self.answer_no_match(plan, trace, within_ids)
         fields = list(dict.fromkeys(plan.requested_fields or ["price_inr"]))
         if plan.intent in {"cheapest", "most_expensive", "highest_rated"}:
-            field = "rating" if plan.intent == "highest_rated" else "price_inr"
-            eligible = [r for r in matches if field_value(r, field) is not None]
-            if not eligible:
-                trace["reason"] = "ranking_field_unknown"
-                return self.unknown(matches, [field])
-            best = (min if plan.intent == "cheapest" else max)(
-                field_value(r, field) for r in eligible
-            )
-            matches = [r for r in eligible if field_value(r, field) == best]
-            fields = list(dict.fromkeys([field] + fields))
-            trace["reason"] = "exhaustive_numeric_ranking"
-            return self.render(
-                matches, fields, "answer", f"Matching {plan.intent.replace('_', ' ')} option(s):"
-            )
+            return self.answer_ranking(plan.intent, matches, fields, trace)
         if plan.intent == "browse":
             trace["reason"] = "matching_options"
             # Stable price ordering selects display examples, never establishes uniqueness.
+            ordered = sorted(matches, key=lambda r: (r["price_inr"], r["product_id"]))
+            return self.render(ordered, fields, "answer", "Matching options:")
+        return self.answer_single(matches, fields, trace)
+
+    def answer_comparison(self, plan: QueryPlan, trace: dict) -> dict:
+        resolved, traces = [], []
+        for index, target in enumerate(plan.targets):
+            matches, detail = self.catalogue.search(plan, target)
+            traces.append(detail)
+            if not matches:
+                trace.update(search=traces, reason="comparison_target_missing")
+                return empty_answer(
+                    "I couldn't find every requested product in the catalogue, "
+                    "so I can't make that comparison."
+                )
+            if len(matches) > 1 and len({r["price_inr"] for r in matches}) > 1:
+                trace.update(
+                    search=traces,
+                    reason="comparison_target_ambiguous",
+                    candidate_ids=[r["product_id"] for r in matches],
+                    pending_target=index,
+                )
+                prompt = "Which variant do you mean for the comparison?"
+                return self.render(matches, ["price_inr"], "clarify", prompt)
+            resolved.extend(matches)
+        matches = list({r["product_id"]: r for r in resolved}.values())
+        trace.update(
+            search=traces, candidate_ids=[r["product_id"] for r in matches], reason="comparison"
+        )
+        fields = list(dict.fromkeys(["price_inr", *plan.requested_fields]))
+        result = self.render(matches, fields, "answer")
+        best = min(matches, key=lambda r: r["price_inr"])
+        result["answer_text"] += (
+            f"\nLowest price among these: {best['title']} [{best['product_id']}]."
+        )
+        return result
+
+    def answer_no_match(self, plan: QueryPlan, trace: dict, within_ids: list[str] | None) -> dict:
+        if within_ids:
+            trace.update(reason="pending_variant_not_resolved", candidate_ids=within_ids)
             return self.render(
-                sorted(matches, key=lambda r: (r["price_inr"], r["product_id"])),
-                fields,
-                "answer",
-                "Matching options:",
+                [self.catalogue.by_id[p] for p in within_ids],
+                plan.requested_fields or ["price_inr"],
+                "clarify",
+                "That reply doesn't identify a matching previous variant. "
+                "Which of these did you mean?",
             )
+        trace["reason"] = "no_matching_product"
+        return empty_answer(
+            "I couldn't find a product matching those requirements in our catalogue."
+        )
+
+    def answer_ranking(self, intent: str, matches: list[dict], fields: list[str], trace) -> dict:
+        field = "rating" if intent == "highest_rated" else "price_inr"
+        eligible = [r for r in matches if field_value(r, field) is not None]
+        if not eligible:
+            trace["reason"] = "ranking_field_unknown"
+            return self.unknown(matches, [field])
+        best = (min if intent == "cheapest" else max)(field_value(r, field) for r in eligible)
+        winners = [r for r in eligible if field_value(r, field) == best]
+        trace["reason"] = "exhaustive_numeric_ranking"
+        label = f"Matching {intent.replace('_', ' ')} option(s):"
+        return self.render(winners, list(dict.fromkeys([field, *fields])), "answer", label)
+
+    def answer_single(self, matches: list[dict], fields: list[str], trace: dict) -> dict:
         signatures = {
             json.dumps([field_value(r, f) for f in fields], sort_keys=True) for r in matches
         }
         if len(matches) > 1 and len(signatures) > 1:
             trace["reason"] = "requested_values_differ"
-            return self.render(
-                matches, fields, "clarify", "Several variants match. Which one do you mean?"
-            )
+            prompt = "Several variants match. Which one do you mean?"
+            return self.render(matches, fields, "clarify", prompt)
         missing = [f for f in fields if any(field_value(r, f) is None for r in matches)]
         # The only default for a missing product field is explicitly documented in policy.
         unsupported = [f for f in missing if f != "warranty_months"]
@@ -238,7 +275,8 @@ class ShoppingAssistant:
         if "warranty_months" in missing:
             result["cited_policy_sections"].append("3.1")
             result["answer_text"] += (
-                "\nNo brand warranty is listed; the policy says this means no brand warranty. [Policy 3.1]"
+                "\nNo brand warranty is listed; the policy says this means no brand warranty. "
+                "[Policy 3.1]"
             )
         return result
 

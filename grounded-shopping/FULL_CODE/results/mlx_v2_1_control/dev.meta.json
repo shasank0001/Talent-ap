@@ -1,0 +1,28 @@
+{
+  "model": "/Users/pritamudanda/Documents/Codex/2026-10-29/w/outputs/gemma-4-e2b-mlx/model",
+  "base_url": "http://127.0.0.1:8081/v1",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 700,
+  "questions": "/Users/pritamudanda/Documents/TalentAP_Real/Talent-ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev.csv",
+  "questions_sha256": "7cc88812bf54ff1786f9637fc51a69a88db71d079ec06c082adbd7b9a99ab5ea",
+  "source_sha256": {
+    "shopping/__init__.py": "79c19793c59dbf0072f703827f3dcf28e4d0d8c1efed293463041d64c64673d8",
+    "shopping/catalogue.py": "018a2dd28ae4cf782cb824cab0b452a7bbf8c6875c662107f21205e51f7bf9cd",
+    "shopping/config.py": "9b953c891d622ea55fc36b24a268dc2f636b36d21a8c3dc08a5919d57c920c2e",
+    "shopping/context.py": "7815e15147159cd9cf5057661f9aa1512cfb4dc280bd60d024610e26d7daebd7",
+    "shopping/engine.py": "14a1e28ede05eb9623be5a39c1c25a6cdea36a23eb0139cd18d7e288c91b569f",
+    "shopping/interpretation.py": "d3ea8c270a4b2fcec2060c9dda5b9eadcbb4080deb023b9bdf540c7011d519c6",
+    "shopping/llm.py": "458ab28a742034a811908f33ffa48f65f89f7bc5249853dcc6eea74b4c29ec0c",
+    "shopping/normalization.py": "ee39db0477efa094277b44768553525f9b112dfc6a4e74a3e7912044ca12d505",
+    "shopping/prompts.py": "5f5d03bffdf08d59334f3dfaacc3856277dac9d5a7044cc39962b4ea9ee1c671",
+    "shopping/schema.py": "3be4b163cef9ba08f3df7d72e440cca7f93c545a1275c2b3bac96e28ba2d4424",
+    "run.py": "5e883e68dccb2170c2a788f938b33d4ac72890d97f40ff525a8799f1c38b9423"
+  },
+  "answer_keys_read_by_app": false,
+  "cache_enabled": false,
+  "n_predictions": 40,
+  "parser_version": "2.1",
+  "max_semantic_repairs": 1,
+  "source_changed_during_run": false
+}

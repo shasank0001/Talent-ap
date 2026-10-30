@@ -1,0 +1,25 @@
+================================================================
+R3 Grounded Shopping Assistant — score on 136 questions
+================================================================
+PRIMARY SCORE            : 0.8382   (best 1.0, can be negative)
+Action accuracy          : 0.868
+Refusal  P/R/F1          : 0.763 / 0.806 / 0.784
+Clarify  P/R/F1          : 0.857 / 1.000 / 0.923
+Grounded (action right)  : 0.958
+Helpfulness (action right): 0.929
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 4226.03 / 6363.68
+Tokens mean in/out       : 1649.24 / 118.14
+Score by question type   :
+   answer_attribute             +0.658  (n=12)
+   answer_compare               +0.983  (n=6)
+   answer_filter                +0.938  (n=16)
+   answer_lookup                +1.000  (n=18)
+   answer_policy                +0.433  (n=12)
+   answer_superlative           +0.750  (n=12)
+   clarify_ambiguous            +1.000  (n=24)
+   refuse_out_of_catalogue      +0.909  (n=22)
+   refuse_policy_gap            +1.000  (n=4)
+   refuse_unanswerable          +0.500  (n=10)
+
+JSON report written to /Users/pritamudanda/Documents/TalentAP_Real/Talent-ap/grounded-shopping/FULL_CODE/results/mlx_v2_1_control/heldout/score.json  (+ score_details.jsonl)

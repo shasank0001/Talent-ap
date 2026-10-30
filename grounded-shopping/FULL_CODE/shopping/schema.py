@@ -11,7 +11,7 @@ class StrictModel(BaseModel):
 
 class Constraint(StrictModel):
     field: str
-    op: Literal["eq", "lt", "lte", "gt", "gte", "contains", "in"] = "eq"
+    op: Literal["eq", "ne", "lt", "lte", "gt", "gte", "contains", "in", "not_in"] = "eq"
     value: str | float | bool | list[str]
     evidence: str = ""
 
@@ -49,6 +49,18 @@ class Extraction(StrictModel):
     requested_fields: list[FieldRequest] = Field(default_factory=list, max_length=8)
     targets: list[ParsedTarget] = Field(default_factory=list, max_length=3)
     unsupported_product: bool = False
+    not_sold_class: Literal[
+        "none",
+        "phones",
+        "laptops",
+        "televisions",
+        "large_appliances",
+        "groceries",
+        "medicines",
+        "jewellery",
+        "vehicles",
+        "other_not_sold",
+    ] = "none"
 
 
 class Target(StrictModel):
@@ -83,6 +95,8 @@ class PolicySelection(StrictModel):
 class Conversation(StrictModel):
     plan: QueryPlan | None = None
     pending_ids: list[str] = Field(default_factory=list)
+    # Index of the comparison target awaiting a variant choice, if any.
+    pending_target: int | None = None
     history: list[str] = Field(default_factory=list)
 
     def update(self, delta: QueryPlan) -> QueryPlan:
@@ -95,6 +109,7 @@ class Conversation(StrictModel):
         if not is_refinement or self.plan is None:
             self.plan = delta.model_copy(deep=True)
             self.pending_ids = []
+            self.pending_target = None
             return self.plan
         prior = self.plan
         merged = prior.model_copy(deep=True)

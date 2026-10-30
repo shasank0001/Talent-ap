@@ -1,7 +1,7 @@
-"""Runtime settings. Model files live outside the application repository."""
+"""Runtime settings, overridable by environment variables. Model files live outside the repo."""
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[2]
@@ -12,13 +12,21 @@ DEFAULT_PACK = (
 )
 
 
+def env(name: str, default: str) -> str:
+    return os.getenv(name, default)
+
+
 @dataclass(frozen=True)
 class Settings:
-    data_dir: Path = Path(os.getenv("R3_DATA_DIR", str(DEFAULT_PACK / "data")))
-    base_url: str = os.getenv("R3_MODEL_URL", "http://127.0.0.1:8091/v1")
-    model: str = os.getenv("R3_MODEL", "gemma4-e2b-q4_0")
-    temperature: float = 0.0
-    max_tokens: int = 700
-    timeout_seconds: int = 60
-    max_attempts: int = 2
-    max_shown: int = 5
+    data_dir: Path = field(
+        default_factory=lambda: Path(env("R3_DATA_DIR", str(DEFAULT_PACK / "data")))
+    )
+    # Any OpenAI-compatible local server: mlx_vlm.server (default) or llama.cpp.
+    base_url: str = field(default_factory=lambda: env("R3_MODEL_URL", "http://127.0.0.1:8081/v1"))
+    # mlx_vlm.server loads the model named in each request, so this must be the served path.
+    model: str = field(default_factory=lambda: env("R3_MODEL", env("R3_MLX_MODEL_DIR", "")))
+    temperature: float = field(default_factory=lambda: float(env("R3_TEMPERATURE", "0")))
+    max_tokens: int = field(default_factory=lambda: int(env("R3_MAX_TOKENS", "700")))
+    timeout_seconds: int = field(default_factory=lambda: int(env("R3_TIMEOUT_SECONDS", "60")))
+    max_attempts: int = field(default_factory=lambda: int(env("R3_MAX_ATTEMPTS", "2")))
+    max_shown: int = field(default_factory=lambda: int(env("R3_MAX_SHOWN", "5")))

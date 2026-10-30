@@ -7,7 +7,18 @@ from pathlib import Path
 
 from rapidfuzz import fuzz, process
 
+from .lexicon import Lexicon
 from .schema import Constraint, QueryPlan, Target
+
+TOP_LEVEL_FILTERS = (
+    "price_inr",
+    "mrp_inr",
+    "stock_status",
+    "rating",
+    "review_count",
+    "brand",
+    "sub_category",
+)
 
 
 def normalise(value: object) -> str:
@@ -26,10 +37,21 @@ def product_line(row: dict) -> str:
     words = tail.split()
     line = words[:1]
     # Product-line numeric suffixes precede a product noun, not a unit.
-    if len(words) > 2 and re.fullmatch(r"(?:\d+|[A-Z]\d+)", words[1]):
-        if words[2].lower() not in {"w", "l", "ml", "mm", "cm", "mah", "kg", "g"}:
-            line.append(words[1])
+    if (
+        len(words) > 2
+        and re.fullmatch(r"(?:\d+|[A-Z]\d+)", words[1])
+        and words[2].lower() not in {"w", "l", "ml", "mm", "cm", "mah", "kg", "g"}
+    ):
+        line.append(words[1])
     return " ".join(line)
+
+
+def value_kind(value) -> str:
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    return "list" if isinstance(value, list) else "string"
 
 
 def field_value(row: dict, field: str):
@@ -55,6 +77,38 @@ class Catalogue:
         self.fields_by_category: dict[str, set[str]] = defaultdict(set)
         for row in self.rows:
             self.fields_by_category[row["sub_category"]].update(row["attributes"])
+        self.lexicon = Lexicon(self.rows)
+        self.filterable = {*self.attribute_keys, *TOP_LEVEL_FILTERS}
+        self.field_types: dict[str, set[str]] = defaultdict(set)
+        # category -> lowercase value -> (fields holding it, catalogue spelling)
+        self.value_index: dict[str, dict[str, tuple[list[str], str]]] = defaultdict(dict)
+        for row in self.rows:
+            for key, value in row["attributes"].items():
+                self.field_types[key].add(value_kind(value))
+                self._index_values(row["sub_category"], key, value)
+        self._index_aliases()
+        self.colours = sorted(
+            {r["attributes"]["colour"] for r in self.rows if "colour" in r["attributes"]}
+        )
+
+    def _index_values(self, category: str, field: str, value) -> None:
+        for item in value if isinstance(value, list) else [value]:
+            short = len(item) < 4 if isinstance(item, str) else True
+            # Short values are indexed only when unambiguous: colours and acronyms (TPE, PVC).
+            if not isinstance(item, str) or (short and field != "colour" and not item.isupper()):
+                continue
+            fields, _ = self.value_index[category].setdefault(item.lower(), ([], item))
+            if field not in fields:
+                fields.append(field)
+
+    def _index_aliases(self) -> None:
+        aliases = self.lexicon.glossary["value_aliases"]
+        for values in self.value_index.values():
+            for field, mapping in aliases.items():
+                for phrase, canonical in mapping.items():
+                    target = values.get(canonical.lower())
+                    if target and target[0] == [field] and phrase not in values:
+                        values[phrase] = target
 
     @staticmethod
     def resolve(value: str, choices: list[str], threshold: float = 85) -> list[str]:
@@ -134,23 +188,21 @@ class Catalogue:
             constraints = [c for c in constraints if c.field not in overridden]
             constraints.extend(target.constraints)
         for constraint in constraints:
-            if constraint.field not in self.attribute_keys + [
-                "price_inr",
-                "mrp_inr",
-                "stock_status",
-                "rating",
-                "review_count",
-                "brand",
-                "sub_category",
-            ]:
+            if constraint.field not in self.filterable:
                 trace["errors"].append(f"unsupported_filter:{constraint.field}")
                 return [], trace
             pool = [r for r in pool if self.matches(r, constraint)]
         trace["match_count"] = len(pool)
         return sorted(pool, key=lambda r: r["product_id"]), trace
 
-    @staticmethod
-    def matches(row: dict, c: Constraint) -> bool:
+    @classmethod
+    def matches(cls, row: dict, c: Constraint) -> bool:
+        if c.op in {"ne", "not_in"}:
+            # Exclusions need a known value: an unlisted material is not proof of "not PVC".
+            if field_value(row, c.field) is None:
+                return False
+            positive = c.model_copy(update={"op": "in" if c.op == "not_in" else "eq"})
+            return not cls.matches(row, positive)
         value = field_value(row, c.field)
         if value is None:
             return False
@@ -158,28 +210,36 @@ class Catalogue:
         if c.field == "stock_status" and wanted == "available":
             return value in {"in_stock", "low_stock"}
         if c.op in {"lt", "lte", "gt", "gte"}:
-            if isinstance(value, bool) or isinstance(wanted, bool):
-                return False
-            try:
-                a, b = float(value), float(wanted)
-            except (ValueError, TypeError):
-                return False
-            return {"lt": a < b, "lte": a <= b, "gt": a > b, "gte": a >= b}[c.op]
+            return compare_numbers(value, wanted, c.op)
         if c.op == "in":
             actual = value if isinstance(value, list) else [value]
             return isinstance(wanted, list) and any(
                 normalise(v) == normalise(w) for v in actual for w in wanted
             )
-        if isinstance(value, list):
-            return any(normalise(v) == normalise(wanted) for v in value)
-        if isinstance(value, bool):
-            return isinstance(wanted, bool) and value == wanted
-        if isinstance(value, (int, float)) and isinstance(wanted, (int, float)):
-            return value == wanted
-        if isinstance(value, (int, float)) and isinstance(wanted, str):
-            try:
-                return value == float(wanted)
-            except ValueError:
-                return False
-        # Equality is whole-value equality; cotton never matches cotton blend.
-        return normalise(value) == normalise(wanted)
+        return equal_values(value, wanted)
+
+
+def compare_numbers(value, wanted, op: str) -> bool:
+    if isinstance(value, bool) or isinstance(wanted, bool):
+        return False
+    try:
+        a, b = float(value), float(wanted)
+    except (ValueError, TypeError):
+        return False
+    return {"lt": a < b, "lte": a <= b, "gt": a > b, "gte": a >= b}[op]
+
+
+def equal_values(value, wanted) -> bool:
+    if isinstance(value, list):
+        return any(normalise(v) == normalise(wanted) for v in value)
+    if isinstance(value, bool):
+        return isinstance(wanted, bool) and value == wanted
+    if isinstance(value, (int, float)) and isinstance(wanted, (int, float)):
+        return value == wanted
+    if isinstance(value, (int, float)) and isinstance(wanted, str):
+        try:
+            return value == float(wanted)
+        except ValueError:
+            return False
+    # Equality is whole-value equality; cotton never matches cotton blend.
+    return normalise(value) == normalise(wanted)

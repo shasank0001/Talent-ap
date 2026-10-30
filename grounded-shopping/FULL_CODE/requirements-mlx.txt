@@ -1,0 +1,3 @@
+# Optional local model server for Apple silicon (macOS). Install in its own Python 3.13 venv.
+mlx==0.32.4
+mlx-vlm==0.7.11

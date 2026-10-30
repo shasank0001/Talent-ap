@@ -1,155 +1,69 @@
-"""Validate/canonicalize LLM slots with explicit shopper phrases and catalogue vocabulary.
+"""Canonicalize a validated plan with catalogue-derived vocabulary and explicit shopper phrases.
 
-These guards do not consult answer keys. They repair common unit/category spellings,
-and prevent an availability *question* from hiding an out-of-stock variant.
+Each step preserves meaning: it may add a requirement the shopper explicitly typed, or fix a
+representation, but never replaces a validated operator or bound with a weaker one.
 """
 
 import re
 
 from .catalogue import Catalogue, normalise
+from .lexicon import term_pattern, unit_fields
 from .schema import Constraint, QueryPlan, Target
 
-CATEGORY_ALIASES = {
-    "Running Shoes": r"running shoes?",
-    "Walking Shoes": r"walking shoes?",
-    "Formal Shoes": r"formal shoes?",
-    "Kids School Shoes": r"school shoes?",
-    "Sneakers": r"sneakers?",
-    "Sandals": r"sandals?",
-    "Ethnic Footwear": r"kolhapuri|ethnic footwear",
-    "Flip-Flops & Slippers": r"chappal|slippers?|flip.flops?",
-    "T-Shirts": r"t.?shirts?",
-    "Shirts": r"(?<!t )(?<!t-)\bshirts?",
-    "Kurtas": r"kurtas?\b",
-    "Kurtis": r"kurtis?\b",
-    "Jeans": r"jeans",
-    "Track Pants": r"track pants?",
-    "Kids Wear": r"t.shirt and shorts|kids wear|\bset\b.*\b(?:bacch|saal)",
-    "Sarees": r"sarees?|sari\b",
-    "Jackets": r"jackets?",
-    "Hoodies & Sweatshirts": r"hoodie|sweatshirt",
-    "Yoga Mats": r"yoga mats?|\bmat\b",
-    "Air Fryers": r"air ?fryers?",
-    "Chargers": r"chargers?",
-    "Power Banks": r"power ?banks?",
-    "Computer Mouse": r"\bmouse\b",
-    "Keyboards": r"keyboards?",
-    "Bluetooth Speakers": r"speakers?",
-    "Wireless Earbuds": r"earbuds?|airdopes",
-    "Wired Earphones": r"earphones?",
-    "USB Cables": r"\bcables?\b",
-    "Mobile Stands": r"(?:mobile|phone) stands?",
-    "Face Wash": r"face ?wash",
-    "Hair Oil": r"hair oil",
-    "Body Lotion": r"body lotion",
-    "Sunscreen": r"sunscreen",
-    "Lip Balm": r"lip ?balm",
-    "Shampoo": r"shampoo",
-    "Deodorants & Perfumes": r"perfume|deodorant",
-    "Trimmers": r"tri[m]+ers?",
-    "Hair Dryers": r"hair ?dryers?",
-    "Hair Straighteners": r"straightener",
-    "Mixer Grinders": r"mixer|grinder",
-    "Pressure Cookers": r"(?:pressure )?cookers?",
-    "Induction Cooktops": r"induction (?:chulha|cooktop)",
-    "Electric Kettles": r"kettles?",
-    "Fans": r"\bfans?\b",
-    "Irons": r"steam iron|\biron\b",
-    "Toasters": r"toasters?",
-    "Hand Blenders": r"hand blenders?",
-    "Sandwich Makers": r"sandwich makers?",
-    "Room Heaters": r"room heaters?",
-    "Storage Containers": r"(?:storage|steel|glass) containers?|container set|dabba set",
-    "Lunch Boxes": r"lunch ?box",
-    "Dinner Sets": r"dinner sets?",
-    "Bedsheets": r"bed ?sheets?",
-    "Kadai & Woks": r"kadai|woks?",
-    "Tawa": r"\btawa\b",
-    "Frying Pans": r"frying pans?",
-    "Water Bottles": r"water bottles?",
-    "Shaker Bottles": r"shaker bottles?",
-    "Curtains": r"curtains?",
-    "Towels": r"towels?",
-    "Cushion Covers": r"cushion covers?",
-    "Backpacks": r"back ?packs?|laptop bag",
-    "Duffel Bags": r"duff[el]+ bags?|\bduff[el]+\b",
-    "Trolley Bags": r"trolley|cabin.*bag",
-    "Laptop Sleeves": r"laptop sleeves?",
-    "School Bags": r"school bags?",
-    "Handbags": r"handbags?|sling bags?",
-    "Wallets": r"wallets?",
-    "Cricket Bats": r"willow|cricket bats?",
-    "Footballs": r"footballs?",
-    "Badminton Rackets": r"rackets?",
-    "Gym Gloves": r"gloves?",
-    "Dumbbells": r"dumbbells?",
-    "Resistance Bands": r"resistance bands?",
-    "Skipping Ropes": r"skipping ropes?",
-    "Building Blocks": r"(?:building )?blocks?",
-    "Jigsaw Puzzles": r"jigsaw|puzzles?",
-    "Soft Toys": r"teddy|soft toys?|unicorn",
-    "Remote Control Cars": r"remote control car|rc car",
-    "Board Games": r"board games?",
-    "Art & Craft Kits": r"craft kits?",
-    "STEM Kits": r"stem kits?",
-    "Calculators": r"calculators?",
-    "Pens": r"\bpens?\b",
-    "Pencils": r"pencils?",
-    "Notebooks": r"notebooks?",
-    "Colours & Crayons": r"crayons?|pastels?",
-    "Files & Folders": r"folders?|files?",
-    "Geometry Boxes": r"geometry box",
-    "Desk Organisers": r"desk organis",
-    "Sticky Notes": r"sticky notes?",
+NUMERIC_FIELDS_WITHOUT_UNITS = {"price_inr", "mrp_inr", "pieces", "pack_of", "containers", "spf"}
+STOCK_QUESTION = r"stock me hai|in stock\??|available.*(?:hai|h kya)|available h\b|\bmilega\b"
+STOCK_REQUIREMENT = r"stock me ho|available ho|jo available|jo stock|only.*in stock"
+PRICE_QUESTION = r"\bprice\b|\brate\b|kitne (?:ka|ke|ki)|kitni ki|\bcost\b|\bkitna\b.*\bka\b"
+FOLLOW_UP_WORDS = r"\b(?:wali|wala|wale|inme|inmein|in me|among these|in these|andar)\b"
+YES_NO_QUESTION = r"\?\s*$|\b(?:hai|h|kya|is it|does it|do they)\b\W*$|^(?:is|does|do)\b"
+# Fields that tell variants of one product apart; naming one selects a variant.
+VARIANT_FIELDS = {
+    "colour",
+    "sizes",
+    "pack_of",
+    "pieces",
+    "containers",
+    "capacity_l",
+    "capacity_ml",
+    "volume_ml",
+    "material",
+    "gender",
 }
-
-FIELD_REQUESTS = [
-    (r"water ?proof|water resistant|paani me|baarish", "water_resistant"),
-    (r"dishwasher|dishwasher me", "dishwasher_safe"),
-    (r"induction.*(?:chale|compatible)|induction pe", "induction_compatible"),
-    (r"paraben", "paraben_free"),
-    (r"shoe compartment", "shoe_compartment"),
-    (r"kitni moti|thickness", "thickness_mm"),
-    (r"warranty.*(?:kitni|kitna|hai|pe)|kitni warranty", "warranty_months"),
-    (r"noise cancel|\banc\b", "noise_cancellation"),
-    (r"\bdho\b|dhul|washing|washable", "care"),
-    (r"full charge.*(?:time|kitna)|charge hone", "charging_time_hours"),
-    (r"made in|country of (?:origin|manufacture)", "country_of_origin"),
-    (r"discount", "discount_inr"),
-]
+COSMETIC_CATEGORIES = {"Face Wash", "Hair Oil", "Sunscreen", "Body Lotion", "Shampoo"}
 
 
-def category_hints(text: str) -> list[str]:
-    low = text.lower()
-    hints = [name for name, pattern in CATEGORY_ALIASES.items() if re.search(pattern, low)]
-    for preferred, other in [
-        ("T-Shirts", "Shirts"),
-        ("Kids Wear", "T-Shirts"),
-        ("Ethnic Footwear", "Flip-Flops & Slippers"),
-    ]:
-        if preferred in hints and other in hints:
-            hints.remove(other)
-    return hints
+def category_hints(text: str, cat: Catalogue) -> list[str]:
+    return cat.lexicon.category_hints(text)
 
 
-def canonicalize(
-    plan: QueryPlan, text: str, cat: Catalogue, prior: QueryPlan | None
-) -> tuple[QueryPlan, list[str]]:
-    """Repair only deterministic vocabulary/phrase mappings; retain unresolved names."""
-    plan = plan.model_copy(deep=True)
-    repairs = []
-    low = text.lower()
-    compact = normalise(text)
-    if plan.route == "policy":
-        return plan, repairs
-    hints = category_hints(text)
-    # T-shirt contains 'shirt'; prefer its explicitly named subcategory.
-    if "T-Shirts" in hints and "Shirts" in hints:
-        hints.remove("Shirts")
-    if "Kids Wear" in hints and "T-Shirts" in hints:
-        hints.remove("T-Shirts")
-    if "Ethnic Footwear" in hints and "Flip-Flops & Slippers" in hints:
-        hints.remove("Flip-Flops & Slippers")
+def set_constraint(plan: QueryPlan, field: str, value, evidence: str, op: str = "eq") -> None:
+    """Add a requirement; an existing validated bound on the same field and value is kept."""
+    for existing in plan.constraints:
+        if existing.field == field and existing.value == value and op == "eq":
+            return
+    plan.constraints = [c for c in plan.constraints if c.field != field]
+    plan.constraints.append(Constraint(field=field, op=op, value=value, evidence=evidence))
+
+
+def operator_near(text: str, start: int, end: int, cat: Catalogue) -> str:
+    """Comparison words within a short window around a number decide its operator."""
+    window = text[max(0, start - 25) : end + 25]
+    if re.search(term_pattern(cat.lexicon.terms("minimum_terms")), window):
+        return "gte"
+    if re.search(term_pattern(cat.lexicon.terms("below_terms")), window):
+        return "lt"
+    if re.search(term_pattern(cat.lexicon.terms("maximum_terms")), window):
+        return "lte"
+    return "eq"
+
+
+def negated(text: str, start: int, end: int, cat: Catalogue) -> bool:
+    window = text[max(0, start - 12) : end + 14]
+    return bool(re.search(term_pattern(cat.lexicon.terms("negation_terms")), window))
+
+
+def apply_category(plan: QueryPlan, text: str, cat: Catalogue, repairs: list[str]) -> list[str]:
+    hints = category_hints(text, cat)
     if len(hints) == 1:
         if plan.sub_category != hints[0]:
             repairs.append("category_from_explicit_product_type")
@@ -158,241 +72,249 @@ def canonicalize(
         resolved = cat.resolve(plan.sub_category, cat.sub_categories, 90)
         if len(resolved) == 1:
             plan.sub_category = resolved[0]
-    effective_category = plan.sub_category or (
-        prior.sub_category if prior and plan.follow_up else ""
-    )
-    if (
-        prior
-        and len(text.split()) <= 5
-        and not hints
-        and not re.search(r"\b(?:iphone|laptop|phone|tv|return|refund|cancel)\b", low)
-    ):
-        if re.search(r"\b(?:wali|wala|wale|inme|inmein|andar)\b", low):
-            plan.follow_up = True
-            effective_category = plan.sub_category or prior.sub_category
-    # An explicit supported product noun overrides a contradictory boolean slot.
+    return hints
+
+
+def apply_support(plan: QueryPlan, text: str, cat: Catalogue, hints: list[str], repairs) -> None:
+    """A named supported product type wins; a named unsold class refuses."""
     if hints or plan.sub_category in cat.sub_categories:
         if plan.unsupported_product:
             repairs.append("supported_category_overrides_unsupported_flag")
         plan.unsupported_product = False
-    if re.search(
-        r"\b(?:iphone|smartphone|television|fridge|treadmill|medicine|paracetamol|crocin|noodles|atta|chawal|protein|jewellery|payal|gold chain|bike|cycle)\b",
-        low,
-    ):
+    if not hints and cat.lexicon.not_sold_class(text):
         plan.unsupported_product = True
-    if re.search(r"\blaptop\b", low) and not re.search(
-        r"bag|backpack|sleeve|aayega|aana|inch", low
-    ):
-        plan.unsupported_product = True
+        repairs.append("store_does_not_sell_named_class")
+
+
+def apply_identities(plan: QueryPlan, text: str, cat: Catalogue, repairs: list[str]) -> None:
+    compact = normalise(text)
     for key in ("brand", "product_line"):
         if getattr(plan, key).lower() in {"any", "all", "none", "unknown", "not specified"}:
             setattr(plan, key, "")
-    raw_brands = [b for b in cat.brands if normalise(b) in compact]
-    if len(raw_brands) == 1 and plan.intent != "compare":
-        plan.brand = raw_brands[0]
-    # The LLM may omit a split fictional line; exact compact spans can recover it.
+    if plan.intent == "compare":
+        return
+    brands = [b for b in cat.brands if normalise(b) in compact]
+    if len(brands) == 1:
+        plan.brand = brands[0]
+    # The model may omit a split fictional line; an exact compact span can recover it.
     lines = [line for line in cat.lines if len(normalise(line)) >= 5 and normalise(line) in compact]
-    if lines and plan.intent != "compare":
-        longest = max(map(lambda s: len(normalise(s)), lines))
+    if lines:
+        longest = max(len(normalise(s)) for s in lines)
         lines = [s for s in lines if len(normalise(s)) == longest]
         if len(lines) == 1:
             plan.product_line = lines[0]
-    if plan.brand and plan.product_line and normalise(plan.brand) == normalise(plan.product_line):
-        if not cat.resolve(plan.brand, cat.brands, 90) and cat.resolve(
-            plan.product_line, cat.lines, 99
-        ):
-            plan.brand = ""
-            repairs.append("known_product_line_is_not_a_brand")
-    if re.search(r"sabse\s+(?:sast|kam)|cheapest|lowest", low):
+    same_name = plan.brand and normalise(plan.brand) == normalise(plan.product_line)
+    if (
+        same_name
+        and not cat.resolve(plan.brand, cat.brands, 90)
+        and cat.resolve(plan.product_line, cat.lines, 99)
+    ):
+        plan.brand = ""
+        repairs.append("known_product_line_is_not_a_brand")
+
+
+def apply_intent(plan: QueryPlan, low: str) -> None:
+    if re.search(r"sabse\s+(?:sast|kam)|cheapest|lowest|sasta|sasti", low) and not re.search(
+        r"\bvs\b|\bya\b|\bor\b", low
+    ):
         plan.intent = "cheapest"
-    elif re.search(r"sabse\s+(?:meheng|mehng)|most expensive|costliest", low):
+    elif re.search(r"sabse\s+(?:meheng|mehng)|most expensive|costliest|highest price", low):
         plan.intent = "most_expensive"
-    elif re.search(r"\bvs\b|which is cheaper|kaunsa sasta|kaunsa sasti", low) and (
-        " ya " in low or " vs " in low
+    elif re.search(r"\bvs\b|which is cheaper|kaunsa sast|konsa sast", low) and re.search(
+        r"\bya\b|\bvs\b|\bor\b", low
     ):
         plan.intent = "compare"
-    elif re.search(r"dikha|chahiye|\bshow\b|options", low) and not re.search(
-        r"price|kitne|rate|kitni ki", low
-    ):
+    elif re.search(r"dikha|chahiye|\bshow\b|options", low) and not re.search(PRICE_QUESTION, low):
         plan.intent = "browse"
 
-    def set_constraint(field: str, value, evidence: str, op: str = "eq"):
-        plan.constraints = [c for c in plan.constraints if c.field != field]
-        plan.constraints.append(Constraint(field=field, op=op, value=value, evidence=evidence))
 
+def relocate_fields(plan: QueryPlan, category: str, cat: Catalogue) -> None:
+    """Map near-miss field names to the field the category actually defines."""
+    keys = cat.fields_by_category.get(category, set())
     for c in plan.constraints:
-        if c.field == "pack_of" and effective_category:
-            category_keys = cat.fields_by_category.get(effective_category, set())
-            if "pack_of" not in category_keys and "pieces" in category_keys:
-                c.field = "pieces"
-        if c.field in {"size", "sizes"} and effective_category == "Bedsheets":
+        if c.field == "pack_of" and category and "pack_of" not in keys and "pieces" in keys:
+            c.field = "pieces"
+        if c.field in {"size", "sizes"} and "bed_size" in keys:
             c.field = "bed_size"
         if c.field == "waterproof":
             c.field = "water_resistant"
-        if c.field == "capacity_ml" and effective_category in {
-            "Face Wash",
-            "Hair Oil",
-            "Sunscreen",
-            "Body Lotion",
-            "Shampoo",
-            "Deodorants & Perfumes",
-        }:
+        if c.field == "capacity_ml" and category in COSMETIC_CATEGORIES:
             c.field = "volume_ml"
+
+
+def drop_unevidenced_numbers(plan: QueryPlan, low: str, cat: Catalogue, repairs) -> None:
+    numeric = {
+        f for f, kinds in cat.field_types.items() if kinds == {"number"}
+    } | NUMERIC_FIELDS_WITHOUT_UNITS
     retained = []
-    numeric_fields = {
-        "price_inr",
-        "mrp_inr",
-        "capacity_l",
-        "capacity_ml",
-        "volume_ml",
-        "capacity_mah",
-        "output_w",
-        "wattage_w",
-        "thickness_mm",
-        "diameter_cm",
-        "pieces",
-        "pack_of",
-        "containers",
-        "spf",
-        "fits_laptop_upto_in",
-    }
     for c in plan.constraints:
-        if c.field in {"brand", "product_line"}:
-            if not getattr(plan, c.field):
-                setattr(plan, c.field, str(c.value))
-            continue
-        if c.field in numeric_fields:
-            # A price question supplies no numeric budget. Reject model-invented limits.
-            evidence_numbers = re.findall(r"\d+(?:\.\d+)?", c.evidence)
-            if not evidence_numbers or not any(n in low for n in evidence_numbers):
+        if c.field in numeric and c.op not in {"ne", "not_in"}:
+            numbers = re.findall(r"\d+(?:\.\d+)?", c.evidence)
+            if not numbers or not any(n in low for n in numbers):
                 repairs.append(f"removed_unevidenced_numeric_filter:{c.field}")
-                continue
-        if c.field == "colour":
-            ingredient_values = {
-                normalise(r["attributes"].get("key_ingredient", "")) for r in cat.rows
-            }
-            if normalise(c.value) in ingredient_values and normalise(c.value):
-                c.field = "key_ingredient"
-            elif (
-                plan.product_line
-                and normalise(c.evidence)
-                and normalise(c.evidence) in normalise(plan.product_line)
-            ):
-                repairs.append("removed_product_line_misread_as_colour")
                 continue
         retained.append(c)
     plan.constraints = retained
-    colours = sorted({r["attributes"]["colour"] for r in cat.rows if "colour" in r["attributes"]})
-    named_colours = [c for c in colours if re.search(r"\b" + re.escape(c) + r"\b", low)]
-    if plan.intent != "compare":
-        if len(named_colours) == 1:
-            set_constraint("colour", named_colours[0], named_colours[0])
-    elif len(named_colours) >= 2 and not plan.targets:
+
+
+def identity_spans(plan: QueryPlan, low: str) -> list[tuple[int, int]]:
+    spans = []
+    for name in (plan.brand, plan.product_line):
+        if name:
+            found = re.search(re.escape(name.lower()), low)
+            if found:
+                spans.append(found.span())
+    return spans
+
+
+def apply_catalogue_values(plan: QueryPlan, low: str, category: str, cat: Catalogue) -> None:
+    """Typed catalogue values for this category (colour, material, type...) become filters."""
+    specs = cat.value_index.get(category, {})
+    taken = identity_spans(plan, low)
+    found: dict[str, list[tuple[str, re.Match]]] = {}
+    for value, (fields, original) in sorted(specs.items(), key=lambda item: -len(item[0])):
+        if len(fields) != 1 or field_is_identity_only(fields[0]):
+            continue
+        for match in re.finditer(r"(?<![\w-])" + re.escape(value) + r"(?![\w-])", low):
+            if any(s <= match.start() < e for s, e in taken):
+                continue
+            taken.append(match.span())
+            found.setdefault(fields[0], []).append((original, match))
+    asks_about_named_item = (
+        plan.intent == "lookup"
+        and bool(plan.brand or plan.product_line)
+        and bool(re.search(YES_NO_QUESTION, low.strip()))
+    )
+    for field, matches in found.items():
+        if field == "colour" and plan.intent == "compare":
+            continue
+        if asks_about_named_item and field not in VARIANT_FIELDS:
+            # "Is <named item> bluetooth?" asks for its connectivity; it does not filter.
+            plan.constraints = [c for c in plan.constraints if c.field != field]
+            plan.requested_fields = list(dict.fromkeys([*plan.requested_fields, field]))
+            continue
+        values = list(dict.fromkeys(v for v, _ in matches))
+        negative = [negated(low, m.start(), m.end(), cat) for _, m in matches]
+        if len(values) > 1:
+            if all(negative) or not any(negative):
+                op = "not_in" if all(negative) else "in"
+                set_constraint(plan, field, values, " ".join(values), op)
+            continue
+        set_constraint(plan, field, values[0], values[0], "ne" if negative[0] else "eq")
+
+
+def field_is_identity_only(field: str) -> bool:
+    """Stock words are handled as questions/requirements, not as catalogue values."""
+    return field == "stock_status"
+
+
+def apply_compare_colours(plan: QueryPlan, low: str, cat: Catalogue) -> None:
+    if plan.intent != "compare" or plan.targets:
+        return
+    colours = [c for c in cat.colours if re.search(r"\b" + re.escape(c) + r"\b", low)]
+    if len(colours) >= 2:
         plan.constraints = [c for c in plan.constraints if c.field != "colour"]
         plan.targets = [
-            Target(constraints=[Constraint(field="colour", value=c, evidence=c)])
-            for c in named_colours
+            Target(constraints=[Constraint(field="colour", value=c, evidence=c)]) for c in colours
         ]
-    for value, pattern in [
-        ("cotton blend", r"cotton blend"),
-        ("cotton", r"\bcotton\b(?! blend)"),
-        ("linen", r"\blinen\b"),
-        ("TPE", r"\btpe\b"),
-        ("glass", r"\bglass\b"),
-        ("stainless steel", r"\bsteel\b"),
-    ]:
-        m = re.search(pattern, low)
-        if m:
-            set_constraint("material", value, m[0])
-    if effective_category == "Bedsheets":
-        for bed_size in ("king", "double", "single"):
-            if re.search(r"\b" + bed_size + r"\b", low):
-                set_constraint("bed_size", bed_size, bed_size)
-    if re.search(r"\b(?:mens?|men's|gents)\b", low):
-        set_constraint("gender", "men", "men")
-    elif re.search(r"\b(?:womens?|women's|ladies)\b", low):
-        set_constraint("gender", "women", "women")
-    unit_fields = {
-        r"(\d+(?:\.\d+)?)\s*(?:litres?|liters?|ltr|litre|l)\b": "capacity_l",
-        r"(\d+(?:\.\d+)?)\s*mah\b": "capacity_mah",
-        r"(\d+(?:\.\d+)?)\s*mm\b": "thickness_mm" if effective_category == "Yoga Mats" else "",
-        r"(\d+(?:\.\d+)?)\s*(?:watt|watts|w)\b": "output_w"
-        if effective_category in {"Chargers", "Bluetooth Speakers", "Power Banks"}
-        else "wattage_w",
-        r"(\d+(?:\.\d+)?)\s*(?:pieces?|pcs)\b": "pieces",
-        r"(\d+(?:\.\d+)?)\s*ml\b": "volume_ml"
-        if effective_category
-        in {"Face Wash", "Hair Oil", "Sunscreen", "Body Lotion", "Shampoo", "Deodorants & Perfumes"}
-        else "capacity_ml",
-    }
-    for pattern, field in unit_fields.items():
-        found = re.search(pattern, low)
-        if found and field:
-            set_constraint(field, float(found[1]), found[0])
-    budget = re.search(
-        r"(?:under|below|up to)\s*(?:rs\.?|₹)?\s*(\d+(?:\.\d+)?)(k)?\b|\b(\d+(?:\.\d+)?)(k)?\s*(?:ke andar|se kam|tak|ke niche)",
+
+
+def apply_gender(plan: QueryPlan, low: str, category: str, cat: Catalogue) -> None:
+    if "gender" not in cat.fields_by_category.get(category, set()):
+        return
+    gender = cat.lexicon.gender(low)
+    if gender:
+        set_constraint(plan, "gender", gender, gender)
+
+
+def apply_units(plan: QueryPlan, low: str, category: str, cat: Catalogue) -> None:
+    keys = cat.fields_by_category.get(category, set())
+    for unit_regex, fields in unit_fields(keys).items():
+        if len(fields) != 1:
+            continue
+        found = re.search(r"(\d+(?:\.\d+)?)\s*(?:" + unit_regex + r")\b", low)
+        if found:
+            op = operator_near(low, found.start(), found.end(), cat)
+            set_constraint(plan, fields[0], float(found[1]), found[0], op)
+
+
+def apply_budget(plan: QueryPlan, low: str, cat: Catalogue) -> re.Match | None:
+    """Unitless amounts beside budget words are a price bound; the words set its operator."""
+    words = term_pattern(
+        cat.lexicon.terms("below_terms") + cat.lexicon.terms("maximum_terms") + ["rs", "₹"]
+    )
+    for found in re.finditer(
+        r"(?:rs\.?|₹)?\s*(\d+(?:[.,]\d+)?)\s*(k)?\b(?!\s*(?:mm|cm|ml|mah|l|w|kg|g|inch|watt|litre|liter|gb|pack|piece|pcs|saal|year|month|din|day))",
         low,
-    )
-    if budget:
-        amount = float(budget[1] or budget[3]) * (1000 if budget[2] or budget[4] else 1)
-        set_constraint(
-            "price_inr",
-            amount,
-            budget[0],
-            "lte" if "up to" in budget[0] or "tak" in budget[0] else "lt",
-        )
-    if effective_category == "Pens":
-        m = re.search(r"\b(fountain|gel|ballpoint)\b", low)
-        if m:
-            set_constraint("pen_type", m[1], m[0])
-    if effective_category == "Calculators" and "scientific" in low:
-        set_constraint("calculator_type", "scientific", "scientific")
-    pack = re.search(r"(\d+)\s*(?:wala\s+)?pack|pack\s*(?:of\s*)?(\d+)", low)
-    if pack:
-        set_constraint("pack_of", float(pack[1] or pack[2]), pack[0])
-    stock_question = re.search(
-        r"stock me hai|in stock\??|available.*(?:hai|h kya)|available h|abhi milega", low
-    )
-    stock_requirement = re.search(r"stock me ho|available ho|jo available|jo stock", low)
-    if stock_question and not stock_requirement:
-        plan.constraints = [c for c in plan.constraints if c.field != "stock_status"]
-        plan.requested_fields = list(
-            dict.fromkeys([f for f in plan.requested_fields if f != "price_inr"] + ["stock_status"])
-        )
-        if re.search(r"price|kitne|rate|kitni ki", low):
-            plan.requested_fields.insert(0, "price_inr")
-    elif stock_requirement:
-        set_constraint("stock_status", "available", stock_requirement[0])
-    category_keys = cat.fields_by_category.get(effective_category, set())
-    requested = [
-        field
-        for pattern, field in FIELD_REQUESTS
-        if re.search(pattern, low)
-        and (field != "care" or "care" in category_keys)
-        and (field != "care" or "dishwasher" not in low)
-    ]
-    if effective_category == "Computer Mouse" and re.search(r"bluetooth.*hai", low):
-        requested.append("connectivity")
-        plan.constraints = [c for c in plan.constraints if c.field != "connectivity"]
-    if effective_category == "Trimmers" and re.search(r"ek charge|kitna chalega|runtime", low):
-        requested.append("runtime_min")
-    if effective_category in {"Wireless Earbuds", "Bluetooth Speakers"} and re.search(
-        r"battery backup|battery life", low
     ):
-        requested.append("battery_life_hours")
+        window = low[max(0, found.start() - 25) : found.end() + 25]
+        if not re.search(words, window):
+            continue
+        amount = float(found[1].replace(",", "")) * (1000 if found[2] else 1)
+        if amount < 50:
+            continue
+        op = operator_near(low, found.start(), found.end(), cat)
+        set_constraint(plan, "price_inr", amount, found[0].strip(), "lte" if op == "eq" else op)
+        return found
+    return None
+
+
+def apply_requested_stock(plan: QueryPlan, low: str) -> None:
+    question = re.search(STOCK_QUESTION, low)
+    requirement = re.search(STOCK_REQUIREMENT, low)
+    if question and not requirement:
+        plan.constraints = [c for c in plan.constraints if c.field != "stock_status"]
+        fields = [f for f in plan.requested_fields if f != "price_inr"] + ["stock_status"]
+        plan.requested_fields = list(dict.fromkeys(fields))
+        if re.search(PRICE_QUESTION, low):
+            plan.requested_fields.insert(0, "price_inr")
+    elif requirement:
+        set_constraint(plan, "stock_status", "available", requirement[0])
+
+
+def apply_requested_fields(plan: QueryPlan, low: str, category: str, cat: Catalogue) -> list[str]:
+    keys = cat.fields_by_category.get(category, set())
+    requested = cat.lexicon.requested_fields(low, keys)
+    if "care" in requested and "dishwasher_safe" in requested:
+        requested.remove("care")
     if requested and plan.intent == "lookup":
-        plan.requested_fields = list(
-            dict.fromkeys(
-                requested + (["price_inr"] if re.search(r"price|kitne ke|kitni ki", low) else [])
-            )
-        )
+        price = ["price_inr"] if re.search(PRICE_QUESTION, low) else []
+        plan.requested_fields = list(dict.fromkeys(requested + price))
         plan.constraints = [c for c in plan.constraints if c.field not in requested]
     if plan.intent in {"browse", "cheapest", "most_expensive", "compare"} and not requested:
         plan.requested_fields = ["price_inr"]
-    price_question = bool(re.search(r"\bprice\b|\brate\b|kitne (?:ka|ke)|kitni ki|\bcost\b", low))
-    if price_question and plan.route != "policy":
-        plan.requested_fields = list(dict.fromkeys(["price_inr"] + plan.requested_fields))
-    if budget and not price_question and not plan.product_line and not requested:
+    if re.search(PRICE_QUESTION, low) and plan.route != "policy":
+        plan.requested_fields = list(dict.fromkeys(["price_inr", *plan.requested_fields]))
+    return requested
+
+
+def canonicalize(
+    plan: QueryPlan, text: str, cat: Catalogue, prior: QueryPlan | None
+) -> tuple[QueryPlan, list[str]]:
+    """Apply deterministic, catalogue-derived phrase mappings; retain unresolved names."""
+    plan = plan.model_copy(deep=True)
+    repairs: list[str] = []
+    if plan.route == "policy":
+        return plan, repairs
+    low = text.lower()
+    hints = apply_category(plan, text, cat, repairs)
+    category = plan.sub_category or (prior.sub_category if prior and plan.follow_up else "")
+    if prior and len(text.split()) <= 5 and not hints and re.search(FOLLOW_UP_WORDS, low):
+        plan.follow_up = True
+        category = plan.sub_category or prior.sub_category
+    apply_support(plan, text, cat, hints, repairs)
+    apply_identities(plan, text, cat, repairs)
+    apply_intent(plan, low)
+    relocate_fields(plan, category, cat)
+    drop_unevidenced_numbers(plan, low, cat, repairs)
+    apply_catalogue_values(plan, low, category, cat)
+    apply_compare_colours(plan, low, cat)
+    apply_gender(plan, low, category, cat)
+    apply_units(plan, low, category, cat)
+    budget = apply_budget(plan, low, cat)
+    apply_requested_stock(plan, low)
+    requested = apply_requested_fields(plan, low, category, cat)
+    if budget and not re.search(PRICE_QUESTION, low) and not plan.product_line and not requested:
         plan.intent = "browse"
         plan.requested_fields = ["price_inr"]
     if not plan.sub_category and not plan.brand and not plan.product_line and not plan.follow_up:

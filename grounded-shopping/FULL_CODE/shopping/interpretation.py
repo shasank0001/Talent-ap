@@ -1,26 +1,36 @@
 """Interpret current-turn edits, validate their evidence, and repair once if needed."""
 
 import re
-import unicodedata
 
-from rapidfuzz import fuzz
-
-from .catalogue import Catalogue, name_spelling, normalise
-from .context import VALUE_ALIASES, ContextBuilder
-from .normalization import CATEGORY_ALIASES, canonicalize
+from .catalogue import Catalogue, normalise
+from .context import ContextBuilder
+from .lexicon import term_pattern
+from .normalization import canonicalize
 from .prompts import PARSER_SYSTEM
-from .schema import Conversation, Extraction, QueryPlan, Target
+from .schema import Conversation, Extraction, QueryPlan
+from .validation import ExtractionValidator, source_present
 
 
 class InterpretationError(ValueError):
     """An uncertain interpretation is different from verified catalogue absence."""
 
 
-def source_present(evidence: str, text: str) -> bool:
-    def fold(s):
-        return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", s).casefold()).strip()
+__all__ = ["InterpretationError", "Interpreter", "source_present"]
 
-    return bool(evidence.strip()) and fold(evidence) in fold(text)
+
+REPAIR_INSTRUCTION = (
+    "Correct the interpretation using only current-question evidence. Do not relax a real "
+    "requirement to find products. Copy no old slots; the app retains validated state."
+)
+PRODUCT_QUESTION = (
+    r"\bprice\b|\brate\b|kitne (?:ka|ke|ki)|kitni ki|\bcost\b|stock|available|dikha|\bshow\b"
+    r"|options|chahiye|\bvs\b|cheapest|sast[ai]|\d+\s*(?:k\b|rs|₹|ke andar|tak|se kam)|under \d"
+)
+MODIFIER_WORDS = (
+    r"\b(?:only|just|make|it|actually|instead|change|to|the|one|ones|please|under|below|up"
+    r"|without|remove|budget|limit|no|me|hai|h|ka|ki|ke|andar|se|kam|tak|colour|color"
+    r"|wali|wala|wale|ho|available)\b"
+)
 
 
 class Interpreter:
@@ -28,6 +38,37 @@ class Interpreter:
         self.catalogue = catalogue
         self.context = ContextBuilder(catalogue)
         self.model = model
+        self.policy_pattern = term_pattern(catalogue.lexicon.terms("policy_terms"))
+
+    def type_matches_category(self, product_type: str, category: str) -> bool:
+        """The model's own product description uses the chosen category's vocabulary."""
+        pattern = self.catalogue.lexicon.category_patterns.get(category)
+        return bool(pattern and product_type and pattern.search(product_type.lower()))
+
+    def product_question(self, question: str, context: dict) -> bool:
+        """A named product plus a price, stock, browsing, budget, comparison or feature ask."""
+        if not self.product_anchored(question, context):
+            return False
+        low = question.lower()
+        if re.search(PRODUCT_QUESTION, low):
+            return True
+        fields = set()
+        for category in context["explicit_categories"] or context["allowed_categories"][:4]:
+            fields |= self.catalogue.fields_by_category.get(category, set())
+        features = set(self.catalogue.lexicon.requested_fields(low, fields))
+        # Warranty duration is a product fact, but "warranty claim" wording is policy.
+        return bool(features - {"warranty_months"})
+
+    def product_anchored(self, question: str, context: dict) -> bool:
+        """The shopper named a product type, a known line, or a distinctive catalogue value."""
+        return bool(
+            context["explicit_categories"]
+            or context["weak_categories"]
+            or any(
+                self.context.mentioned(v["product_line"], question)
+                for v in context["identity_candidates"]
+            )
+        )
 
     def extract(self, question: str, state: Conversation, trace: dict) -> QueryPlan:
         ranking = (
@@ -91,28 +132,17 @@ class Interpreter:
                 intent=ranking,
                 requested_fields=["price_inr"],
             )
-        policy_phrase = re.search(
-            r"\b(?:returns?|refund|exchange|cancel|delivery|shipping|dispatch|deliver|cod|coupons?|gst|restocking|loyalty|coins|emi|support|tracking|pre[ -]?order)\b|gift[ -]?wrap|price match|warranty.*claim|claim.*warranty|store.*(?:kahan|where)",
-            question,
-            re.I,
-        )
-        policy_phrase = policy_phrase or re.search(r"paise.*wapas|wapas.*paise", question, re.I)
-        mixed = (
-            policy_phrase
-            and bool(re.search(r"\b(?:and|aur)\b", question, re.I))
-            and bool(re.search(r"price|kitne|kitni ki|stock", question, re.I))
-            and bool(self.context.build(question, state)["explicit_categories"])
-        )
-        if policy_phrase and not mixed:
+        policy_phrase = re.search(self.policy_pattern, question.lower())
+        context = self.context.build(question, state)
+        if policy_phrase and not self.product_question(question, context):
             trace.update(
                 parser_skipped_for_policy=True,
                 extracted={"route": "policy", "evidence": policy_phrase[0]},
                 interpretation_attempts=[
-                    {"status": "valid", "router": "explicit_store_policy_phrase"}
+                    {"status": "valid", "router": "store_policy_phrase_without_product"}
                 ],
             )
             return QueryPlan(route="policy", requested_fields=[], operation="new_search")
-        context = self.context.build(question, state)
         schema = self.context.schema(context)
         pending = [
             {
@@ -134,13 +164,6 @@ class Interpreter:
         trace["interpretation_attempts"] = []
         for attempt in range(2):
             extraction = self.model.structured(PARSER_SYSTEM, payload, schema)
-            if mixed:
-                extraction.route = "both"
-            elif (
-                re.search(r"\bvs\b|kaunsa sasta|which is cheaper", question, re.I)
-                and not policy_phrase
-            ):
-                extraction.route = "product"
             trace["extracted"] = extraction.model_dump()
             try:
                 plan, notes = self.validate(extraction, question, state, context)
@@ -156,343 +179,64 @@ class Interpreter:
                     **payload,
                     "validation_errors": str(error),
                     "rejected_extraction": extraction.model_dump(),
-                    "repair_instruction": "Correct the interpretation using only current-question evidence. Do not relax a real requirement to find products. Copy no old slots; the app retains validated state.",
+                    "repair_instruction": REPAIR_INSTRUCTION,
                 }
         raise AssertionError("Unreachable bounded repair loop")
 
     def validate(
         self, extraction: Extraction, question: str, state: Conversation, context: dict
     ) -> tuple[QueryPlan, list[str]]:
-        errors, notes = [], []
         if extraction.route == "policy":
-            return QueryPlan(
-                route="policy", requested_fields=[], operation=extraction.operation
-            ), []
-        operation = extraction.operation
-        explicit = context["explicit_categories"]
-        if state.plan:
-            if len(explicit) == 1 and explicit[0] != state.plan.sub_category:
-                operation = "new_search"
-            elif (
-                re.search(
-                    r"\b(?:inme|inmein|in these|among these|those|these|wali|wala|wale)\b",
-                    question,
-                    re.I,
-                )
-                and not explicit
-            ):
-                operation = "resolve_variant" if state.pending_ids else "refine_search"
-                notes.append("elliptical_reply_retains_active_search")
-        else:
-            operation = "new_search"
-        if operation == "resolve_variant" and not state.pending_ids:
-            operation = "refine_search" if state.plan else "new_search"
-        category = explicit[0] if len(explicit) == 1 else extraction.sub_category
-        if not category and operation != "new_search" and state.plan:
-            category = state.plan.sub_category
-        if not category and len(context["allowed_categories"]) == 1:
-            category = context["allowed_categories"][0]
-        specs = {**context["fields"], **self.context.specs.get(category, {})}
-        if (
-            state.plan
-            and not explicit
-            and self.modifier_only(
-                question,
-                state.plan.sub_category,
-                {**context["fields"], **self.context.specs.get(state.plan.sub_category, {})},
-            )
-        ):
-            operation = "resolve_variant" if state.pending_ids else "refine_search"
-            category = state.plan.sub_category
-            notes.append("field_only_turn_retains_active_search")
-
-        def identity(mention, field):
-            if not mention.text:
-                return ""
-            if not source_present(mention.evidence, question):
-                if state.plan and normalise(mention.text) == normalise(getattr(state.plan, field)):
-                    notes.append(f"ignored_repeated_old_identity:{field}")
-                    return ""
-                errors.append(f"{field} needs a verbatim current-question evidence phrase")
-                return ""
-            if normalise(mention.text) not in normalise(mention.evidence):
-                words = re.findall(r"[\w]+", mention.evidence)
-                spans = [
-                    " ".join(words[i : i + n])
-                    for n in range(1, 4)
-                    for i in range(len(words) - n + 1)
-                ]
-                closest = max(
-                    spans,
-                    key=lambda s: fuzz.ratio(normalise(s), normalise(mention.text)),
-                    default="",
-                )
-                if fuzz.ratio(normalise(closest), normalise(mention.text)) >= 85 or (
-                    field == "brand" and name_spelling(closest) == name_spelling(mention.text)
-                ):
-                    notes.append(f"preserved_source_spelling:{field}")
-                    return closest
-                errors.append(
-                    f"{field} must preserve the shopper's spelling, not substitute {mention.text!r} for {mention.evidence!r}"
-                )
-            if self.description_only(mention.text, category, specs):
-                if re.search(r"\bbrand\b|model name", mention.evidence, re.I):
-                    errors.append(
-                        f"The explicitly named {field} is ambiguous with a product descriptor"
-                    )
-                else:
-                    notes.append(f"description_is_not_an_identity:{field}")
-                    return ""
-            return mention.text
-
-        brand = identity(extraction.brand, "brand")
-        line = identity(extraction.product_line, "product_line")
-
-        def constraint(c):
-            c = c.model_copy(deep=True)
-            if c.op == "in" and not isinstance(c.value, list):
-                c.op = "contains" if specs.get(c.field, {}).get("type") == "list" else "eq"
-                notes.append(f"canonicalized_single_member_operator:{c.field}")
-            # Explicit unitless budget phrases determine their field and full number,
-            # even if the model copies an earlier measurement into that slot.
-            budget = re.search(
-                r"(?:under|below|up to)\s*(?:rs\.?|₹)?\s*(\d+(?:\.\d+)?)(k)?\b|\b(\d+(?:\.\d+)?)(k)?\s*(?:ke andar|se kam|tak|ke niche)",
-                c.evidence,
-                re.I,
-            )
-            measurement_unit = re.search(
-                r"\b(?:mm|cm|ml|mah|litres?|liters?|watt|watts|kg|inch|inches|thickness|capacity|weight)\b",
-                c.evidence,
-                re.I,
-            )
-            if budget and not measurement_unit and source_present(c.evidence, question):
-                c.field = "price_inr"
-                c.value = float(budget[1] or budget[3]) * (1000 if budget[2] or budget[4] else 1)
-                c.op = "lte" if re.search(r"up to|\btak\b", budget[0], re.I) else "lt"
-                notes.append("budget_field_and_value_derived_from_source")
-            if (
-                operation != "new_search"
-                and state.plan
-                and any(
-                    c.field == p.field and c.value == p.value and c.op == p.op
-                    for p in state.plan.constraints
-                )
-            ):
-                notes.append(f"ignored_unchanged_stored_constraint:{c.field}")
-                return None
-            if not source_present(c.evidence, question):
-                old = state.plan.constraints if state.plan else []
-                if any(c.field == p.field and c.value == p.value and c.op == p.op for p in old):
-                    notes.append(f"ignored_repeated_old_constraint:{c.field}")
-                    return None
-                errors.append(f"Filter {c.field}={c.value!r} has no current-question evidence")
-                return None
-            if c.field == "unknown":
-                c.field = "unlisted_requirement:" + c.evidence
-                return c
-            spec = specs.get(c.field)
-            if spec is None or spec.get("requested_only"):
-                errors.append(
-                    f"{c.field} is not a filter for {category}; select an applicable field or unknown"
-                )
-                return None
-            if (
-                (spec["type"] == "boolean" or c.field == "stock_status")
-                and extraction.intent == "lookup"
-                and any(item.field == c.field for item in extraction.requested_fields)
-            ) and not re.search(
-                r"jo stock|stock me ho|available ho|only.*in stock", question, re.I
-            ):
-                notes.append(f"requested_feature_is_not_a_filter:{c.field}")
-                return None
-            if spec["type"] == "boolean":
-                if isinstance(c.value, str) and c.value.lower() in {"true", "false"}:
-                    c.value = c.value.lower() == "true"
-                if not isinstance(c.value, bool):
-                    # IPX7 is a rating value, not a boolean resistance claim.
-                    possible = self.value_fields(c.value, specs)
-                    if len(possible) == 1:
-                        c.field = possible[0]
-                        spec = specs[c.field]
-                        notes.append("relocated_value_to_matching_category_field")
-                    else:
-                        errors.append(
-                            f"{c.field} needs a boolean; {c.value!r} does not establish yes/no"
-                        )
-                        return None
-                if spec["type"] == "boolean":
-                    aliases = {
-                        "water_resistant": r"waterproof|water resistant|baarish|paani",
-                        "induction_compatible": r"induction",
-                        "dishwasher_safe": r"dishwasher",
-                        "auto_shutoff": r"auto.*(?:cut.?off|shut.?off)",
-                        "has_mic": r"\bmic\b|microphone",
-                        "laptop_compartment": r"laptop wala|laptop compartment",
-                        "rain_cover": r"rain cover",
-                        "anti_slip": r"anti.?slip|non.?slip",
-                    }
-                    explicit = normalise(c.field) in normalise(c.evidence) or bool(
-                        re.search(aliases.get(c.field, r"(?!)"), c.evidence, re.I)
-                    )
-                    negative = bool(
-                        re.search(r"\b(?:no|not|without|nahi|nahin)\b", c.evidence, re.I)
-                    )
-                    if not explicit or (c.value is False and not negative):
-                        errors.append(
-                            f"Boolean filter {c.field}={c.value} needs explicit feature/negation evidence"
-                        )
-                        return None
-            if spec["type"] == "number":
-                try:
-                    if isinstance(c.value, bool):
-                        raise ValueError("boolean is not a measurement")
-                    c.value = float(c.value)
-                except (ValueError, TypeError):
-                    errors.append(f"{c.field} requires a number")
-                    return None
-                numbers = [float(v) for v in re.findall(r"\d+(?:\.\d+)?", c.evidence)]
-                allowed = numbers + [
-                    n * 1000 for n in numbers if re.search(r"\d\s*k\b", c.evidence, re.I)
-                ]
-                if not any(abs(c.value - n) < 1e-6 for n in allowed):
-                    errors.append(
-                        f"Numeric filter {c.field}={c.value} is not supported by {c.evidence!r}"
-                    )
-                    return None
-            if spec["type"] in {"string", "list"}:
-                raw_values = c.value if isinstance(c.value, list) else [c.value]
-                for value in raw_values:
-                    literal = (
-                        bool(re.search(r"\b" + re.escape(str(value)) + r"\b", c.evidence, re.I))
-                        if len(str(value)) <= 2
-                        else normalise(value) in normalise(c.evidence)
-                    )
-                    alias = any(
-                        normalise(value) == normalise(canonical)
-                        and source_present(phrase, c.evidence)
-                        for phrase, canonical in VALUE_ALIASES.get(c.field, {}).items()
-                    )
-                    size_alias = (
-                        c.field == "sizes"
-                        and bool(
-                            re.search(r"\d+\s*-\s*\d+\s*(?:saal|years?|y)\b", c.evidence, re.I)
-                        )
-                        and re.sub(r"\D", "", str(value)) == re.sub(r"\D", "", c.evidence)
-                    )
-                    if not literal and not alias and not size_alias:
-                        errors.append(
-                            f"Filter value {value!r} is not supported by its quoted phrase {c.evidence!r}"
-                        )
-            if spec["type"] in {"string", "list"} and c.field != "stock_status":
-                raw = c.value if isinstance(c.value, list) else [c.value]
-                canonical = {normalise(v): v for v in spec.get("values", [])}
-                for value in raw:
-                    if normalise(value) in canonical:
-                        continue
-                    other = self.value_fields(value, specs)
-                    if len(raw) == 1 and len(other) == 1 and other[0] != c.field:
-                        notes.append(f"relocated:{c.field}->{other[0]}")
-                        c.field = other[0]
-                        break
-                    if normalise(str(value)) not in normalise(c.evidence):
-                        errors.append(
-                            f"Value {value!r} is neither a known {c.field} nor quoted by the shopper"
-                        )
-                # An explicitly unknown value remains a real requirement: no silent widening.
-            return c
-
-        constraints = [
-            value for c in extraction.constraints if (value := constraint(c)) is not None
-        ]
-        removals = []
-        for item in extraction.remove_constraints:
-            if any(c.field == item.field for c in constraints):
-                notes.append(f"replacement_already_updates:{item.field}")
-                continue
-            if not source_present(item.evidence, question) or not re.search(
-                r"remove|without|no .*limit|hata|forget|drop|clear", question, re.I
-            ):
-                errors.append(
-                    "Removing a constraint requires an explicit current-turn removal request"
-                )
-            else:
-                removals.append(item.field)
-        requested = []
-        for item in extraction.requested_fields:
-            if not source_present(item.evidence, question):
-                if item.field == "price_inr" and extraction.intent in {
-                    "browse",
-                    "cheapest",
-                    "most_expensive",
-                    "compare",
-                }:
-                    requested.append(item.field)
-                elif state.plan and item.field in state.plan.requested_fields:
-                    notes.append("retained_previous_requested_fields")
-                else:
-                    errors.append(f"Requested field {item.field} needs current-question evidence")
-            else:
-                requested.append(
-                    "unlisted_information:" + item.evidence
-                    if item.field == "unknown"
-                    else item.field
-                )
-        targets = []
-        for target in extraction.targets:
-            targets.append(
-                Target(
-                    brand=identity(target.brand, "brand"),
-                    product_line=identity(target.product_line, "product_line"),
-                    constraints=[v for c in target.constraints if (v := constraint(c)) is not None],
-                )
-            )
-        if errors:
-            raise InterpretationError("; ".join(dict.fromkeys(errors)))
+            plan = QueryPlan(route="policy", requested_fields=[], operation=extraction.operation)
+            return plan, []
+        check = ExtractionValidator(self, extraction, question, state, context)
+        check.resolve_operation()
+        check.resolve_category()
+        brand = check.identity(extraction.brand, "brand")
+        line = check.identity(extraction.product_line, "product_line")
+        constraints = check.constraints(extraction.constraints)
+        removals = check.removals(constraints)
+        requested = check.requested()
+        targets = check.targets()
+        if check.errors:
+            raise InterpretationError("; ".join(dict.fromkeys(check.errors)))
         plan = QueryPlan(
             route=extraction.route,
             intent=extraction.intent,
-            operation=operation,
-            follow_up=operation != "new_search",
-            sub_category=category,
+            operation=check.operation,
+            follow_up=check.operation != "new_search",
+            sub_category=check.category,
             product_type=extraction.product_type,
             brand=brand,
             product_line=line,
             constraints=constraints,
-            requested_fields=list(dict.fromkeys(requested)),
+            requested_fields=requested,
             targets=targets,
             unsupported_product=extraction.unsupported_product,
             remove_constraints=removals,
         )
         plan, canonical_notes = canonicalize(plan, question, self.catalogue, state.plan)
-        # A category selected by the model is not evidence the requested type exists.
-        anchored_name = any(
-            self.context.mentioned(v["product_line"], question)
-            for v in context["identity_candidates"]
-        )
-        anchored_category = bool(explicit) or anchored_name
-        if operation == "new_search" and not anchored_category:
-            resolved_brand = (
-                self.catalogue.resolve(plan.brand, self.catalogue.brands, 90) if plan.brand else []
-            )
-            resolved_line = (
-                self.catalogue.resolve(plan.product_line, self.catalogue.lines, 90)
-                if plan.product_line
-                else []
-            )
-            if not resolved_brand and not resolved_line:
-                plan.unsupported_product = True
-                notes.append("no_supported_product_type_or_identity_anchor")
-        # State operations are application decisions; the legacy vocabulary guards may not reset them.
-        plan.operation = operation
-        plan.follow_up = operation != "new_search"
-        if not plan.requested_fields and operation == "new_search" and plan.route != "policy":
+        notes = check.notes + canonical_notes
+        self.mark_unsupported(plan, extraction, question, context, check.operation, notes)
+        # State operations are application decisions; vocabulary guards may not reset them.
+        plan.operation = check.operation
+        plan.follow_up = check.operation != "new_search"
+        if not plan.requested_fields and check.operation == "new_search":
             plan.requested_fields = ["price_inr"]
         # Compact duplicate conditions introduced by equivalent catalogue aliases.
-        unique = {}
-        for c in plan.constraints:
-            unique[(c.field, c.op, str(c.value))] = c
+        unique = {(c.field, c.op, str(c.value)): c for c in plan.constraints}
         plan.constraints = list(unique.values())
-        return plan, notes + canonical_notes
+        return plan, notes
+
+    def mark_unsupported(self, plan, extraction, question, context, operation, notes) -> None:
+        """A model category counts only with shopper evidence; a named unsold class refuses."""
+        anchored = self.product_anchored(question, context) or self.type_matches_category(
+            extraction.product_type, plan.sub_category
+        )
+        unsold = extraction.not_sold_class != "none" and not context["explicit_categories"]
+        if operation == "new_search" and (not anchored or unsold):
+            plan.unsupported_product = True
+            notes.append(f"unsold_or_unanchored_product:{extraction.not_sold_class}")
 
     @staticmethod
     def value_fields(value, specs) -> list[str]:
@@ -503,12 +247,11 @@ class Interpreter:
             and any(normalise(v) == normalise(value) for v in spec.get("values", []))
         ]
 
-    @staticmethod
-    def description_only(text: str, category: str, specs: dict) -> bool:
+    def description_only(self, text: str, category: str, specs: dict) -> bool:
         remaining = text.lower()
-        pattern = CATEGORY_ALIASES.get(category)
+        pattern = self.catalogue.lexicon.category_patterns.get(category)
         if pattern:
-            remaining = re.sub(pattern, " ", remaining)
+            remaining = pattern.sub(" ", remaining)
         values = [
             str(v).lower()
             for spec in specs.values()
@@ -552,8 +295,6 @@ class Interpreter:
         generic.update(word for key in specs for word in key.split("_"))
         return not [w for w in re.findall(r"[a-z]+", remaining) if w not in generic]
 
-    @classmethod
-    def modifier_only(cls, text: str, category: str, specs: dict) -> bool:
-        modifiers = r"\b(?:only|just|make|it|actually|instead|change|to|the|one|ones|please|under|below|up|without|remove|budget|limit|no|me|hai|h|ka|ki|ke|andar|se|kam|tak|colour|color|wali|wala|wale|ho|available)\b"
-        remaining = re.sub(modifiers, " ", text, flags=re.I)
-        return cls.description_only(remaining, category, specs)
+    def modifier_only(self, text: str, category: str, specs: dict) -> bool:
+        remaining = re.sub(MODIFIER_WORDS, " ", text, flags=re.I)
+        return self.description_only(remaining, category, specs)

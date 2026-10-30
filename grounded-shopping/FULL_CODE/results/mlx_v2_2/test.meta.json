@@ -1,0 +1,38 @@
+{
+  "model": "/Users/pritamudanda/Documents/Codex/2026-10-29/w/outputs/gemma-4-e2b-mlx/model",
+  "base_url": "http://127.0.0.1:8081/v1",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 700,
+  "questions": "/Users/pritamudanda/Documents/TalentAP_Real/Talent-ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_test.csv",
+  "questions_sha256": "07741690f52595e55d8f2d43d3c526367180f5de67ab64675805874ea5216078",
+  "source_sha256": {
+    "shopping/__init__.py": "79c19793c59dbf0072f703827f3dcf28e4d0d8c1efed293463041d64c64673d8",
+    "shopping/catalogue.py": "4d16af6a7a949d31e12976dd5367ab8be89cb453918d7674cc263ac1f004e411",
+    "shopping/config.py": "a30e7635e955a48a3b8cfd51f849b48a433755f88ede50324a6918191b195bb9",
+    "shopping/context.py": "a56fbc8dea5a457b9a1e387ad811e8ae7a41a2932306b98188ad777ce905e572",
+    "shopping/engine.py": "98096fd1364a507c4da5948ecbbb6c02c308e314cee37035f50eecb61d8e7010",
+    "shopping/interpretation.py": "13699a7782694aac7ec7ead218a36645b4490a2813a268401afa95e6809b93dd",
+    "shopping/lexicon.py": "d45e10553638a63f07cf4d25924fff2299000cef5f0386a7dc8dc7ae159b7fef",
+    "shopping/llm.py": "458ab28a742034a811908f33ffa48f65f89f7bc5249853dcc6eea74b4c29ec0c",
+    "shopping/normalization.py": "092cd7840bc9088ab1df44491c4f93a3245f1741b283950b3706d22a2d0d2336",
+    "shopping/prompts.py": "fc60bbe8e88e2266df78ecd6d88adc3eb8363f56b21ad1d328cc6f2ade63149e",
+    "shopping/schema.py": "b2ed52d10b675a2d860768a04860145a68f111c84698cf13f6797f2eba11f65d",
+    "shopping/validation.py": "5e4228bb0081372ebf1ec180bca2fc71d4f9e814e6828747f4db5742a07445f0",
+    "shopping/glossary.json": "0023b0f9a200a9f8e0d13b3e19afe5bd0d25aa1ab8c6568dd560d411b1962563",
+    "shopping/prompt_templates/parser_system.txt": "6756a1cb7c7a5a30f4d720e851f66532848ff7a55e78ee51b72aad9acd0b09e5",
+    "shopping/prompt_templates/policy_system.txt": "d3ff234783af4c3a405d935d7086ebf4c6d48fa32f3f10adf885f1c8272cab53",
+    "run.py": "df39222cd1280e7afac36d2e8749b3c0de2710b9beb4772655bcf36b203820b5"
+  },
+  "answer_keys_read_by_app": false,
+  "cache_enabled": false,
+  "n_predictions": 150,
+  "parser_version": "2.2",
+  "data_dir": "/Users/pritamudanda/Documents/TalentAP_Real/Talent-ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data",
+  "data_sha256": {
+    "catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+    "policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+  },
+  "max_semantic_repairs": 1,
+  "source_changed_during_run": false
+}

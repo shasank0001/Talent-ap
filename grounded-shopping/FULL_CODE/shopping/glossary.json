@@ -1,0 +1,678 @@
+{
+  "_authoring_rule": "General shopper vocabulary for every catalogue category, written from everyday English/Hindi usage, the catalogue and the official dev set. No brand names and no nouns taken from test questions. Catalogue category names, field names and distinctive attribute values are added automatically by lexicon.py.",
+  "category_terms": {
+    "Air Fryers": [
+      "air fryer"
+    ],
+    "Art & Craft Kits": [
+      "craft kit",
+      "art kit"
+    ],
+    "Backpacks": [
+      "backpack",
+      "bag pack",
+      "laptop bag",
+      "college bag"
+    ],
+    "Badminton Rackets": [
+      "badminton racket",
+      "racket",
+      "racquet"
+    ],
+    "Bedsheets": [
+      "bedsheet",
+      "bed sheet",
+      "chadar"
+    ],
+    "Bluetooth Speakers": [
+      "speaker"
+    ],
+    "Board Games": [
+      "board game"
+    ],
+    "Body Lotion": [
+      "body lotion",
+      "lotion",
+      "moisturiser",
+      "moisturizer"
+    ],
+    "Building Blocks": [
+      "building blocks",
+      "blocks"
+    ],
+    "Calculators": [
+      "calculator"
+    ],
+    "Chargers": [
+      "charger",
+      "adapter"
+    ],
+    "Colours & Crayons": [
+      "crayon",
+      "colours box"
+    ],
+    "Computer Mouse": [
+      "mouse"
+    ],
+    "Cricket Bats": [
+      "cricket bat",
+      "bat"
+    ],
+    "Curtains": [
+      "curtain",
+      "parda"
+    ],
+    "Cushion Covers": [
+      "cushion cover"
+    ],
+    "Deodorants & Perfumes": [
+      "deodorant",
+      "deo",
+      "perfume",
+      "scent"
+    ],
+    "Desk Organisers": [
+      "desk organiser",
+      "desk organizer",
+      "pen stand"
+    ],
+    "Dinner Sets": [
+      "dinner set",
+      "crockery set"
+    ],
+    "Duffel Bags": [
+      "duffel",
+      "duffle",
+      "gym bag",
+      "travel bag"
+    ],
+    "Dumbbells": [
+      "dumbbell"
+    ],
+    "Electric Kettles": [
+      "kettle",
+      "ketli"
+    ],
+    "Ethnic Footwear": [
+      "ethnic footwear"
+    ],
+    "Face Wash": [
+      "face wash",
+      "facewash",
+      "cleanser"
+    ],
+    "Fans": [
+      "fan",
+      "pankha"
+    ],
+    "Files & Folders": [
+      "file",
+      "folder"
+    ],
+    "Flip-Flops & Slippers": [
+      "slipper",
+      "chappal",
+      "flip flop",
+      "flip-flop"
+    ],
+    "Footballs": [
+      "football"
+    ],
+    "Formal Shoes": [
+      "formal shoe",
+      "office shoe"
+    ],
+    "Frying Pans": [
+      "frying pan",
+      "fry pan"
+    ],
+    "Geometry Boxes": [
+      "geometry box",
+      "compass box"
+    ],
+    "Gym Gloves": [
+      "gym glove",
+      "gloves"
+    ],
+    "Hair Dryers": [
+      "hair dryer",
+      "hairdryer"
+    ],
+    "Hair Oil": [
+      "hair oil"
+    ],
+    "Hair Straighteners": [
+      "straightener"
+    ],
+    "Hand Blenders": [
+      "hand blender"
+    ],
+    "Handbags": [
+      "handbag",
+      "sling bag",
+      "tote bag"
+    ],
+    "Hoodies & Sweatshirts": [
+      "hoodie",
+      "sweatshirt"
+    ],
+    "Induction Cooktops": [
+      "induction cooktop",
+      "induction stove",
+      "induction chulha"
+    ],
+    "Irons": [
+      "steam iron",
+      "iron",
+      "istri"
+    ],
+    "Jackets": [
+      "jacket"
+    ],
+    "Jeans": [
+      "jeans",
+      "denim"
+    ],
+    "Jigsaw Puzzles": [
+      "jigsaw",
+      "puzzle"
+    ],
+    "Kadai & Woks": [
+      "kadai",
+      "kadhai",
+      "wok"
+    ],
+    "Keyboards": [
+      "keyboard"
+    ],
+    "Kids School Shoes": [
+      "school shoe"
+    ],
+    "Kids Wear": [
+      "kids wear",
+      "kids clothes",
+      "baby clothes"
+    ],
+    "Kurtas": [
+      "kurta"
+    ],
+    "Kurtis": [
+      "kurti"
+    ],
+    "Laptop Sleeves": [
+      "laptop sleeve",
+      "laptop cover"
+    ],
+    "Lip Balm": [
+      "lip balm",
+      "lipbalm"
+    ],
+    "Lunch Boxes": [
+      "lunch box",
+      "lunchbox",
+      "tiffin"
+    ],
+    "Mixer Grinders": [
+      "mixer",
+      "grinder",
+      "mixie"
+    ],
+    "Mobile Stands": [
+      "mobile stand",
+      "phone stand",
+      "mobile holder"
+    ],
+    "Notebooks": [
+      "notebook"
+    ],
+    "Pencils": [
+      "pencil"
+    ],
+    "Pens": [
+      "pen"
+    ],
+    "Power Banks": [
+      "power bank",
+      "powerbank"
+    ],
+    "Pressure Cookers": [
+      "pressure cooker",
+      "cooker"
+    ],
+    "Remote Control Cars": [
+      "remote control car",
+      "rc car"
+    ],
+    "Resistance Bands": [
+      "resistance band"
+    ],
+    "Room Heaters": [
+      "room heater",
+      "heater"
+    ],
+    "Running Shoes": [
+      "running shoe"
+    ],
+    "STEM Kits": [
+      "stem kit",
+      "science kit"
+    ],
+    "Sandals": [
+      "sandal"
+    ],
+    "Sandwich Makers": [
+      "sandwich maker"
+    ],
+    "Sarees": [
+      "saree",
+      "sari"
+    ],
+    "School Bags": [
+      "school bag"
+    ],
+    "Shaker Bottles": [
+      "shaker"
+    ],
+    "Shampoo": [
+      "shampoo"
+    ],
+    "Shirts": [
+      "shirt"
+    ],
+    "Skipping Ropes": [
+      "skipping rope",
+      "jump rope"
+    ],
+    "Sneakers": [
+      "sneaker"
+    ],
+    "Soft Toys": [
+      "soft toy",
+      "stuffed toy",
+      "plush toy"
+    ],
+    "Sticky Notes": [
+      "sticky note",
+      "post-it"
+    ],
+    "Storage Containers": [
+      "storage container",
+      "container",
+      "dabba",
+      "storage box"
+    ],
+    "Sunscreen": [
+      "sunscreen",
+      "sunblock",
+      "sun cream"
+    ],
+    "T-Shirts": [
+      "t-shirt",
+      "tshirt",
+      "t shirt",
+      "tee"
+    ],
+    "Tawa": [
+      "tawa",
+      "tava"
+    ],
+    "Toasters": [
+      "toaster"
+    ],
+    "Towels": [
+      "towel",
+      "tauliya"
+    ],
+    "Track Pants": [
+      "track pant",
+      "trackpant"
+    ],
+    "Trimmers": [
+      "trimmer"
+    ],
+    "Trolley Bags": [
+      "trolley",
+      "suitcase",
+      "luggage"
+    ],
+    "USB Cables": [
+      "usb cable",
+      "charging cable",
+      "cable"
+    ],
+    "Walking Shoes": [
+      "walking shoe"
+    ],
+    "Wallets": [
+      "wallet"
+    ],
+    "Water Bottles": [
+      "water bottle",
+      "bottle"
+    ],
+    "Wired Earphones": [
+      "earphone",
+      "wired earphone"
+    ],
+    "Wireless Earbuds": [
+      "earbuds",
+      "earbud",
+      "tws"
+    ],
+    "Yoga Mats": [
+      "yoga mat",
+      "exercise mat",
+      "mat"
+    ]
+  },
+  "category_preferences": [
+    [
+      "T-Shirts",
+      "Shirts"
+    ],
+    [
+      "Kids Wear",
+      "T-Shirts"
+    ],
+    [
+      "Ethnic Footwear",
+      "Flip-Flops & Slippers"
+    ],
+    [
+      "Water Bottles",
+      "Shaker Bottles"
+    ],
+    [
+      "Mobile Stands",
+      "Desk Organisers"
+    ],
+    [
+      "Laptop Sleeves",
+      "Backpacks"
+    ],
+    [
+      "Kids School Shoes",
+      "School Bags"
+    ],
+    [
+      "USB Cables",
+      "Chargers"
+    ]
+  ],
+  "field_terms": {
+    "water_resistant": [
+      "waterproof",
+      "water proof",
+      "water resistant",
+      "paani"
+    ],
+    "dishwasher_safe": [
+      "dishwasher"
+    ],
+    "microwave_safe": [
+      "microwave"
+    ],
+    "induction_compatible": [
+      "induction pe",
+      "induction par",
+      "induction compatible",
+      "induction me"
+    ],
+    "auto_shutoff": [
+      "auto cut off",
+      "auto cut-off",
+      "auto off",
+      "auto shut off"
+    ],
+    "thickness_mm": [
+      "thickness",
+      "kitni moti",
+      "kitna mota"
+    ],
+    "warranty_months": [
+      "warranty",
+      "guarantee"
+    ],
+    "noise_cancellation": [
+      "noise cancel",
+      "anc"
+    ],
+    "battery_life_hours": [
+      "battery life",
+      "battery backup"
+    ],
+    "weight_g": [
+      "weight",
+      "wajan",
+      "vajan"
+    ],
+    "care": [
+      "wash",
+      "dho",
+      "washing"
+    ],
+    "discount_inr": [
+      "discount"
+    ],
+    "shoe_compartment": [
+      "shoe compartment"
+    ],
+    "paraben_free": [
+      "paraben"
+    ],
+    "sulphate_free": [
+      "sulphate",
+      "sulfate"
+    ],
+    "has_mic": [
+      "mic",
+      "microphone"
+    ],
+    "laptop_compartment": [
+      "laptop compartment"
+    ],
+    "leak_proof": [
+      "leak proof",
+      "leakproof",
+      "leak"
+    ],
+    "country_of_origin": [
+      "made in",
+      "country of origin",
+      "country of manufacture",
+      "kahan bana"
+    ]
+  },
+  "not_sold_terms": {
+    "phones": [
+      "smartphone",
+      "mobile phone",
+      "5g phone",
+      "4g phone",
+      "feature phone"
+    ],
+    "laptops": [
+      "laptop",
+      "notebook computer",
+      "macbook",
+      "chromebook"
+    ],
+    "televisions": [
+      "television",
+      "smart tv",
+      "led tv",
+      "tv"
+    ],
+    "groceries": [
+      "grocery",
+      "groceries"
+    ],
+    "medicines": [
+      "medicine",
+      "tablet strip",
+      "syrup",
+      "capsule"
+    ],
+    "jewellery": [
+      "jewellery",
+      "jewelry"
+    ],
+    "vehicles": [
+      "car",
+      "scooter",
+      "motorcycle",
+      "vehicle"
+    ]
+  },
+  "laptop_accessory_terms": [
+    "bag",
+    "backpack",
+    "sleeve",
+    "cover",
+    "stand",
+    "compartment",
+    "fit",
+    "inch"
+  ],
+  "gender_terms": {
+    "men": [
+      "men",
+      "mens",
+      "men's",
+      "gents",
+      "male"
+    ],
+    "women": [
+      "women",
+      "womens",
+      "women's",
+      "ladies",
+      "female"
+    ],
+    "boys": [
+      "boys",
+      "boy"
+    ],
+    "girls": [
+      "girls",
+      "girl"
+    ]
+  },
+  "negation_terms": [
+    "nahi",
+    "nahin",
+    "na ho",
+    "not",
+    "no",
+    "without",
+    "except",
+    "bina",
+    "avoid"
+  ],
+  "minimum_terms": [
+    "at least",
+    "minimum",
+    "min",
+    "kam se kam",
+    "or more",
+    "or above",
+    "se zyada",
+    "se jyada",
+    "and above",
+    "atleast"
+  ],
+  "maximum_terms": [
+    "at most",
+    "maximum",
+    "max",
+    "up to",
+    "upto",
+    "tak",
+    "or less",
+    "within",
+    "budget"
+  ],
+  "below_terms": [
+    "under",
+    "below",
+    "less than",
+    "se kam",
+    "ke andar",
+    "ke niche",
+    "andar"
+  ],
+  "value_aliases": {
+    "material": {
+      "steel": "stainless steel"
+    },
+    "gender": {
+      "mens": "men",
+      "men's": "men",
+      "gents": "men",
+      "ladies": "women",
+      "women's": "women"
+    },
+    "puzzle_theme": {
+      "animal": "animals"
+    },
+    "pen_type": {
+      "ballpoint": "ball"
+    },
+    "stock_status": {
+      "stock me ho": "available",
+      "in stock": "available",
+      "available ho": "available"
+    }
+  },
+  "policy_terms": [
+    "return",
+    "returns",
+    "refund",
+    "exchange",
+    "cancel",
+    "cancellation",
+    "shipping",
+    "ship",
+    "dispatch",
+    "dispatched",
+    "delivery charge",
+    "delivery charges",
+    "free delivery",
+    "deliver",
+    "delivery time",
+    "tracking",
+    "track",
+    "cod",
+    "cash on delivery",
+    "payment",
+    "payments",
+    "pay",
+    "upi",
+    "coupon",
+    "coupons",
+    "gst",
+    "restocking",
+    "warranty claim",
+    "claim",
+    "customer care",
+    "customer support",
+    "support",
+    "helpline",
+    "contact",
+    "pre-order",
+    "preorder",
+    "pre order",
+    "back-order",
+    "price match",
+    "price matching",
+    "wapas",
+    "replace",
+    "replacement",
+    "damaged",
+    "defective",
+    "wrong item"
+  ],
+  "unlisted_fields": [
+    "country_of_origin"
+  ]
+}

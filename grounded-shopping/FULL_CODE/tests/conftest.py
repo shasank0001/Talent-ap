@@ -79,6 +79,8 @@ def settings(tmp_path):
     ]
     (tmp_path / "catalogue.jsonl").write_text("\n".join(map(json.dumps, rows)))
     (tmp_path / "policy.md").write_text(
-        "## 2. Shipping\n### 2.1 Charges\nFree on orders of ₹499 or more.\n## 3. Warranty\n### 3.1 Brand warranty\nIf warranty_months is absent there is no brand warranty.\n"
+        "## 2. Shipping\n### 2.1 Charges\nFree on orders of ₹499 or more.\n"
+        "## 3. Warranty\n### 3.1 Brand warranty\n"
+        "If warranty_months is absent there is no brand warranty.\n"
     )
     return replace(Settings(), data_dir=tmp_path)

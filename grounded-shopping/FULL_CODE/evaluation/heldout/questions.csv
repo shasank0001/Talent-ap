@@ -1,0 +1,137 @@
+question_id,conversation_id,turn,question_text
+H-001,HC-001,1,jholi frostloop 60 brown duffel bags price?
+H-002,HC-002,1,flexmora cloudstep blue shaker bottles kitne ka hai
+H-003,HC-003,1,stepzo echo loop black kids school shoes ka price batao
+H-004,HC-004,1,trekora glide one navy wallets ka rate kya hai
+H-005,HC-005,1,sanchayo vista trek grey curtains kitne ka hai
+H-006,HC-006,1,boltek amber fit 900 white chargers ka price batao
+H-007,HC-007,1,tinkorra zenpro white soft toys kitne ka hai
+H-008,HC-008,1,voltura orbit pro grey air fryers ka price batao
+H-009,HC-009,1,sootli tidaledge grey water bottles ka rate kya hai
+H-010,HC-010,1,ironnest opalwave grey gym gloves price?
+H-011,HC-011,1,kesariya urban core navy t-shirts ka price batao
+H-012,HC-012,1,ghoomo cometmax 30 blue backpacks price?
+H-013,HC-013,1,chargit mira pro x2 green bluetooth speakers kitne ka hai
+H-014,HC-014,1,kesariya ember wave navy t-shirts price?
+H-015,HC-015,1,champu amberloop red remote control cars ka price batao
+H-016,HC-016,1,northline vista grip cream kids wear price?
+H-017,HC-017,1,strikeforce breezeedge black yoga mats ka rate kya hai
+H-018,HC-018,1,sootli vegaprime grey bedsheets price?
+H-019,HC-019,1,packwell swiftedge 25 purple backpacks water resistant hai kya?
+H-020,HC-020,1,is zestro opal loop cream electric kettles auto shutoff?
+H-021,HC-021,1,is grindora terra dash x1 blue mixer grinders overload protection?
+H-022,HC-022,1,ironnest zensoft grey gym gloves me wrist support hai?
+H-023,HC-023,1,stepzo aangan tan ethnic footwear embroidered hai kya?
+H-024,HC-024,1,boltek pixel pro 900 white usb cables braided hai kya?
+H-025,HC-025,1,flexmora ultramini black gym gloves me wrist support hai?
+H-026,HC-026,1,wavefin zenfit grey keyboards me backlit hai?
+H-027,HC-027,1,is rasoiya coralplus green water bottles insulated?
+H-028,HC-028,1,kitchora pulse flex 2100 black induction cooktops me auto shutoff hai?
+H-029,HC-029,1,shuttlr amber lite black gym gloves wrist support hai kya?
+H-030,HC-030,1,is jholi larkdash 30 green backpacks water resistant?
+H-031,HC-031,1,is sonique aerosoft 20 black chargers cable included?
+H-032,HC-032,1,zentrix orbitcore x2 white keyboards me backlit hai?
+H-033,HC-033,1,is voltura vista fit 200 blue electric kettles auto shutoff?
+H-034,HC-034,1,gharkraft zephyrmax grey water bottles leak proof hai kya?
+H-035,HC-035,1,gharkraft lumafusion purple lunch boxes me insulated hai?
+H-036,HC-036,1,zentrix vega neo white usb cables me braided hai?
+H-037,HC-037,1,is packwell glide zip pink school bags rain cover?
+H-038,HC-038,1,boltek frostmini s3 green wireless earbuds has mic hai kya?
+H-039,HC-039,1,tulsiya fluxair 2000 blue hair dryers foldable hai kya?
+H-040,HC-040,1,sonique fluxneo silver mobile stands me adjustable hai?
+H-041,HC-041,1,likhavat ultrazip notebooks kitne ka hai
+H-042,HC-042,1,kitchora ripple neo x2 electric kettles ka price batao
+H-043,HC-043,1,inkwell aerolite pens kitne ka hai
+H-044,HC-044,1,sanchayo nimbus step tawa price?
+H-045,HC-045,1,gharkraft tidaledge water bottles ka price batao
+H-046,HC-046,1,grindora flux fit x1 toasters ka price batao
+H-047,HC-047,1,northline astra prime t-shirts kitne ka hai
+H-048,HC-048,1,sootli pixel trek bedsheets price?
+H-049,HC-049,1,kesariya quilledge sarees ka rate kya hai
+H-050,HC-050,1,mistique vegaedge deodorants ka rate kya hai
+H-051,HC-051,1,saanjh nimbusloop hoodies ka rate kya hai
+H-052,HC-052,1,likhavat pulse loop pens price?
+H-053,HC-053,1,northline jet dash jackets ka price batao
+H-054,HC-054,1,yatrik vegadash 35 duffel bags ka price batao
+H-055,HC-055,1,runvex kite run sandals price?
+H-056,HC-056,1,mistique dunesoft face wash price?
+H-057,HC-057,1,sanchayo nimbussoft kadai kitne ka hai
+H-058,HC-058,1,tanvika urbanwave jackets kitne ka hai
+H-059,HC-059,1,ironnest kiteone yoga mats price?
+H-060,HC-060,1,flexmora amberplus shaker bottles kitne ka hai
+H-061,HC-061,1,silkara kiteneo lip balm ka price batao
+H-062,HC-062,1,pavana vegasoft sandwich makers price?
+H-063,HC-063,1,kalamkaar ion pro notebooks price?
+H-064,HC-064,1,tulsiya iongrip shampoo kitne ka hai
+H-065,HC-065,1,"sanchayo pixelpro dinner sets ya gharkraft terrapro dinner sets, kaunsa sasta hai?"
+H-066,HC-066,1,"tulsiya coral lite body lotion ya mistique urban zip body lotion, kaunsa sasta hai?"
+H-067,HC-067,1,stepzo terrastep walking shoes vs stepzo flux wave walking shoes which is cheaper
+H-068,HC-068,1,herbique miratrek hair straighteners vs silkara ion run hair straighteners which is cheaper
+H-069,HC-069,1,"shuttlr emberprime resistance bands ya flexmora nimbusair resistance bands, kaunsa sasta hai?"
+H-070,HC-070,1,kitchora breezestep 700 toasters vs voltura nimbusloop toasters which is cheaper
+H-071,HC-071,1,show black trolley bags
+H-072,HC-072,1,black desk organisers dikhao
+H-073,HC-073,1,black colour ke shirts options
+H-074,HC-074,1,tan colour ke ethnic footwear options
+H-075,HC-075,1,black running shoes dikhao
+H-076,HC-076,1,show brown walking shoes
+H-077,HC-077,1,files under 200 grey wala
+H-078,HC-078,1,green shirts 1300 ke andar
+H-079,HC-079,1,handbags under 1000 pink wala
+H-080,HC-080,1,sandals under 800 blue wala
+H-081,HC-081,1,school bags under 800 green wala
+H-082,HC-082,1,5100 se kam me grey trolley bags chahiye
+H-083,HC-083,1,sabse sasta maroon backpacks kaunsa hai
+H-084,HC-084,1,black school bags me lowest price wala batao
+H-085,HC-085,1,cheapest teal hoodies?
+H-086,HC-086,1,sabse sasta grey bluetooth speakers kaunsa hai
+H-087,HC-087,1,sabse sasta maroon ethnic footwear kaunsa hai
+H-088,HC-088,1,orange sneakers me lowest price wala batao
+H-089,HC-089,1,cheapest lavender kurtas?
+H-090,HC-090,1,white running shoes me lowest price wala batao
+H-091,HC-091,1,samsung galaxy s24 ultra milega?
+H-092,HC-092,1,dell inspiron laptop 16gb ram price
+H-093,HC-093,1,LG 7 kg washing machine kitne ki hai
+H-094,HC-094,1,microwave oven 20 litre dikhao
+H-095,HC-095,1,wooden sofa set 3 seater
+H-096,HC-096,1,diamond earrings for wife
+H-097,HC-097,1,honda activa scooty ka rate
+H-098,HC-098,1,cough syrup for kids milega kya
+H-099,HC-099,1,toor dal 2 kg pack
+H-100,HC-100,1,sunflower oil 5 litre can
+H-101,HC-101,1,adidas running shoes dikhao
+H-102,HC-102,1,havells kettle dikhao
+H-103,HC-103,1,mamaearth face wash dikhao
+H-104,HC-104,1,skybags backpack dikhao
+H-105,HC-105,1,milton water bottle dikhao
+H-106,HC-106,1,sujata mixer grinder dikhao
+H-107,HC-107,1,tan colour me sticky notes milega?
+H-108,HC-108,1,red mobile stands hai kya?
+H-109,HC-109,1,peach wallets hai kya?
+H-110,HC-110,1,brown colour me hair dryers milega?
+H-111,HC-111,1,tan hair straighteners hai kya?
+H-112,HC-112,1,navy remote control cars hai kya?
+H-113,HC-113,1,30 din ke andar return kar sakte hai na? kitne din ka window hai
+H-114,HC-114,1,return pickup ke liye kuch paisa lagega kya
+H-115,HC-115,1,shoes return karne ke liye original box chahiye kya
+H-116,HC-116,1,"galat colour ka saman aa gaya, ab kya karu"
+H-117,HC-117,1,bangalore me delivery kitne din me hoti hai
+H-118,HC-118,1,order dispatch hone ke baad track kaise karu
+H-119,HC-119,1,"trimmer gir ke toot gaya, warranty me cover hoga?"
+H-120,HC-120,1,kaun kaun se payment options hai aapke paas
+H-121,HC-121,1,paise kat gaye par order place nahi hua
+H-122,HC-122,1,"order abhi dispatch nahi hua, cancel karna hai"
+H-123,HC-123,1,do coupon ek saath laga sakte hai?
+H-124,HC-124,1,customer care ka number kya hai
+H-125,HC-125,1,kya aap AC ya geyser ka installation service bhi dete ho?
+H-126,HC-126,1,bulk corporate order pe extra discount milta hai kya
+H-127,HC-127,1,student discount milta hai kya
+H-128,HC-128,1,saffron gift card kaise kharidu
+H-129,HCONV-1,1,show blue fans
+H-130,HCONV-1,2,in me se cheapest kaunsa?
+H-131,HCONV-2,1,white colour ke bluetooth speakers options
+H-132,HCONV-2,2,in me se cheapest kaunsa?
+H-133,HCONV-3,1,cream track pants dikhao
+H-134,HCONV-3,2,in me se cheapest kaunsa?
+H-135,HCONV-4,1,show grey water bottles
+H-136,HCONV-4,2,in me se cheapest kaunsa?

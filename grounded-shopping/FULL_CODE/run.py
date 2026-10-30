@@ -26,7 +26,10 @@ def main():
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     app_dir = Path(__file__).parent
-    sources = sorted((app_dir / "shopping").glob("*.py")) + [Path(__file__)]
+    # Runtime behaviour also depends on the glossary and prompt templates.
+    runtime = ("*.py", "glossary.json", "prompt_templates/*.txt")
+    sources = [p for g in runtime for p in sorted((app_dir / "shopping").glob(g))]
+    sources.append(Path(__file__))
     hashes = {
         str(p.relative_to(app_dir)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources
     }
@@ -52,7 +55,8 @@ def main():
             answer, _ = assistant.respond(text)
             print(f"Assistant [{answer['action']}]: {answer['answer_text']}")
             print(
-                f"({answer['latency_ms']:.0f} ms, tokens {answer['tokens_in']} in / {answer['tokens_out']} out)"
+                f"({answer['latency_ms']:.0f} ms, "
+                f"tokens {answer['tokens_in']} in / {answer['tokens_out']} out)"
             )
         return
     if args.out is None:
@@ -99,14 +103,20 @@ def main():
         "answer_keys_read_by_app": False,
         "cache_enabled": args.cache_dir is not None,
         "n_predictions": len(rows),
-        "parser_version": "2.1",
+        "parser_version": "2.2",
+        "data_dir": str(settings.data_dir.resolve()),
+        "data_sha256": {
+            name: hashlib.sha256((settings.data_dir / name).read_bytes()).hexdigest()
+            for name in ("catalogue.jsonl", "policy.md")
+        },
         "max_semantic_repairs": 1,
         "source_changed_during_run": source_changed,
     }
     args.out.with_suffix(".meta.json").write_text(json.dumps(metadata, indent=2))
     if source_changed:
         raise RuntimeError(
-            "Application sources changed during inference. Preserve this development run and rerun before reporting benchmark metrics."
+            "Application sources changed during inference. Preserve this development run "
+            "and rerun before reporting benchmark metrics."
         )
 
 

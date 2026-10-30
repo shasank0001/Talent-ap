@@ -6,7 +6,14 @@ from shopping.catalogue import Catalogue
 from shopping.engine import ShoppingAssistant
 from shopping.llm import ModelError
 from shopping.normalization import canonicalize
-from shopping.schema import Constraint, Conversation, PolicySelection, QueryPlan, Target
+from shopping.schema import (
+    Constraint,
+    Conversation,
+    Extraction,
+    PolicySelection,
+    QueryPlan,
+    Target,
+)
 
 
 class FakeModel:
@@ -232,6 +239,8 @@ def test_policy_is_quoted_and_unsupported_policy_is_refused(settings):
     model = FakeModel(
         [
             PolicySelection(sections=["2.1"]),
+            # Topics without a policy keyword are routed by the model, not a phrase list.
+            Extraction(route="policy"),
             PolicySelection(unsupported=True),
         ]
     )

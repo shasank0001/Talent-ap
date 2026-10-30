@@ -61,25 +61,36 @@ def test_real_unknown_colour_is_not_silently_relaxed(settings):
     assert any(c["value"] == "burgundy" for c in trace["effective_plan"]["constraints"])
 
 
-def test_invented_filter_gets_one_bounded_repair(settings):
-    invalid = Extraction(
+def test_invented_filter_is_dropped_without_a_repair_call(settings):
+    invented = Extraction(
         intent="browse",
         sub_category="Running Shoes",
         constraints=[Constraint(field="colour", value="blue", evidence="running shoes")],
     )
+    model = FakeModel([invented])
+    answer, trace = ShoppingAssistant(settings, model).respond("show running shoes")
+    assert answer["action"] == "answer"
+    assert len(model.calls) == 1
+    assert not [c for c in trace["effective_plan"]["constraints"] if c["field"] == "colour"]
+
+
+def test_misplaced_field_gets_one_bounded_repair(settings):
+    invalid = Extraction(
+        intent="browse",
+        sub_category="Running Shoes",
+        constraints=[Constraint(field="capacity_l", value=1.5, evidence="running shoes")],
+    )
     corrected = Extraction(intent="browse", sub_category="Running Shoes")
     model = FakeModel([invalid, corrected])
-    app = ShoppingAssistant(settings, model)
-    answer, trace = app.respond("show running shoes")
+    answer, trace = ShoppingAssistant(settings, model).respond("show running shoes")
     assert answer["action"] == "answer"
-    assert len(model.calls) == 2
     assert [a["status"] for a in trace["interpretation_attempts"]] == ["invalid", "valid"]
 
 
 def test_unrepaired_interpretation_does_not_claim_catalogue_absence(settings):
     invalid = Extraction(
         sub_category="Running Shoes",
-        constraints=[Constraint(field="colour", value="blue", evidence="not in this question")],
+        constraints=[Constraint(field="capacity_l", value=1.5, evidence="running shoes")],
     )
     model = FakeModel([invalid, invalid])
     answer, trace = ShoppingAssistant(settings, model).respond("show running shoes")
@@ -345,8 +356,11 @@ def test_boolean_filter_cannot_be_invented_from_an_unrelated_phrase(settings):
         sub_category="Running Shoes",
         constraints=[Constraint(field="water_resistant", value=True, evidence="blue")],
     )
-    with pytest.raises(InterpretationError, match="Boolean filter"):
-        interpreter.validate(bad, question, state, interpreter.context.build(question, state))
+    plan, notes = interpreter.validate(
+        bad, question, state, interpreter.context.build(question, state)
+    )
+    assert not [c for c in plan.constraints if c.field == "water_resistant"]
+    assert "dropped_unnamed_feature:water_resistant" in notes
 
 
 def test_unsupported_type_is_not_made_supported_by_a_model_category(settings):
