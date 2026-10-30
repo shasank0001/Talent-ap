@@ -1,0 +1,321 @@
+{
+  "about": "Paired-language set: one intent written in English (en), Romanized Hinglish (hi_latn) and Devanagari Hindi (hi_deva). Each variant should produce the same search. Multi-turn cases list every turn; only the final turn is scored. origin=review marks cases derived from the external V2.2 review; the author had seen those failures, so report them separately.",
+  "cases": [
+    {"id": "S01", "origin": "review", "tags": ["min_bound", "budget", "compositional"],
+     "variants": {
+       "en": ["Looking for an electric kettle of at least 1.5 litres under 1000 rupees"],
+       "hi_latn": ["Kam se kam 1.5 litre ki electric kettle chahiye, 1000 ke andar"],
+       "hi_deva": ["कम से कम 1.5 लीटर की इलेक्ट्रिक केतली चाहिए, 1000 रुपये के अंदर"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Electric Kettles", "constraints": [
+       {"field": "capacity_l", "op": "gte", "value": 1.5}, {"field": "price_inr", "op": "lte", "value": 1000}]}}},
+
+    {"id": "S02", "origin": "review", "tags": ["negation", "value"],
+     "variants": {
+       "en": ["I want a glass kettle, not a plastic one"],
+       "hi_latn": ["Glass wali kettle chahiye, plastic wali nahi"],
+       "hi_deva": ["काँच की केतली चाहिए, प्लास्टिक वाली नहीं"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Electric Kettles", "constraints": [
+       {"field": "material", "op": "eq", "value": "glass"}]}}},
+
+    {"id": "S03", "origin": "review", "tags": ["negation"],
+     "variants": {
+       "en": ["Any electric kettle is fine as long as it isn't plastic"],
+       "hi_latn": ["Koi bhi kettle chalegi bas plastic ki na ho"],
+       "hi_deva": ["कोई भी केतली चलेगी, बस प्लास्टिक की न हो"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Electric Kettles", "constraints": [
+       {"field": "material", "op": "not_in", "value": ["plastic"]}]}}},
+
+    {"id": "S04", "origin": "new", "tags": ["min_bound", "budget", "value", "compositional"],
+     "variants": {
+       "en": ["Steel water bottle, 750 ml or more, budget 600"],
+       "hi_latn": ["Steel ki bottle chahiye 750 ml ya usse zyada, budget 600 hai"],
+       "hi_deva": ["स्टील की पानी की बोतल चाहिए, 750 ml या उससे ज़्यादा, बजट 600 है"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Water Bottles", "constraints": [
+       {"field": "material", "op": "eq", "value": "stainless steel"},
+       {"field": "capacity_ml", "op": "gte", "value": 750},
+       {"field": "price_inr", "op": "lte", "value": 600}]}}},
+
+    {"id": "S05", "origin": "new", "tags": ["ranking", "boolean"],
+     "variants": {
+       "en": ["What's the cheapest insulated bottle you have?"],
+       "hi_latn": ["Sabse sasti insulated bottle kaunsi hai?"],
+       "hi_deva": ["सबसे सस्ती इंसुलेटेड बोतल कौन सी है?"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Water Bottles", "intent": "cheapest", "constraints": [
+       {"field": "insulated", "op": "eq", "value": true}]}}},
+
+    {"id": "S06", "origin": "new", "tags": ["negation", "gender", "value", "compositional"],
+     "variants": {
+       "en": ["Cotton t-shirts for women, anything except black"],
+       "hi_latn": ["Ladies ke liye cotton t-shirt dikhao, black ke alawa"],
+       "hi_deva": ["महिलाओं के लिए कॉटन टी-शर्ट दिखाओ, काले रंग के अलावा"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "T-Shirts", "constraints": [
+       {"field": "gender", "op": "eq", "value": "women"},
+       {"field": "material", "op": "eq", "value": "cotton"},
+       {"field": "colour", "op": "not_in", "value": ["black"]}]}}},
+
+    {"id": "S07", "origin": "new", "tags": ["recipient", "unisex"],
+     "variants": {
+       "en": ["Need a half sleeve t-shirt for my dad"],
+       "hi_latn": ["Papa ke liye half sleeve t-shirt chahiye"],
+       "hi_deva": ["पापा के लिए हाफ स्लीव टी-शर्ट चाहिए"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "T-Shirts", "constraints": [
+       {"field": "sleeve", "op": "eq", "value": "half sleeve"},
+       {"field": "gender", "op": "in", "value": ["men", "unisex"]}]}}},
+
+    {"id": "S08", "origin": "review", "tags": ["recipient", "negation", "unisex"],
+     "variants": {
+       "en": ["A deodorant, not for my brother, it's for my mom"],
+       "hi_latn": ["Deo chahiye, bhai ke liye nahi, mummy ke liye"],
+       "hi_deva": ["डियो चाहिए, भाई के लिए नहीं, मम्मी के लिए"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Deodorants & Perfumes", "constraints": [
+       {"field": "gender", "op": "in", "value": ["women", "unisex"]}]}}},
+
+    {"id": "S09", "origin": "review", "tags": ["recipient", "multiple"],
+     "variants": {
+       "en": ["Show me wallets for my father and mother"],
+       "hi_latn": ["Mummy papa dono ke liye wallet dikhao"],
+       "hi_deva": ["मम्मी पापा दोनों के लिए वॉलेट दिखाओ"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Wallets", "constraints": []}}},
+
+    {"id": "S10", "origin": "new", "tags": ["negation", "gender", "budget", "compositional"],
+     "variants": {
+       "en": ["Men's running shoes under 2500, any colour but white"],
+       "hi_latn": ["Gents ke running shoes 2500 ke andar, white ke alawa koi bhi colour"],
+       "hi_deva": ["पुरुषों के रनिंग शूज़ 2500 के अंदर, सफ़ेद के अलावा कोई भी रंग"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Running Shoes", "constraints": [
+       {"field": "gender", "op": "eq", "value": "men"},
+       {"field": "price_inr", "op": "lte", "value": 2500},
+       {"field": "colour", "op": "not_in", "value": ["white"]}]}}},
+
+    {"id": "S11", "origin": "new", "tags": ["boolean", "min_bound", "compositional"],
+     "variants": {
+       "en": ["A water resistant backpack with a laptop compartment, 30 litres or bigger"],
+       "hi_latn": ["Laptop compartment wala waterproof backpack, 30 litre ya bada"],
+       "hi_deva": ["लैपटॉप कम्पार्टमेंट वाला वॉटरप्रूफ़ बैकपैक, 30 लीटर या उससे बड़ा"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Backpacks", "constraints": [
+       {"field": "laptop_compartment", "op": "eq", "value": true},
+       {"field": "water_resistant", "op": "eq", "value": true},
+       {"field": "capacity_l", "op": "gte", "value": 30}]}}},
+
+    {"id": "S12", "origin": "new", "tags": ["boolean", "min_bound", "negation", "compositional"],
+     "variants": {
+       "en": ["Anti-slip yoga mat, at least 6 mm thick, no PVC"],
+       "hi_latn": ["Anti slip yoga mat chahiye, kam se kam 6 mm mota, PVC nahi"],
+       "hi_deva": ["एंटी-स्लिप योगा मैट चाहिए, कम से कम 6 mm मोटा, PVC नहीं"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Yoga Mats", "constraints": [
+       {"field": "anti_slip", "op": "eq", "value": true},
+       {"field": "thickness_mm", "op": "gte", "value": 6},
+       {"field": "material", "op": "not_in", "value": ["PVC"]}]}}},
+
+    {"id": "S13", "origin": "new", "tags": ["exact_number", "budget"],
+     "variants": {
+       "en": ["20000 mAh power bank for less than 1500"],
+       "hi_latn": ["20000 mAh ka power bank 1500 se kam mein"],
+       "hi_deva": ["20000 mAh का पावर बैंक 1500 से कम में"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Power Banks", "constraints": [
+       {"field": "capacity_mah", "op": "eq", "value": 20000},
+       {"field": "price_inr", "op": "lte", "value": 1500}]}}},
+
+    {"id": "S14", "origin": "new", "tags": ["boolean", "min_bound"],
+     "variants": {
+       "en": ["Earbuds with noise cancellation and at least 40 hours of battery"],
+       "hi_latn": ["Noise cancellation wale earbuds, battery kam se kam 40 ghante"],
+       "hi_deva": ["नॉइज़ कैंसलेशन वाले ईयरबड्स, बैटरी कम से कम 40 घंटे"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Wireless Earbuds", "constraints": [
+       {"field": "noise_cancellation", "op": "eq", "value": true},
+       {"field": "battery_life_hours", "op": "gte", "value": 40}]}}},
+
+    {"id": "S15", "origin": "new", "tags": ["boolean", "exact_number", "value", "compositional"],
+     "variants": {
+       "en": ["5 litre stainless steel pressure cooker that works on induction"],
+       "hi_latn": ["Induction pe chalne wala 5 litre steel ka cooker"],
+       "hi_deva": ["इंडक्शन पर चलने वाला 5 लीटर स्टील का प्रेशर कुकर"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Pressure Cookers", "constraints": [
+       {"field": "capacity_l", "op": "eq", "value": 5},
+       {"field": "material", "op": "eq", "value": "stainless steel"},
+       {"field": "induction_compatible", "op": "eq", "value": true}]}}},
+
+    {"id": "S16", "origin": "new", "tags": ["exact_number", "value", "budget", "compositional"],
+     "variants": {
+       "en": ["SPF 50 sunscreen for oily skin under 600"],
+       "hi_latn": ["Oily skin ke liye SPF 50 sunscreen, 600 tak"],
+       "hi_deva": ["तैलीय त्वचा के लिए SPF 50 सनस्क्रीन, 600 तक"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Sunscreen", "constraints": [
+       {"field": "spf", "op": "eq", "value": 50},
+       {"field": "skin_type", "op": "eq", "value": "oily"},
+       {"field": "price_inr", "op": "lte", "value": 600}]}}},
+
+    {"id": "S17", "origin": "new", "tags": ["negation", "budget", "value", "compositional"],
+     "variants": {
+       "en": ["Festive kurti under 1000, but not sleeveless"],
+       "hi_latn": ["Festive kurti 1000 ke andar, sleeveless nahi chahiye"],
+       "hi_deva": ["त्योहार के लिए कुर्ती 1000 के अंदर, बिना आस्तीन वाली नहीं"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Kurtis", "constraints": [
+       {"field": "occasion", "op": "eq", "value": "festive"},
+       {"field": "sleeve", "op": "not_in", "value": ["sleeveless"]},
+       {"field": "price_inr", "op": "lte", "value": 1000}]}}},
+
+    {"id": "S18", "origin": "new", "tags": ["ranking", "value"],
+     "variants": {
+       "en": ["Cheapest hard-shell cabin trolley"],
+       "hi_latn": ["Sabse sasta hard shell cabin trolley bag"],
+       "hi_deva": ["सबसे सस्ता हार्ड शेल केबिन ट्रॉली बैग"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Trolley Bags", "intent": "cheapest", "constraints": [
+       {"field": "luggage_size", "op": "eq", "value": "cabin"},
+       {"field": "shell", "op": "eq", "value": "hard"}]}}},
+
+    {"id": "S19", "origin": "new", "tags": ["exact_number", "value", "compositional"],
+     "variants": {
+       "en": ["King size cotton bedsheet that comes with two pillow covers"],
+       "hi_latn": ["King size cotton bedsheet do pillow cover ke saath"],
+       "hi_deva": ["किंग साइज़ कॉटन बेडशीट, दो तकिये के कवर के साथ"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Bedsheets", "constraints": [
+       {"field": "bed_size", "op": "eq", "value": "king"},
+       {"field": "material", "op": "eq", "value": "cotton"},
+       {"field": "pillow_covers", "op": "eq", "value": 2}]}}},
+
+    {"id": "S20", "origin": "new", "tags": ["boolean", "negation", "value", "compositional"],
+     "variants": {
+       "en": ["Sulphate-free shampoo for dry hair, but not an onion one"],
+       "hi_latn": ["Dry hair ke liye sulphate free shampoo, onion wala nahi"],
+       "hi_deva": ["रूखे बालों के लिए सल्फ़ेट-फ़्री शैम्पू, प्याज़ वाला नहीं"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Shampoo", "constraints": [
+       {"field": "sulphate_free", "op": "eq", "value": true},
+       {"field": "hair_type", "op": "eq", "value": "dry"},
+       {"field": "key_ingredient", "op": "not_in", "value": ["onion"]}]}}},
+
+    {"id": "S21", "origin": "new", "tags": ["range", "budget"],
+     "variants": {
+       "en": ["Kettles between 800 and 1200 rupees"],
+       "hi_latn": ["800 se 1200 ke beech mein kettle dikhao"],
+       "hi_deva": ["800 से 1200 रुपये के बीच केतली दिखाओ"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Electric Kettles", "constraints": [
+       {"field": "price_inr", "op": "gte", "value": 800},
+       {"field": "price_inr", "op": "lte", "value": 1200}]}}},
+
+    {"id": "S22", "origin": "new", "tags": ["ranking", "value"],
+     "variants": {
+       "en": ["Which is the most expensive glass bottle?"],
+       "hi_latn": ["Sabse mehenga glass bottle kaunsa hai?"],
+       "hi_deva": ["सबसे महंगी काँच की बोतल कौन सी है?"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Water Bottles", "intent": "most_expensive", "constraints": [
+       {"field": "material", "op": "eq", "value": "glass"}]}}},
+
+    {"id": "S23", "origin": "new", "tags": ["unsupported"],
+     "variants": {
+       "en": ["Do you sell mobile phones?"],
+       "hi_latn": ["Mobile phone milta hai kya?"],
+       "hi_deva": ["क्या आप मोबाइल फ़ोन बेचते हैं?"]},
+     "expect": {"route": ["product"], "unsupported": true}},
+
+    {"id": "P01", "origin": "new", "tags": ["policy"],
+     "variants": {
+       "en": ["How many days do I have to return something?"],
+       "hi_latn": ["Return karne ke liye kitne din milte hain?"],
+       "hi_deva": ["सामान वापस करने के लिए कितने दिन मिलते हैं?"]},
+     "expect": {"route": ["policy"]}},
+
+    {"id": "P02", "origin": "new", "tags": ["policy"],
+     "variants": {
+       "en": ["Can I pay cash on delivery?"],
+       "hi_latn": ["Cash on delivery hai kya?"],
+       "hi_deva": ["क्या कैश ऑन डिलीवरी मिलती है?"]},
+     "expect": {"route": ["policy"]}},
+
+    {"id": "P03", "origin": "new", "tags": ["policy", "product_mention"],
+     "variants": {
+       "en": ["Can I return earbuds after opening them?"],
+       "hi_latn": ["Earbuds khol liye toh return ho sakte hain kya?"],
+       "hi_deva": ["ईयरबड्स खोलने के बाद वापस हो सकते हैं क्या?"]},
+     "expect": {"route": ["policy", "both"]}},
+
+    {"id": "M01", "origin": "review", "tags": ["mixed"],
+     "variants": {
+       "en": ["Recommend an electric kettle and explain your return policy"],
+       "hi_latn": ["Ek electric kettle suggest karo aur return policy bhi batao"],
+       "hi_deva": ["एक इलेक्ट्रिक केतली सुझाओ और रिटर्न पॉलिसी भी बताओ"]},
+     "expect": {"route": ["both"], "plan": {"sub_category": "Electric Kettles", "constraints": []}}},
+
+    {"id": "M02", "origin": "new", "tags": ["mixed", "budget", "value"],
+     "variants": {
+       "en": ["I need a steel bottle under 500, and how long does delivery take?"],
+       "hi_latn": ["500 ke andar steel bottle chahiye, aur delivery mein kitne din lagenge?"],
+       "hi_deva": ["500 के अंदर स्टील की बोतल चाहिए, और डिलीवरी में कितने दिन लगेंगे?"]},
+     "expect": {"route": ["both"], "plan": {"sub_category": "Water Bottles", "constraints": [
+       {"field": "material", "op": "eq", "value": "stainless steel"},
+       {"field": "price_inr", "op": "lte", "value": 500}]}}},
+
+    {"id": "M03", "origin": "new", "tags": ["mixed", "exact_number"],
+     "variants": {
+       "en": ["Show 10000 mAh power banks and tell me how warranty claims work"],
+       "hi_latn": ["10000 mAh ke power bank dikhao aur warranty claim kaise karte hain batao"],
+       "hi_deva": ["10000 mAh के पावर बैंक दिखाओ और वारंटी क्लेम कैसे करते हैं बताओ"]},
+     "expect": {"route": ["both"], "plan": {"sub_category": "Power Banks", "constraints": [
+       {"field": "capacity_mah", "op": "eq", "value": 10000}]}}},
+
+    {"id": "L01", "origin": "review", "tags": ["language_request", "budget"],
+     "variants": {
+       "en": ["Kettle under 1000 please"],
+       "hi_latn": ["Please reply in English. Kettle chahiye 1000 ke andar"],
+       "hi_deva": ["कृपया अंग्रेज़ी में जवाब दें। 1000 के अंदर केतली चाहिए"]},
+     "expect": {"route": ["product"], "reply_language": {"en": "english", "hi_latn": "english", "hi_deva": "english"},
+       "plan": {"sub_category": "Electric Kettles", "constraints": [{"field": "price_inr", "op": "lte", "value": 1000}]}}},
+
+    {"id": "L02", "origin": "new", "tags": ["language_request"],
+     "variants": {
+       "en": ["Please answer in Hindi: show me yoga mats"],
+       "hi_latn": ["Hindi mein batao, yoga mat dikhao"],
+       "hi_deva": ["हिंदी में बताओ, योगा मैट दिखाओ"]},
+     "expect": {"route": ["product"], "reply_language": {"en": "hindi", "hi_latn": "hindi", "hi_deva": "hindi"},
+       "plan": {"sub_category": "Yoga Mats", "constraints": []}}},
+
+    {"id": "T01", "origin": "new", "tags": ["multi_turn", "correction", "budget"],
+     "variants": {
+       "en": ["Show me electric kettles under 1500", "Actually make it under 1000"],
+       "hi_latn": ["1500 ke andar electric kettle dikhao", "Nahi, 1000 ke andar karo"],
+       "hi_deva": ["1500 के अंदर इलेक्ट्रिक केतली दिखाओ", "नहीं, 1000 के अंदर कर दो"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Electric Kettles", "constraints": [
+       {"field": "price_inr", "op": "lte", "value": 1000}]}}},
+
+    {"id": "T02", "origin": "new", "tags": ["multi_turn", "negation"],
+     "variants": {
+       "en": ["Show me water bottles", "Skip the pink and purple ones"],
+       "hi_latn": ["Water bottle dikhao", "Pink aur purple wali mat dikhao"],
+       "hi_deva": ["पानी की बोतलें दिखाओ", "गुलाबी और बैंगनी वाली मत दिखाओ"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Water Bottles", "constraints": [
+       {"field": "colour", "op": "not_in", "value": ["pink", "purple"]}]}}},
+
+    {"id": "T03", "origin": "new", "tags": ["multi_turn", "removal"],
+     "variants": {
+       "en": ["Black wallets for men", "Colour doesn't matter actually"],
+       "hi_latn": ["Gents ke liye black wallet", "Colour se farak nahi padta"],
+       "hi_deva": ["पुरुषों के लिए काला वॉलेट", "रंग से कोई फ़र्क नहीं पड़ता"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Wallets", "constraints": [
+       {"field": "gender", "op": "eq", "value": "men"}]}}},
+
+    {"id": "T04", "origin": "new", "tags": ["multi_turn", "refinement", "min_bound"],
+     "variants": {
+       "en": ["Yoga mats under 800", "Only 8 mm or thicker"],
+       "hi_latn": ["800 ke andar yoga mat", "Sirf 8 mm ya usse mote wale"],
+       "hi_deva": ["800 के अंदर योगा मैट", "सिर्फ़ 8 mm या उससे मोटे वाले"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Yoga Mats", "constraints": [
+       {"field": "price_inr", "op": "lte", "value": 800},
+       {"field": "thickness_mm", "op": "gte", "value": 8}]}}},
+
+    {"id": "T05", "origin": "new", "tags": ["multi_turn", "correction", "value"],
+     "variants": {
+       "en": ["Glass kettle please", "Actually steel instead of glass"],
+       "hi_latn": ["Glass ki kettle chahiye", "Nahi, glass ki jagah steel wali"],
+       "hi_deva": ["काँच की केतली चाहिए", "नहीं, काँच की जगह स्टील वाली"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Electric Kettles", "constraints": [
+       {"field": "material", "op": "eq", "value": "stainless steel"}]}}},
+
+    {"id": "T06", "origin": "new", "tags": ["multi_turn", "recipient", "correction", "unisex"],
+     "variants": {
+       "en": ["Show deodorants for my husband", "Sorry, it's for my sister, not him"],
+       "hi_latn": ["Pati ke liye deo dikhao", "Sorry, behen ke liye hai, unke liye nahi"],
+       "hi_deva": ["पति के लिए डियो दिखाओ", "माफ़ करना, बहन के लिए है, उनके लिए नहीं"]},
+     "expect": {"route": ["product"], "plan": {"sub_category": "Deodorants & Perfumes", "constraints": [
+       {"field": "gender", "op": "in", "value": ["women", "unisex"]}]}}}
+  ]
+}

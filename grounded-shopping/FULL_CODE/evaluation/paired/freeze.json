@@ -1,0 +1,15 @@
+{
+  "frozen": "2026-10-30",
+  "cases": 37,
+  "variants": 111,
+  "turns": 129,
+  "by_origin": {
+    "review": 7,
+    "new": 30
+  },
+  "sha256": {
+    "evaluation/paired/cases.json": "43a4013e08b3aa7bc784f002cb2a83923c927bff6395652d51148ec1d4002bfb",
+    "evaluation/run_paired.py": "12c0be97b0986c90cb7009f91b594b119fa4da9a044a797b5c5c99486e6650f0"
+  },
+  "rule": "Frozen before any V2.3 interpretation change. Never edit cases or expectations to fit predictions; never tune on its failures. Authored by Claude after reading the external review: report origin=review cases separately from origin=new."
+}
