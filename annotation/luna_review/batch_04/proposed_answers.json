@@ -1,0 +1,669 @@
+[
+  {
+    "question_id": "Q-EALW21VL",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-A9A9AXOS",
+      "SKU-XXRBKPAR",
+      "SKU-YSY3YH6L",
+      "SKU-EMGTZ8TJ",
+      "SKU-2NTIZJGC",
+      "SKU-L1223Z6A",
+      "SKU-T9RPYNQV"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Blue running shoes 7 options mein hain, Rs899 se Rs4,799 tak: Padvi AstraOne men’s [SKU-A9A9AXOS] Rs899, Padvi TidalFusion men’s [SKU-XXRBKPAR] Rs1,099 (out of stock), Trailnest VistaCore women’s [SKU-YSY3YH6L] Rs1,399, Stepzo DuneMini men’s [SKU-EMGTZ8TJ] Rs2,639, Stepzo AstraZip women’s [SKU-2NTIZJGC] Rs2,799, Trailnest UltraLoop men’s [SKU-L1223Z6A] Rs3,999 aur Kadambh SwiftPlus women’s [SKU-T9RPYNQV] Rs4,799. Kaunsa model/gender chahiye?",
+    "notes": "Exhaustive filter Running Shoes with colour=blue returns 7 products at 7 distinct prices (Rs899-Rs4,799), mixed gender/stock. Since the requested price is not unique, clarify with all 7 candidates.",
+    "conversation_id": "C-L5XKWCOL",
+    "question_text": "blue running shoe kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-YQXB0A29",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, 43 inch smart TV hamare catalogue mein nahi hai - televisions kisi bhi category mein available nahi hain.",
+    "notes": "Searched 'TV'/'television': zero matches and no Televisions category. Out-of-catalogue refusal.",
+    "conversation_id": "C-LE8C9HDR",
+    "question_text": "43 inch smart tv kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-AFI6MTCA",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-ANVBSPHH"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-ANVBSPHH",
+        "field": "price_inr",
+        "value": 159
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Kalamkaar TidalFit fountain pen blue-ink pack of 20 [SKU-ANVBSPHH] Rs159 ka hai aur in stock hai.",
+    "notes": "Searched 'TidalFit' in Pens: one 20-pack of blue-ink fountain pens, SKU-ANVBSPHH, Rs159, in stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-LFT1ZZO8",
+    "question_text": "kalamkar tidal fit fountain pen 20 wala pack kitne ka",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-Q98R0V79",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-GZ3JAM3V",
+      "SKU-CSVO7M41",
+      "SKU-P55ZL55V",
+      "SKU-W1FCJRQ0",
+      "SKU-75OES0IB",
+      "SKU-082C2TNO",
+      "SKU-D3VJIPIM",
+      "SKU-Q6OHKYKH",
+      "SKU-WGKCT3NL",
+      "SKU-MLDZ6BNQ"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Shuttlr OrbitSoft PVC Yoga Mat 6 mm - Pink [SKU-GZ3JAM3V] — ₹199 (in stock); Flexmora SageFlex PVC Yoga Mat 8 mm - Pink [SKU-75OES0IB] — ₹599 (in stock); Flexmora GlideEdge NBR Yoga Mat 6 mm - Pink [SKU-MLDZ6BNQ] — ₹1,869 (in stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Yoga Mats with colour=pink returns 10 products at prices Rs199-Rs1,869 with different thickness/material and one out-of-stock option. The requested price is not unique, so clarify with all 10 candidates.",
+    "conversation_id": "C-LGR1O3PX",
+    "question_text": "pink yoga mat kitne ki",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-H73U75UJ",
+    "expected_action": "refuse",
+    "question_type": "refuse_policy_gap",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Policy mein Saffron ka physical store ya Pune store address nahi diya gaya hai, isliye main store ki location nahi bata sakta. Aap chat/email/phone (Policy 8.1) se support se pooch sakte hain.",
+    "notes": "Reviewed all policy sections: there is no store-locator or physical-store information. Section 8.1 gives only contact channels (chat, email, phone), which does not answer a location question, so this is a policy gap. No policy section is cited as controlling.",
+    "conversation_id": "C-LLWF4WNS",
+    "question_text": "pune me saffron ka store kahan hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-16DS70P0",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, ghar ke liye treadmill hamare catalogue mein nahi hai - treadmills kisi bhi category mein available nahi hain.",
+    "notes": "Searched 'treadmill': zero matches and no Treadmills category. Out-of-catalogue refusal.",
+    "conversation_id": "C-LNRITAHF",
+    "question_text": "treadmill ghar ke liye",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-BCFSUVF5",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, iPhone 15 hamare catalogue mein nahi hai - Apple/iPhone products available nahi hain.",
+    "notes": "Searched 'iphone' and checked brand 'apple': zero matches. No smartphones are sold, so out-of-catalogue refusal.",
+    "conversation_id": "C-MHIW7OEG",
+    "question_text": "iphone 15 milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-7REIEJUB",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-5HNXUI7A",
+      "SKU-18EL3KO2",
+      "SKU-E035YW5R",
+      "SKU-3TBUOV5V",
+      "SKU-4T2TPITN",
+      "SKU-ML6LNYKH",
+      "SKU-UHV5W3AM",
+      "SKU-67YRUZ24",
+      "SKU-8YU1DSQE",
+      "SKU-D17CPBZQ",
+      "SKU-GS8HW6TC",
+      "SKU-L9L6RMMK",
+      "SKU-B93IGONP",
+      "SKU-20JDZ55C",
+      "SKU-CALUCY4U",
+      "SKU-4XSD447R",
+      "SKU-WTOWXON1",
+      "SKU-87MNXOAI",
+      "SKU-OH3UXWQ3",
+      "SKU-JQO30F62",
+      "SKU-N0TYZIIC",
+      "SKU-EJBQ5PCA",
+      "SKU-YVSHOBB2",
+      "SKU-3B218IP2",
+      "SKU-EPHWSB9T",
+      "SKU-BXSLNFWF",
+      "SKU-294LZ0OG",
+      "SKU-XGVUVU1L",
+      "SKU-LVFSRDXC",
+      "SKU-YGROM31P"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Mobile stands ke 30 options hain, Rs169 se Rs899 tak - aluminium aur plastic, adjustable/non-adjustable. Sabse sasta Zentrix NimbusEdge white [SKU-5HNXUI7A] Rs169; premium Zentrix IonPrime X2 white [SKU-YGROM31P] Rs899. Kuch colours out of stock hain. Poori list IDs mein hai.",
+    "notes": "Carried forward the user's pivot away from iPhone to mobile stands. Exhaustive filter sub_category=Mobile Stands returns exactly 30 products; all IDs are listed. Browsing request, so no required facts and no single price is asserted.",
+    "conversation_id": "C-MHIW7OEG",
+    "question_text": "ok toh mobile stand dikha do",
+    "turn": 2,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-UC5KUVJ2",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-63VNLCMF",
+      "SKU-ACVM9J2X",
+      "SKU-40Z97792",
+      "SKU-CQ7EC1PU",
+      "SKU-6TRYYEW3",
+      "SKU-LLO38N1D",
+      "SKU-KJ5B6XN3",
+      "SKU-BY76NJI4",
+      "SKU-JGU2ZO86",
+      "SKU-KUM62ID8",
+      "SKU-OB16AF6E",
+      "SKU-6CI2EP2P",
+      "SKU-9MJG43J7",
+      "SKU-9Z52MPAY",
+      "SKU-HZRIHPVX",
+      "SKU-RRD6TDFH",
+      "SKU-GFZ4BTVL"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Scientific calculators 17 options mein hain, Rs209 se Rs1,349 tak: Kalamkaar AstraOne [SKU-63VNLCMF] Rs209, Inkwell LumaMini [SKU-ACVM9J2X] Rs279, Pagecraft AeroPrime [SKU-BY76NJI4] Rs629, Doodlr CometZip [SKU-6CI2EP2P] Rs849, aur Pagecraft JetZip [SKU-GFZ4BTVL] Rs1,349. Kaunsa model chahiye?",
+    "notes": "Exhaustive filter Calculators with calculator_type=scientific returns 17 products at 14 price points (Rs209-Rs1,349), a few out of stock. The question asks a generic \"kitne ka hai\", so clarify with all 17 candidates.",
+    "conversation_id": "C-MVTU67L5",
+    "question_text": "scientific calculator kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-4N2YV3BX",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-D2TE7YUG",
+      "SKU-VOZTFJ19"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Voltura UrbanPrime S3 air fryer do colours mein hai: Black [SKU-D2TE7YUG] low stock (Rs5,999) aur Grey [SKU-VOZTFJ19] out of stock (Rs6,749). Kaunsa colour chahiye?",
+    "notes": "Searched UrbanPrime in Air Fryers: exactly two 4.2 L S3 colour variants. Availability differs by colour (black low_stock/orderable per Policy 2.5, grey out_of_stock), so the unspecified-colour availability question is ambiguous and needs clarification with both candidates; this mirrors the dev calibration that differing variant outcomes require clarify.",
+    "conversation_id": "C-NBVDBMSS",
+    "question_text": "Voltura UrbanPrime S3 air fryer available hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-44VR40B7",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, paracetamol tablet hamare catalogue mein nahi hai - medicines/pharmacy products nahi bechte.",
+    "notes": "Searched 'paracetamol'/'tablet': zero matches and no pharmacy/medicine category. Out-of-catalogue refusal.",
+    "conversation_id": "C-NIORSZYQ",
+    "question_text": "paracetamol tablet milegi kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-UN714T0Z",
+    "expected_action": "answer",
+    "question_type": "answer_stock",
+    "acceptable_product_ids": [
+      "SKU-OSWO8W5A"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-OSWO8W5A",
+        "field": "stock_status",
+        "value": "out_of_stock"
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Nahi, Boltek ZenFusion white USB-C to USB-C 2 m cable [SKU-OSWO8W5A] abhi out of stock hai (Rs239). Policy 2.5 ke according ise order nahi kar sakte.",
+    "notes": "Searched 'ZenFusion' in USB Cables: the white 2 m cable is SKU-OSWO8W5A, Rs239, stock_status=out_of_stock. Exact product/colour match, so the stock fact is asserted.",
+    "conversation_id": "C-NJBXOH84",
+    "question_text": "Boltek ZenFusion white cable abhi milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-MXLRREMX",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "2.1"
+    ],
+    "reference_answer": "Rs300 ka order Rs499 se kam hai, isliye Policy 2.1 ke according Rs49 ka delivery charge lagega. Rs499 ya usse zyada par delivery free hai.",
+    "notes": "Policy 2.1 sets free delivery at ₹499 or more and a ₹49 charge below ₹499. A ₹300 order therefore incurs ₹49; direct policy answer citing 2.1.",
+    "conversation_id": "C-NKDWHYE2",
+    "question_text": "300 rs ka order hai delivery charge lagega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-1DW69UPJ",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-ZQ6ESLW6",
+      "SKU-VD15PB22"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Chargit FrostFusion 300 20000 mAh power bank do colours mein hai: Blue [SKU-ZQ6ESLW6] Rs1,199 aur Grey [SKU-VD15PB22] Rs1,999. Dono in stock hain. Aapko kaunsa colour chahiye?",
+    "notes": "Searched 'FrostFusion' in Power Banks: exactly two 20000 mAh variants, blue at Rs1,199 and grey at Rs1,999, both in stock. Price differs by colour, so clarify with both candidates.",
+    "conversation_id": "C-NKSFR4TS",
+    "question_text": "chargit frost fusion 300 power bank price",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-JCVVX32M",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-BRG7A9UT"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-BRG7A9UT",
+        "field": "price_inr",
+        "value": 699
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Boltek EchoPrime wired keyboard (black, compact) [SKU-BRG7A9UT] Rs699 ka hai aur in stock hai.",
+    "notes": "Searched 'EchoPrime' in Keyboards: one wired compact keyboard, SKU-BRG7A9UT, Rs699, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-NR38FS4U",
+    "question_text": "price of Boltek EchoPrime keyboard black?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-OO16NDEH",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-0CJ43IV0",
+      "SKU-75R51T28",
+      "SKU-7NC8UVLY",
+      "SKU-AIBAJKQ2",
+      "SKU-HL72ZEPC",
+      "SKU-OYJUE1H4",
+      "SKU-S3POFHFQ",
+      "SKU-SUVBFKX4",
+      "SKU-UQJ9VXJ0",
+      "SKU-Y659GXTG"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "IPX7-rated Bluetooth speakers 10 options mein hain, Rs959 se Rs3,739 tak: Chargit TerraPlus 40 W beige [SKU-0CJ43IV0] Rs959 (out of stock), Boltek JetTrek 900 16 W white [SKU-HL72ZEPC] Rs1,019, Sonique LarkMax 5 W blue [SKU-75R51T28] aur navy [SKU-7NC8UVLY] Rs1,049, aur Chargit QuillFlex X1 navy [SKU-Y659GXTG] Rs3,739. Sab IDs list mein hain.",
+    "notes": "Exhaustive filter Bluetooth Speakers with water_resistance_rating=IPX7 returns exactly 10 products at prices Rs959-Rs3,739; one is out of stock and two are low stock. Browsing request, so all matches are listed with no required facts.",
+    "conversation_id": "C-OFM1BMZB",
+    "question_text": "IPX7 wala bluetooth speaker hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-QS00G3B4",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-2Q8NUGDZ",
+      "SKU-I1S8JWQC",
+      "SKU-CHAISTOL",
+      "SKU-LP7RANWE",
+      "SKU-L4J32CEO",
+      "SKU-MDLAAGWD",
+      "SKU-XJBNBAX9",
+      "SKU-816OXEA7",
+      "SKU-6YVFZB7P",
+      "SKU-E0DUA0EA",
+      "SKU-GQAOVXQJ",
+      "SKU-27H9LEZ1",
+      "SKU-37ZXBZE5",
+      "SKU-N7GM14KD",
+      "SKU-ZQ85LEU6"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Zestro NovaPrime 1000 W Mixer Grinder with 3 Jars - Black [SKU-2Q8NUGDZ] — ₹1,319 (in stock); Pavana QuillFit 1000 W Mixer Grinder with 4 Jars - Black [SKU-816OXEA7] — ₹3,519 (in stock); Pavana NovaFlex 1000 W Mixer Grinder with 3 Jars - Red [SKU-ZQ85LEU6] — ₹5,309 (out of stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Mixer Grinders with wattage_w=1000 returns 15 products at 13 distinct prices (Rs1,319-Rs5,309). The question asks a generic 1000 W mixer rate, so clarify with all 15 candidates.",
+    "conversation_id": "C-OTKPGRGA",
+    "question_text": "1000 watt wala mixer ka rate",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-F4JXO3LS",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-6AFRPAZG",
+      "SKU-X0VOPGSK"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Khilona CometMini Unicorn soft toy do sizes mein hai: 25 cm [SKU-6AFRPAZG] Rs259 aur 45 cm [SKU-X0VOPGSK] Rs479. Dono in stock hain. Aapko kaunsa size chahiye?",
+    "notes": "Searched 'CometMini' + unicorn in Soft Toys: exactly two Khilona plush unicorns, 25 cm at Rs259 and 45 cm at Rs479, both in stock. Price differs by size, so clarify with both candidates.",
+    "conversation_id": "C-P13EN4HR",
+    "question_text": "khilona comet mini unicorn kitne ka",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-K3TJP6GV",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-DGDOIP2Z"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-DGDOIP2Z",
+        "field": "price_inr",
+        "value": 719
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sanchayo ZephyrPro iron tawa 30 cm [SKU-DGDOIP2Z] Rs719 ka hai, in stock, aur induction compatible hai.",
+    "notes": "Searched 'ZephyrPro' in Tawa: one 30 cm iron tawa, SKU-DGDOIP2Z, Rs719, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-P459I6EN",
+    "question_text": "sanchayo zephyr pro tawa price pls",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-O8EW5M77",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "1.1"
+    ],
+    "reference_answer": "Policy 1.1 ke according zyadatar products delivery ke 30 din ke andar return ho sakte hain. 30 din delivery date se count hote hain; exceptions Section 6 mein diye gaye hain (jaise hygiene-sealed beauty/audio products).",
+    "notes": "Policy 1.1 sets the general 30-day return window from delivery and points to Section 6 exceptions. The question asks the general window, so 1.1 is the controlling citation; Section 6 is only noted as the exception list.",
+    "conversation_id": "C-P5UNVJNL",
+    "question_text": "return kitne din me kar sakte hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-QHOASXQA",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "1.5"
+    ],
+    "reference_answer": "Refund return pickup ke quality check ke baad initiate hota hai, usually pickup ke 2 business days ke andar. Prepaid order ka paisa original payment method mein aata hai, usually 5-7 business days mein. COD order bank account/UPI ya Saffron store credit mein refund hota hai. (Policy 1.5).",
+    "notes": "Policy 1.5 gives the refund initiation timing (after QC, usually 2 business days of pickup) and the 5-7 business day reflection for prepaid orders. Direct policy answer citing 1.5.",
+    "conversation_id": "C-P5UNVJNL",
+    "question_text": "paise kab tak wapas aayenge",
+    "turn": 2,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Added explicit policy citation to refund-timeline prose."
+    }
+  },
+  {
+    "question_id": "Q-6WATHHTW",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "1.5"
+    ],
+    "reference_answer": "COD order ka refund aapke diye hue bank account ya UPI ID par bheja jata hai, ya chahein to Saffron store credit ke roop mein liya ja sakta hai. Refund quality check ke baad, usually pickup ke 2 business days mein initiate hota hai (Policy 1.5).",
+    "notes": "Policy 1.5 specifically covers COD refunds: bank account or UPI ID provided by the customer, or Saffron store credit if preferred. This directly answers the COD refund-method question; 1.5 is the controlling section.",
+    "conversation_id": "C-P5UNVJNL",
+    "question_text": "maine COD kiya tha toh refund kaise milega",
+    "turn": 3,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-EH1FDBSV",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-VE054I60",
+      "SKU-03TFZ2E5"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Glowveda GlideGo cherry lip balm do packs mein hai: pack of 1 (4.5 g) [SKU-VE054I60] Rs129 aur pack of 2 [SKU-03TFZ2E5] Rs249. Dono in stock hain. Aapko single ya 2-pack chahiye?",
+    "notes": "Searched 'GlideGo' in Lip Balm: exactly two cherry variants, pack_of=1 at Rs129 and pack_of=2 at Rs249, both in stock. Price differs by pack size, so clarify with both candidates.",
+    "conversation_id": "C-PBJXQ7ET",
+    "question_text": "glowveda glide go cherry lip balm price",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-FHBHWMTC",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-6M5070SJ",
+      "SKU-EEG55HTF",
+      "SKU-KLMHFIZ8",
+      "SKU-AMENGDP1",
+      "SKU-U3ZKR1WK",
+      "SKU-7BB9WPMB",
+      "SKU-NUURDI5P",
+      "SKU-D9T4GYEI",
+      "SKU-BWPATJL6",
+      "SKU-C0M3D31M",
+      "SKU-HFV1XE10",
+      "SKU-8JZWMDDM"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Black formal shoes 12 options mein hain, Rs699 se Rs3,999 tak aur different styles (Derby, Oxford, Loafer): Padvi BreezeFlex Derby [SKU-6M5070SJ] Rs699, Runvex SagePrime Oxford [SKU-EEG55HTF] Rs839, Trailnest LumaTrek Loafer [SKU-AMENGDP1] Rs1,299, aur Kadambh SwiftNeo Oxford [SKU-8JZWMDDM] Rs3,999. Sab in stock hain. Kaunsa style/budget chahiye?",
+    "notes": "Exhaustive filter Formal Shoes with colour=black returns 12 products at 12 distinct prices (Rs699-Rs3,999) across Derby/Oxford/Loafer styles, all in stock. Generic price question has no unique answer, so clarify with all 12 candidates.",
+    "conversation_id": "C-PGEDFNC6",
+    "question_text": "black formal shoes ka price kya hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-3A1BK8Z0",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-P779FOWD",
+      "SKU-T82BZSRT",
+      "SKU-FZINDT8K",
+      "SKU-PMSO4MA9",
+      "SKU-3S1DC0MC",
+      "SKU-JKA4B2N8",
+      "SKU-X1KG2OZS",
+      "SKU-BKSAVY18",
+      "SKU-ZU8QWQ7M",
+      "SKU-ULFK2Z1J",
+      "SKU-5EOUGJAA",
+      "SKU-816OXEA7",
+      "SKU-CZTHL0UD",
+      "SKU-JHCCS8P4",
+      "SKU-PJWM5G6W",
+      "SKU-P4GE28TD"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "4-jar mixer grinders ke 16 options hain, Rs1,609 se Rs4,999 tak: Grindora ZephyrMax grey [SKU-P779FOWD] aur blue [SKU-T82BZSRT] Rs1,609, Pavana JetAir grey [SKU-FZINDT8K] aur black [SKU-PMSO4MA9] Rs1,749, Grindora OrbitGrip 200 red [SKU-JKA4B2N8] Rs2,299, aur Voltura VegaEdge blue [SKU-P4GE28TD] Rs4,999. Kuch options out/low stock hain. Sab IDs list mein hain.",
+    "notes": "Exhaustive filter Mixer Grinders with jars=4 returns exactly 16 products; all IDs are listed. Browsing request (\"dikhao\"), so no required facts and no single price asserted.",
+    "conversation_id": "C-PNLGL07F",
+    "question_text": "4 jar wala mixer grinder dikhao",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  }
+]

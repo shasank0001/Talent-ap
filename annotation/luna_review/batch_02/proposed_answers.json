@@ -1,0 +1,620 @@
+[
+  {
+    "question_id": "Q-XSZ6NVAF",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-EFLQTAG1"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Gharkraft PulseWave 3 L stainless steel pressure cooker [SKU-EFLQTAG1] ki listing mein induction-compatibility attribute nahi diya gaya hai, isliye confirm nahi kar sakta ki yeh induction par chalega.",
+    "notes": "Searched 'PulseWave' + pressure cooker: one 3 L stainless-steel cooker, SKU-EFLQTAG1, Rs1,569, in stock. Attributes are material, lid_type and capacity_l only; no induction_compatible field. Missing attribute makes the question unanswerable, so refuse_unanswerable with the product as evidence.",
+    "conversation_id": "C-76UN4LV2",
+    "question_text": "gharcraft pulse wave 3 litre cooker induction pe chalega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-UP7IZIQF",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, Nike running shoes hamare catalogue mein nahi hain - Nike brand available nahi hai. Doosre brands ke running shoes dekh sakte hain.",
+    "notes": "Brand count for 'nike' is zero and search found no Nike product. Running shoes exist under other brands, but the requested brand is out of catalogue.",
+    "conversation_id": "C-7R0WCHAX",
+    "question_text": "nike running shoes hai kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-GCGS0PKO",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-BY76NJI4"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-BY76NJI4",
+        "field": "price_inr",
+        "value": 629
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Pagecraft AeroPrime scientific calculator [SKU-BY76NJI4] Rs629 ka hai aur in stock hai.",
+    "notes": "Searched 'AeroPrime' in Calculators: exactly one scientific calculator, SKU-BY76NJI4, Rs629, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-7VY0WELU",
+    "question_text": "page craft aero prime scientific calculator kitne ka milega",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-9TCNOOAL",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-QEFTE2L7",
+      "SKU-RZRT55HS"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Tinkorra AstraGo building blocks do pack sizes mein hain: 100 pieces [SKU-QEFTE2L7] Rs2,119 aur 1000 pieces [SKU-RZRT55HS] Rs8,329. Aapko kaunsa pack chahiye?",
+    "notes": "Searched 'AstraGo' in Building Blocks: exactly two Tinkorra sets, 100 pieces at Rs2,119 and 1000 pieces at Rs8,329, both in stock. The requested price differs by pack size, so clarify with both candidates.",
+    "conversation_id": "C-85VRQ4TH",
+    "question_text": "tinkorra astra go blocks kitne ke hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-IJL3PG1X",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-0NQK3ONC",
+      "SKU-DPED33ZZ",
+      "SKU-L90RRA30",
+      "SKU-MWZWTFPY"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Kesariya Utsav kurta ke 4 cotton-blend variants hain, stock alag hai: Blue [SKU-0NQK3ONC] Rs999 in stock; Purple [SKU-DPED33ZZ] aur White [SKU-L90RRA30] Rs749 each out of stock; Lavender [SKU-MWZWTFPY] Rs749 in stock. Kaunsa colour chahiye?",
+    "notes": "Searched 'Utsav' in Kurtas and isolated the four Kesariya cotton-blend variants. Prices are Rs999 (blue) and Rs749 (purple/white/lavender), and availability differs (blue/lavender in stock, purple/white out). Since the answer to 'stock me hai?' depends on colour, clarify with all four candidates.",
+    "conversation_id": "C-89C86613",
+    "question_text": "Kesariya Utsav kurta stock me hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-7QL6AVO5",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-V13VL1QN",
+      "SKU-E977JMUL",
+      "SKU-OA1TL3VN",
+      "SKU-EZ255Y69",
+      "SKU-ZLQGL7DK",
+      "SKU-19WZLHOO",
+      "SKU-0DJM2EHL",
+      "SKU-LLR9JLP6",
+      "SKU-GYAL5XPT",
+      "SKU-WJMG4TLR",
+      "SKU-Y3AJ1V31",
+      "SKU-84KPJ2TC",
+      "SKU-CVLEQ2WI",
+      "SKU-IFU67LF9",
+      "SKU-9F7UIPPA",
+      "SKU-XJ4G88X5",
+      "SKU-JGD5HRL7",
+      "SKU-ST0QKHOK",
+      "SKU-462EAI5Q",
+      "SKU-5G48O483",
+      "SKU-U9AHSVWV",
+      "SKU-Q0MWO86X",
+      "SKU-U48PVXID",
+      "SKU-YKXCL2D0",
+      "SKU-6GF2TAG0",
+      "SKU-LG47OQP8",
+      "SKU-5SK0K7ZY",
+      "SKU-ASPBKZPN",
+      "SKU-82E7W0IG",
+      "SKU-SVO1JEV7",
+      "SKU-XMZG8XAV",
+      "SKU-X9J71GNG"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Ironnest SwiftEdge Kashmir Willow Cricket Bat Tennis Ball - Size 6 [SKU-V13VL1QN] — ₹319 (in stock); Flexmora VistaEdge Kashmir Willow Cricket Bat Leather Ball - Size SH [SKU-ST0QKHOK] — ₹849 (in stock); Ironnest PixelPro Kashmir Willow Cricket Bat Leather Ball - Size 6 [SKU-X9J71GNG] — ₹1,899 (in stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Cricket Bats with willow=Kashmir returns 32 products across sizes 5/6/SH and tennis/leather ball types, priced Rs319-Rs1,899. Because the requested 'rate' differs by variant, this is a price lookup with ambiguity, so clarify with all 32 candidates rather than asserting one price.",
+    "conversation_id": "C-89IK7R6I",
+    "question_text": "kashmir willow bat ka rate kya hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-G7XBIT2N",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, 1.5 ton AC hamare catalogue mein nahi hai - air conditioners kisi bhi category mein available nahi hain.",
+    "notes": "Searched 'AC'/'air conditioner' and checked sub-categories: there is no Air Conditioners category or any AC product in the catalogue. Out-of-catalogue refusal.",
+    "conversation_id": "C-8RCN65W0",
+    "question_text": "1.5 ton AC kitne ka",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-OW3H9TWN",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-2NTIZJGC"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Stepzo AstraZip blue women’s running shoes [SKU-2NTIZJGC] ki listing mein water-resistant/waterproof attribute nahi diya gaya hai, isliye confirm nahi kar sakta ki yeh waterproof hain.",
+    "notes": "Searched 'AstraZip' in Running Shoes: the blue women's pair is SKU-2NTIZJGC, Rs2,799, in stock. Its attributes cover gender, upper/sole material, closure, sizes and colour but omit water_resistant. The orange/red AstraZip variants also lack the field. Missing attribute means unanswerable, not false, so refuse_unanswerable with the product as evidence.",
+    "conversation_id": "C-8TDIOR7E",
+    "question_text": "stepzo astra zip blue running shoe waterproof hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-FTJKC20S",
+    "expected_action": "answer",
+    "question_type": "answer_stock",
+    "acceptable_product_ids": [
+      "SKU-Z64FV2LM"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-Z64FV2LM",
+        "field": "stock_status",
+        "value": "low_stock"
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Haan, Saanjh Saawan green men’s cotton kurta [SKU-Z64FV2LM] stock mein hai, lekin stock low hai - sirf kuch units bachi hain (Rs2,379).",
+    "notes": "Searched 'Saawan' in Kurtas: the green men's cotton kurta is SKU-Z64FV2LM, Rs2,379, stock_status=low_stock. Policy 2.5 defines low stock as a few units left, so it is still available; the stock fact is asserted.",
+    "conversation_id": "C-8UHIO437",
+    "question_text": "Saanjh Saawan green kurta stock me hai kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-NKY4MFFV",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-UNMM4J8S"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-UNMM4J8S",
+        "field": "price_inr",
+        "value": 499
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Zentrix GlidePrime 300 18 W USB-C wall charger (black) [SKU-UNMM4J8S] Rs499 ka hai, in stock, 2 ports aur cable included.",
+    "notes": "Searched 'GlidePrime' in Chargers: one 18 W USB-C wall charger, SKU-UNMM4J8S, Rs499, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-9KBHW1BJ",
+    "question_text": "zentrix glide prime 300 charger ka price?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-NZY9V2L6",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-71Z2UMJR",
+      "SKU-KSS7K1CC",
+      "SKU-OGM3YMIS",
+      "SKU-R84GOXPQ",
+      "SKU-3QK5XXSB",
+      "SKU-DVR7YMLT",
+      "SKU-POIXF173",
+      "SKU-AR9OCZIC",
+      "SKU-NXCPL9OC",
+      "SKU-ZQ6ESLW6",
+      "SKU-H4634CVX",
+      "SKU-4YBWP6UF",
+      "SKU-HFVQ4O0O",
+      "SKU-OULREDVJ",
+      "SKU-GQW7LW8H",
+      "SKU-4H3TWQCP",
+      "SKU-VD15PB22"
+    ],
+    "policy_sections": [],
+    "reference_answer": "20000 mAh power banks 17 variants mein hain, Rs639 se Rs1,999 tak. Sabse sasta Chargit BlazeMax 300 black [SKU-71Z2UMJR] Rs639 hai; doosri extreme Chargit FrostFusion 300 grey [SKU-VD15PB22] Rs1,999. Aapko kaunsa model/budget chahiye?",
+    "notes": "Exhaustive filter capacity_mah=20000 returns 17 products with 14 distinct prices from Rs639 to Rs1,999. The question asks for \"the price\" of a generic 20000 mAh power bank, which is not unique, so clarification with all 17 candidates is required.",
+    "conversation_id": "C-9WGGSFM0",
+    "question_text": "20000 mah power bank ka price",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-B8AO5EPW",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-14QQT6D3",
+      "SKU-ENVZXPWS",
+      "SKU-O5S70SF1",
+      "SKU-CE5X9XT1",
+      "SKU-LIID7U9A",
+      "SKU-MIX99CJC",
+      "SKU-HA9UMZQV"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Rs500 se kam ke 7 wireless mice hain: Sonique AstraGo blue [SKU-14QQT6D3] aur grey [SKU-O5S70SF1] Rs319; Boltek TerraZip X1 grey [SKU-ENVZXPWS] Rs319; Wavefin UrbanRun grey [SKU-CE5X9XT1] aur blue [SKU-LIID7U9A] Rs419; Wavefin BlazeGrip 300 blue [SKU-MIX99CJC] Rs479; Wavefin UrbanRun white [SKU-HA9UMZQV] Rs499. Kuch colours out of stock hain.",
+    "notes": "Exhaustive filter Computer Mouse with connectivity=wireless and price_inr<500 returns exactly 7 products (prices inclusive of Rs499). Browsing request, so all matches are listed, including out-of-stock colours; required_facts is empty.",
+    "conversation_id": "C-A1TW4230",
+    "question_text": "wireless mouse 500 se kam me",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-EAJHV6TK",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "2.5"
+    ],
+    "reference_answer": "Nahi, out-of-stock item pre-order ya back-order nahi kar sakte. Policy 2.5 ke according out-of-stock products order nahi ho sakte; stock aane ka wait karna hoga.",
+    "notes": "Policy 2.5 explicitly says out-of-stock products cannot be ordered and the store does not take pre-orders or back-orders. Direct policy answer with 2.5.",
+    "conversation_id": "C-ACP8XHIG",
+    "question_text": "out of stock wala item pre order kar sakte?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-PNVLFI30",
+    "expected_action": "answer",
+    "question_type": "answer_stock",
+    "acceptable_product_ids": [
+      "SKU-QZRRH2G5"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-QZRRH2G5",
+        "field": "stock_status",
+        "value": "out_of_stock"
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Nahi, Northline GlideTrek orange kurti [SKU-QZRRH2G5] abhi out of stock hai (Rs899). Policy 2.5 ke according ise order nahi kar sakte.",
+    "notes": "Searched 'GlideTrek' in Kurtis: the orange variant is SKU-QZRRH2G5, Rs899, stock_status=out_of_stock. Other GlideTrek colours are in stock but the requested orange is not, so this is a precise stock answer, not a clarification.",
+    "conversation_id": "C-ADK74U1H",
+    "question_text": "Northline GlideTrek orange kurti available h kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-82YV25PF",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-D6HMNBON"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Tulsiya KiteDash SPF 50 sunscreen 100 ml [SKU-D6HMNBON] ki listing mein water-resistance rating nahi hai, isliye confirm nahi kar sakta ki swimming ke time chalega.",
+    "notes": "Searched 'KiteDash' in Sunscreen: one SPF 50, 100 ml product, SKU-D6HMNBON, Rs1,399, in stock. Attributes are spf, pa_rating, skin_type and volume_ml only; no water_resistant or water-resistance rating. Missing attribute makes the swimming question unanswerable, so refuse_unanswerable with the product as evidence.",
+    "conversation_id": "C-AT06PD4A",
+    "question_text": "Tulsiya KiteDash sunscreen swimming ke time chalega? water resistant hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-WLMZBXVK",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-1LI14JKM"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-1LI14JKM",
+        "field": "price_inr",
+        "value": 449
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Stepzo AeroOne men’s sandals (black, velcro) [SKU-1LI14JKM] Rs449 ke hain aur in stock hain.",
+    "notes": "Searched 'AeroOne' in Sandals: one men's black velcro sandal, SKU-1LI14JKM, Rs449, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-BBU75X8D",
+    "question_text": "stepzo aero one sandal kitne ki h",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-NB4W13P1",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-7SZMI6NN"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-7SZMI6NN",
+        "field": "paraben_free",
+        "value": false
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Nahi, Herbique RippleAir Shea Butter body lotion 400 ml [SKU-7SZMI6NN] paraben free nahi hai - catalogue mein paraben_free=false hai.",
+    "notes": "Searched 'RippleAir' in Body Lotion: one 400 ml shea-butter lotion, SKU-7SZMI6NN, Rs449, in stock. The attribute explicitly says paraben_free=false, so this is a grounded negative answer, not a missing attribute.",
+    "conversation_id": "C-BO6H3SW9",
+    "question_text": "herbique ripple air body lotion paraben free hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-741UXCOR",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-W7V6UM60"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-W7V6UM60",
+        "field": "price_inr",
+        "value": 1759
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sabse sasta hard-shell cabin trolley Ghoomo BreezeCore brown [SKU-W7V6UM60] hai, Rs1,759 mein; yeh in stock hai.",
+    "notes": "Exhaustive filter Trolley Bags with shell=hard and luggage_size=cabin. Sorted by price: SKU-W7V6UM60 is cheapest at Rs1,759 (next hard-shell cabin is SKU-A82ZBDAL Rs2,079). All matches checked.",
+    "conversation_id": "C-BOO7J96P",
+    "question_text": "cheapest hard shell cabin trolley bag?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-WCXL9NPW",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have running shoes below ₹500 in this catalogue.",
+    "notes": "Exhaustive filter Running Shoes with price_inr<500 returns zero products; the cheapest running shoe overall is SKU-G0ASP2KW at Rs559. The requested price band has no catalogue match, so refuse_out_of_catalogue.",
+    "conversation_id": "C-C9FH8U1C",
+    "question_text": "running shoes 500 se kam me",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Removed an uncited alternative price; retained requested-budget no-match refusal."
+    }
+  },
+  {
+    "question_id": "Q-5BE894Y9",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-CRV8R4RH"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Packwell SwiftEdge purple 25 L backpack [SKU-CRV8R4RH] ki listing mein water-resistant attribute nahi diya gaya hai, isliye confirm nahi kar sakta ki baarish mein bheeg jayega ya nahi.",
+    "notes": "Searched 'SwiftEdge' in Backpacks: the purple 25 L variant is SKU-CRV8R4RH, Rs1,519, in stock, with attributes capacity, material, compartments and colour only. No water_resistant field, unlike some other backpacks. Missing attribute = unanswerable, so refuse_unanswerable with product evidence.",
+    "conversation_id": "C-D8SS7SM3",
+    "question_text": "packwell swift edge purple backpack baarish me bhig jayega? water resistant hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-5J9MELVU",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-D26TQQE6",
+      "SKU-IQZ9UO1G"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Groomex VegaRun sunscreen do sizes mein hai: 50 ml [SKU-IQZ9UO1G] Rs299 aur 100 ml [SKU-D26TQQE6] Rs469, dono SPF 30 aur in stock. Aapko kaunsa size chahiye?",
+    "notes": "Searched 'VegaRun' in Sunscreen: exactly two SPF 30 variants, 50 ml at Rs299 and 100 ml at Rs469, both in stock. Since the requested price depends on pack size, clarify with both candidates.",
+    "conversation_id": "C-DDGYU6DQ",
+    "question_text": "Groomex VegaRun sunscreen kitne ka",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-2JDZB59S",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-6CI2EP2P"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-6CI2EP2P",
+        "field": "warranty_months",
+        "value": 12
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Doodlr CometZip scientific calculator [SKU-6CI2EP2P] par 12 months ki warranty hai.",
+    "notes": "Searched 'CometZip' in Calculators: one Doodlr scientific calculator, SKU-6CI2EP2P, Rs849, in stock, warranty_months=12. Warranty fact asserted.",
+    "conversation_id": "C-DJLR57GL",
+    "question_text": "doodlr comet zip calculator ki warranty kitni hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-72YC7U7H",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-7AO5BHBJ"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-7AO5BHBJ",
+        "field": "price_inr",
+        "value": 799
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sabse sasta induction cooktop Zestro BreezeMini X1 1600 W white [SKU-7AO5BHBJ] hai, Rs799 mein; yeh in stock hai.",
+    "notes": "Exhaustive filter sub_category=Induction Cooktops (39 products), sorted by price: SKU-7AO5BHBJ at Rs799 is the cheapest (next SKU-93TNAAKH Rs959). Price fact asserted.",
+    "conversation_id": "C-DW4DZLVC",
+    "question_text": "sabse sasta induction chulha konsa hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-CFBT45V2",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, gold chain ya jewellery hamare catalogue mein nahi hai - jewellery kisi bhi category mein available nahi hai.",
+    "notes": "Searched 'gold chain'/'jewellery': zero matches and no jewellery category among the catalogue's 91 sub-categories. Out-of-catalogue refusal.",
+    "conversation_id": "C-E1E77E1A",
+    "question_text": "gold chain ladies ke liye dikhao",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  }
+]

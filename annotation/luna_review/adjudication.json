@@ -1,0 +1,137 @@
+{
+  "reviewer_model": "gpt-6-luna",
+  "reviewers": 6,
+  "questions_reviewed": 150,
+  "scope": "All test questions; 26/24/25/25/25/25 batches; conversations intact",
+  "confirmed_core_action_product_price_errors": [],
+  "confirmed_minor_issues": [
+    {
+      "question_id": "Q-ZKZ3H35O",
+      "classification": "confirmed_minor_citation_issue",
+      "core_answer_correct": true,
+      "finding": "Optional suggestion about other-brand trimmers has no product citation; the alternative exists, so this is a citation issue rather than an invented product.",
+      "evidence_product_ids": [
+        "SKU-0AFIYF7O"
+      ],
+      "suggested_change": "Remove the optional offer or cite a concrete matching product.",
+      "applied": true,
+      "applied_change": "Removed optional uncited alternative suggestion from reference_answer."
+    },
+    {
+      "question_id": "Q-UP7IZIQF",
+      "classification": "confirmed_minor_citation_issue",
+      "core_answer_correct": true,
+      "finding": "Optional suggestion about other-brand running shoes has no product citation; the alternative exists, so this is a citation issue rather than an invented product.",
+      "evidence_product_ids": [
+        "SKU-G0ASP2KW"
+      ],
+      "suggested_change": "Remove the optional offer or cite a concrete matching product.",
+      "applied": true,
+      "applied_change": "Removed optional uncited alternative suggestion from reference_answer."
+    },
+    {
+      "question_id": "Q-OKUPNJN8",
+      "classification": "confirmed_minor_citation_issue",
+      "core_answer_correct": true,
+      "finding": "Optional suggestion about other-brand 5 L cookers has no product citation; the alternative exists, so this is a citation issue rather than an invented product.",
+      "evidence_product_ids": [
+        "SKU-LTW2KIV3"
+      ],
+      "suggested_change": "Remove the optional offer or cite a concrete matching product.",
+      "applied": true,
+      "applied_change": "Removed optional uncited alternative suggestion from reference_answer."
+    },
+    {
+      "question_id": "Q-YCTUW153",
+      "classification": "confirmed_minor_citation_issue",
+      "core_answer_correct": true,
+      "finding": "Optional suggestion about backpacks/accessories has no product citation; the alternative exists, so this is a citation issue rather than an invented product.",
+      "evidence_product_ids": [
+        "SKU-PYOG0PRT"
+      ],
+      "suggested_change": "Remove the optional offer or cite a concrete matching product.",
+      "applied": true,
+      "applied_change": "Removed optional uncited alternative suggestion from reference_answer."
+    },
+    {
+      "question_id": "Q-741UXCOR",
+      "classification": "confirmed_supporting_notes_error",
+      "core_answer_correct": true,
+      "finding": "Winner SKU-W7V6UM60 at 1759 is correct. Notes incorrectly call SKU-A82ZBDAL at 2079 second-cheapest; second is SKU-01K822WP at 1859.",
+      "evidence_product_ids": [
+        "SKU-W7V6UM60",
+        "SKU-01K822WP",
+        "SKU-A82ZBDAL"
+      ],
+      "suggested_change": "Correct only the second-cheapest statement in notes.",
+      "applied": true,
+      "applied_change": "Corrected supporting notes from exhaustive catalogue verification."
+    },
+    {
+      "question_id": "Q-LWY12PK8",
+      "classification": "confirmed_supporting_method_notes_issue",
+      "core_answer_correct": true,
+      "finding": "Available SPF50 candidates must include low_stock: 26 non-out-of-stock matches. Winner SKU-PEJNIOVV at 249 remains correct. Notes describe the narrower stock_status=in_stock filter.",
+      "evidence_product_ids": [
+        "SKU-PEJNIOVV"
+      ],
+      "suggested_change": "Describe stock_status != out_of_stock in notes.",
+      "applied": true,
+      "applied_change": "Corrected supporting notes from exhaustive catalogue verification."
+    }
+  ],
+  "doubts_adjudicated": [
+    {
+      "question_id": "Q-FTJKC20S",
+      "classification": "optional_citation_clarity_improvement",
+      "finding": "The cited product explicitly has low_stock, and policy 2.5 defines that as a few units left. The wording is supported. Adding an explicit 2.5 citation could improve clarity, but no wrong stock fact or mandatory policy target was established.",
+      "suggested_change": "Optionally cite 2.5 in reference prose; do not require all stock answers to cite it.",
+      "applied": true,
+      "applied_change": "Added explicit Policy 2.5 citation to reference prose without making it a mandatory policy target."
+    },
+    {
+      "question_id": "Q-OKUPNJN8",
+      "classification": "confirmed_minor_citation_issue",
+      "finding": "Same optional-alternative citation issue as the other three refusals; source alternative exists."
+    }
+  ],
+  "rejected_flags": [
+    {
+      "question_id": "Q-B8AO5EPW",
+      "finding": "Browse/filter expected truth can have required_facts=[]; all seven exact wireless mice under500 are present. Official dev filter keys confirm this convention. Reviewer withdrew material-error flag and corrected its contradictory independent_action."
+    },
+    {
+      "question_id": "Q-PNVLFI30",
+      "finding": "Reference already explicitly cites Policy2.5. Truth policy_sections lists mandatory policy targets, not all cited_policy_sections of an actual prediction. Stock question is correctly answered with out_of_stock. Reviewer withdrew flag."
+    }
+  ],
+  "metadata_observation": "Six answer_stock question_type values differ from README taxonomy; optional normalization to answer_lookup would affect per-type reporting, not primary correctness.",
+  "answer_changes_applied": true,
+  "limitations": "Independent reviewers are not official hidden truth. No proof of perfect official test accuracy.",
+  "verification": {
+    "all_150_actions_match_independent_review": true,
+    "independent_report_fact_checks": 55,
+    "protected_files_unchanged": true,
+    "remaining_metadata_difference": [
+      {
+        "question_id": "Q-LUUDDHXJ",
+        "field": "acceptable_product_ids",
+        "independent": [],
+        "proposed": [
+          "SKU-FIRT9MMF"
+        ],
+        "interpretation": "Optional product evidence in a missing-attribute refusal; does not affect refusal scoring."
+      }
+    ]
+  },
+  "reviewer_report_corrections": [
+    {
+      "batch": 1,
+      "question_id": "Q-B12NSYC9",
+      "finding": "Reviewer had copied an unrelated Saanjh product ID into its report. Corrected to the Tanvika product after source recheck; original answer key was already correct."
+    }
+  ],
+  "verification_scope": "Verification recorded at completion of read-only review, before subsequent user-authorized four citation fixes.",
+  "subsequent_authorized_changes": "applied_four_citation_fixes.json",
+  "additional_authorized_changes": "applied_supporting_note_fixes.json"
+}

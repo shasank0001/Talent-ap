@@ -1,0 +1,12 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 8151 MiB, 595.99.02",
+  "runtime": "llama.cpp b11982 commit 8a199ad31",
+  "cuda_libraries": "/usr/local/lib/ollama/cuda_v12",
+  "gpu_offload": "all",
+  "context": 8192,
+  "parallel_slots": 1,
+  "thinking": false,
+  "live_inference": true,
+  "paid_api_calls": 0,
+  "hardware_cost_measured": false
+}

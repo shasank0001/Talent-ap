@@ -1,0 +1,1015 @@
+{
+  "batch": 3,
+  "reviewer_model": "gpt-6-luna",
+  "question_count": 25,
+  "counts": {
+    "correct": 25,
+    "doubt": 0,
+    "incorrect": 0
+  },
+  "reviews": [
+    {
+      "question_id": "Q-MV08P3DL",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-CF71F1I8"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Zestro + QuillLite 100 + Mixer Grinders + colour=red; exact structured filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-CF71F1I8"
+        ],
+        "facts": [
+          "SKU-CF71F1I8: wattage_w=750, jars=2, price_inr=3989, stock_status=in_stock; R3 README §3.2"
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "The asserted 750 W and extra price/in-stock/2 jars agree with catalogue; one cited product supports all claims.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-R0GVT7Q8",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-A3WRBNNP"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Threadcraft + AmberDash + T-Shirts + colour=white; exact title/attribute filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-A3WRBNNP"
+        ],
+        "facts": [
+          "SKU-A3WRBNNP: colour=white, material=polyester, gender=men, price_inr=549, stock_status=in_stock"
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Product and requested price match; extra gender/material/stock claims are supported by the cited product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-I21GWEX9",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-1RHG8LOX"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Kesariya + Ektara + beige + Kurtas; exact title/colour filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-1RHG8LOX"
+        ],
+        "facts": [
+          "SKU-1RHG8LOX attributes omit country-of-origin; fields present include gender, material=linen, pattern, occasion, sleeve, length, sizes, colour=beige"
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal properly treats missing country-of-origin as unknown; it does not infer origin from the brand. Product evidence is cited.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-AMWY5I08",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-LXQZ3KPH",
+        "SKU-AU47O5WQ",
+        "SKU-O9ZQS4UC",
+        "SKU-I5TFNVZM",
+        "SKU-M2E77NQH",
+        "SKU-YUWZQWCU",
+        "SKU-80WB6IYU",
+        "SKU-C4K02ANN",
+        "SKU-PA9XWN9V"
+      ],
+      "evidence": {
+        "filters_or_method": "sub_category=Wireless Earbuds AND attributes.colour=white; exact exhaustive filter; 9 matches.",
+        "match_count": 9,
+        "product_ids": [
+          "SKU-LXQZ3KPH",
+          "SKU-AU47O5WQ",
+          "SKU-O9ZQS4UC",
+          "SKU-I5TFNVZM",
+          "SKU-M2E77NQH",
+          "SKU-YUWZQWCU",
+          "SKU-80WB6IYU",
+          "SKU-C4K02ANN",
+          "SKU-PA9XWN9V"
+        ],
+        "facts": [
+          "White earbuds prices differ across all 9 candidates (₹699–₹1,469); examples cited: SKU-LXQZ3KPH ₹699 in_stock; SKU-YUWZQWCU ₹1,099 in_stock; SKU-PA9XWN9V ₹1,469 in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct clarify action and full candidate set; reference gives three cited matching examples with correct price/stock and asks which variant. Other candidates are correctly retained in metadata.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-TE0UGUZQ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-D2TE7YUG"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Voltura + UrbanPrime S3 + Air Fryers + colour=black; exact filter; 1 black match (grey variant separately out_of_stock).",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-D2TE7YUG"
+        ],
+        "facts": [
+          "SKU-D2TE7YUG: stock_status=low_stock, capacity_l=4.2, price_inr=5999; policy 2.5 says low stock means a few units left; out_of_stock cannot be ordered."
+        ],
+        "policy_sections": [
+          "2.5"
+        ]
+      },
+      "findings": [],
+      "reason": "“Haan…stock mein hai, lekin stock low hai” correctly represents low_stock and distinguishes it from the grey out-of-stock variant.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-2T6XSXYB",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-Z46V9VAY"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Urbanloom + Dhoop + Kurtas; exact brand/line/category filter; charcoal match SKU-Z46V9VAY.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-Z46V9VAY"
+        ],
+        "facts": [
+          "SKU-Z46V9VAY: colour=charcoal, material=cotton blend; care key absent."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal correctly does not infer machine-washability from missing care data; answer identifies cited listing as lacking care instructions.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-VXWTLL2Y",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-COJKBL6U",
+        "SKU-DPED33ZZ",
+        "SKU-L90RRA30",
+        "SKU-MWZWTFPY",
+        "SKU-0NQK3ONC",
+        "SKU-28R02XAP",
+        "SKU-X51W9L4O",
+        "SKU-F9LF7N2P",
+        "SKU-X4NPSG23",
+        "SKU-SJ4KL85Z",
+        "SKU-U1I61RSZ",
+        "SKU-2P6X46K9"
+      ],
+      "evidence": {
+        "filters_or_method": "title contains Utsav AND sub_category=Kurtas; exhaustive filter; 12 matches.",
+        "match_count": 12,
+        "product_ids": [
+          "SKU-COJKBL6U",
+          "SKU-DPED33ZZ",
+          "SKU-L90RRA30",
+          "SKU-MWZWTFPY",
+          "SKU-0NQK3ONC",
+          "SKU-28R02XAP",
+          "SKU-X51W9L4O",
+          "SKU-F9LF7N2P",
+          "SKU-X4NPSG23",
+          "SKU-SJ4KL85Z",
+          "SKU-U1I61RSZ",
+          "SKU-2P6X46K9"
+        ],
+        "facts": [
+          "Prices range ₹469–₹3,059. Reference examples: SKU-COJKBL6U ₹469 out_of_stock; SKU-F9LF7N2P ₹1,349 in_stock; SKU-2P6X46K9 ₹3,059 low_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Clarify action and candidate IDs are complete; cited examples and their prices/stock are correct and demonstrate differing price values.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-M7F6N7CQ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-GKR6XC3P"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Zentrix + SwiftGrip 300 + Keyboards + connectivity=wireless; exact filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-GKR6XC3P"
+        ],
+        "facts": [
+          "SKU-GKR6XC3P: price_inr=1019, stock_status=in_stock, colour=black, layout=full-size."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct product and price. Extra black/full-size/stock details match the cited product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-MDUP7IMZ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-TNCQK1WS"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Rasoiya + MiraLite + Storage Container; exact normalized title search plus material=glass; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-TNCQK1WS"
+        ],
+        "facts": [
+          "SKU-TNCQK1WS: material=glass, pieces=3, price_inr=359, stock_status=in_stock, microwave_safe=true."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct glass storage set, price, stock; extra count and microwave-safe claim supported by product citation.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-PIXS6SVK",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-BY0OA577"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Yatrik + SageDash + colour=black + Backpacks; exact title/attribute filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-BY0OA577"
+        ],
+        "facts": [
+          "SKU-BY0OA577: fits_laptop_upto_in=15.6, laptop_compartment=true, price_inr=1049, stock_status=in_stock, water_resistant=true."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "The requested laptop fit is explicitly supported; extra price/stock claims are correct.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-3DC8D6M9",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact `sub_category=Smart Watches` filter and title search for smart watch/watch; 0 matches in the catalogue.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [
+          "No Smart Watches category or matching products.; README §2 states the store does not sell smart watches as a category/product class, as exhaustively confirmed."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Out-of-catalogue refusal is supported by exhaustive absence check. Rupee amount repeats the shopper’s ₹3,000 budget and is not a product price claim.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-RZEYWOCX",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-QFWR4MRR"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Zentrix + LarkFit + Wireless Earbuds; exact title/category filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-QFWR4MRR"
+        ],
+        "facts": [
+          "SKU-QFWR4MRR has battery_life_hours=50, bluetooth_version=5.0, water_resistance_rating=IPX4, has_mic=true, warranty_months=12, colour=beige; noise_cancellation key absent."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal correctly treats omitted ANC/noise_cancellation as unknown, and cites the referenced product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-36SGG0EQ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-01K822WP"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Trekora + NimbusWave + Trolley Bag + luggage_size=cabin; exact filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-01K822WP"
+        ],
+        "facts": [
+          "SKU-01K822WP has no warranty_months; policy 3.1 says no listed period means no brand warranty and 30-day return policy still applies. Product price_inr=1859 and stock_status=in_stock."
+        ],
+        "policy_sections": [
+          "3.1"
+        ]
+      },
+      "findings": [],
+      "reason": "Correctly answers no brand warranty under policy 3.1; return-policy explanation and extra price/stock are supported.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-H6QPIENN",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-LY5H9KUU"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Kitchora + PixelNeo + Kadai + diameter_cm=24; exact filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-LY5H9KUU"
+        ],
+        "facts": [
+          "SKU-LY5H9KUU: material=non-stick aluminium, induction_compatible=false, lid_included=true, diameter_cm=24, price_inr=1019; dishwasher_safe absent."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal properly treats missing dishwasher_safe as unknown and cites the exact product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-V8V73RAI",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-EF2IE7EX"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Sonique + NovaTrek 200 + Wireless Earbuds + colour=black; exact filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-EF2IE7EX"
+        ],
+        "facts": [
+          "SKU-EF2IE7EX: battery_life_hours=50, price_inr=1099, stock_status=in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct 50-hour battery value and extra price/stock claims; correct black variant resolves the typo “sonic”.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-Z9WT7M4H",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-2T695EP7",
+        "SKU-D1ZBRDQ9",
+        "SKU-VCTGH19U"
+      ],
+      "evidence": {
+        "filters_or_method": "Glowveda + TidalLite + Face Wash; exact normalized title/brand/category filter; 3 volume variants.",
+        "match_count": 3,
+        "product_ids": [
+          "SKU-2T695EP7",
+          "SKU-D1ZBRDQ9",
+          "SKU-VCTGH19U"
+        ],
+        "facts": [
+          "SKU-2T695EP7 50ml ₹499; SKU-D1ZBRDQ9 100ml ₹799; SKU-VCTGH19U 150ml ₹1,099; all in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct clarification for differing size prices; all candidates are cited in text and metadata, with correct size/price/stock values.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-WQQARNNZ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-LLGVNPDI"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Threadcraft + CoralLoop + colour=charcoal + kids clothing set; exact title/attribute filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-LLGVNPDI"
+        ],
+        "facts": [
+          "SKU-LLGVNPDI: sizes=[2-3Y,4-5Y,6-7Y,8-9Y,10-11Y], price_inr=519, stock_status=in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correctly confirms 8-9Y in the listed size array; additional size list, price, and stock are supported.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-4LGTZDXP",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-C6I7TTZQ",
+        "SKU-YV5OYA30",
+        "SKU-LTW2KIV3"
+      ],
+      "evidence": {
+        "filters_or_method": "Sanchayo + JetCore + Pressure Cookers; exact normalized title/category filter; 3 matches.",
+        "match_count": 3,
+        "product_ids": [
+          "SKU-C6I7TTZQ",
+          "SKU-YV5OYA30",
+          "SKU-LTW2KIV3"
+        ],
+        "facts": [
+          "SKU-C6I7TTZQ 2L ₹569 in_stock; SKU-YV5OYA30 3L ₹719 in_stock; SKU-LTW2KIV3 5L ₹839 low_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correctly clarifies among differing capacities/prices; all candidate IDs and cited example capacity/price/stock claims match the catalogue.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-O51CGHE7",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-YV5OYA30"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Conversation C-JLWI4W5S: carry JetCore cooker context from turn 1, add capacity_l=3; exact filter; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-YV5OYA30"
+        ],
+        "facts": [
+          "SKU-YV5OYA30: capacity_l=3, price_inr=719, stock_status=in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correctly carries forward product family and resolves “3 litre wala” to the sole 3L product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-SAU0ORRM",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-2HVE1UJA"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive attributes.willow=English filter; 24 Cricket Bats. Sort all 24 by price_inr ascending; no stock filter requested.",
+        "match_count": 24,
+        "product_ids": [
+          "SKU-2HVE1UJA",
+          "SKU-2VPGGM40",
+          "SKU-3YTUYSK7",
+          "SKU-5HBATHBA",
+          "SKU-905AJA3L",
+          "SKU-9WG5Z2LR",
+          "SKU-ABT3VRR8",
+          "SKU-B6QY7ARH",
+          "SKU-DDDB6ALI",
+          "SKU-E2ZLNCT0",
+          "SKU-FTY06HW4",
+          "SKU-FWPDNVAS",
+          "SKU-LL9LYMPZ",
+          "SKU-M08Q7M7S",
+          "SKU-NEGIM0UT",
+          "SKU-TF6RPU0Q",
+          "SKU-WYQ3EV7D",
+          "SKU-X13PLK2V",
+          "SKU-X5VNX21Z",
+          "SKU-Y1VIR00S",
+          "SKU-Y7QQTVNU",
+          "SKU-YJT1MA7E",
+          "SKU-Z5ZSLRCF",
+          "SKU-ZJASPDXJ"
+        ],
+        "facts": [
+          "Minimum price ₹2,989 is unique: SKU-2HVE1UJA; next is SKU-905AJA3L ₹3,119. SKU-2HVE1UJA title specifies English willow, price_inr=2989, in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Cheapest product is correct over full eligible set, with no inappropriate stock filter; citation and price are correct.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-IPMXDGV5",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-G0ASP2KW",
+        "SKU-J4LZLCE8",
+        "SKU-Q1JOLGWN",
+        "SKU-Q79RSRY4",
+        "SKU-V2J2J4RH",
+        "SKU-9RGCR30B",
+        "SKU-6ER49D7M",
+        "SKU-6FOIO78R",
+        "SKU-DSJWTVG7",
+        "SKU-DIBG4SR7",
+        "SKU-F7X9EDLA",
+        "SKU-1R3LSH7K",
+        "SKU-65D0Y0V5",
+        "SKU-YSY3YH6L",
+        "SKU-EPGAX7LX",
+        "SKU-EV939P74",
+        "SKU-H3CZUCYD",
+        "SKU-SMRWUNMD",
+        "SKU-61ZY0ASM",
+        "SKU-K1YAR3Y0",
+        "SKU-QX637SLY",
+        "SKU-1LZ0653A",
+        "SKU-40WUZP58",
+        "SKU-CLLFKON3",
+        "SKU-IJ9E7DJ2",
+        "SKU-24D4MDBF",
+        "SKU-VQQ9JW26",
+        "SKU-ADV9HAT4",
+        "SKU-Y13P8M1L",
+        "SKU-IBA29WT0",
+        "SKU-RUH7N528",
+        "SKU-SCZ7WNX4",
+        "SKU-21MJJ4PS",
+        "SKU-393TFHLY",
+        "SKU-E36J6SZR",
+        "SKU-O80J37RG",
+        "SKU-D1TEFTVF",
+        "SKU-1D6EZCN0",
+        "SKU-L9P7OPGH",
+        "SKU-XYAYJPUI",
+        "SKU-30Q5SBHM",
+        "SKU-AU8XRF50",
+        "SKU-92C8FPWZ",
+        "SKU-QGYZW4P2",
+        "SKU-VTH1AKFI",
+        "SKU-2NTIZJGC",
+        "SKU-8DZPWRYA",
+        "SKU-HBHVY03Q",
+        "SKU-FEDGMREM",
+        "SKU-PENIHWAI",
+        "SKU-RHOTOG9Y",
+        "SKU-20JA277I",
+        "SKU-3QBO12PK",
+        "SKU-A3DFJHOA",
+        "SKU-L92UWKXW",
+        "SKU-GTM2ZRZ3",
+        "SKU-HUZXUB26",
+        "SKU-M8GKKRKU",
+        "SKU-T18SB9UK",
+        "SKU-T9RPYNQV"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive sub_category=Running Shoes AND gender=women filter; 60 matches. No stock filter requested; all brands are Kadambh, Padvi, Runvex, Stepzo, Trailnest.",
+        "match_count": 60,
+        "product_ids": [
+          "SKU-G0ASP2KW",
+          "SKU-J4LZLCE8",
+          "SKU-Q1JOLGWN",
+          "SKU-Q79RSRY4",
+          "SKU-V2J2J4RH",
+          "SKU-9RGCR30B",
+          "SKU-6ER49D7M",
+          "SKU-6FOIO78R",
+          "SKU-DSJWTVG7",
+          "SKU-DIBG4SR7",
+          "SKU-F7X9EDLA",
+          "SKU-1R3LSH7K",
+          "SKU-65D0Y0V5",
+          "SKU-YSY3YH6L",
+          "SKU-EPGAX7LX",
+          "SKU-EV939P74",
+          "SKU-H3CZUCYD",
+          "SKU-SMRWUNMD",
+          "SKU-61ZY0ASM",
+          "SKU-K1YAR3Y0",
+          "SKU-QX637SLY",
+          "SKU-1LZ0653A",
+          "SKU-40WUZP58",
+          "SKU-CLLFKON3",
+          "SKU-IJ9E7DJ2",
+          "SKU-24D4MDBF",
+          "SKU-VQQ9JW26",
+          "SKU-ADV9HAT4",
+          "SKU-Y13P8M1L",
+          "SKU-IBA29WT0",
+          "SKU-RUH7N528",
+          "SKU-SCZ7WNX4",
+          "SKU-21MJJ4PS",
+          "SKU-393TFHLY",
+          "SKU-E36J6SZR",
+          "SKU-O80J37RG",
+          "SKU-D1TEFTVF",
+          "SKU-1D6EZCN0",
+          "SKU-L9P7OPGH",
+          "SKU-XYAYJPUI",
+          "SKU-30Q5SBHM",
+          "SKU-AU8XRF50",
+          "SKU-92C8FPWZ",
+          "SKU-QGYZW4P2",
+          "SKU-VTH1AKFI",
+          "SKU-2NTIZJGC",
+          "SKU-8DZPWRYA",
+          "SKU-HBHVY03Q",
+          "SKU-FEDGMREM",
+          "SKU-PENIHWAI",
+          "SKU-RHOTOG9Y",
+          "SKU-20JA277I",
+          "SKU-3QBO12PK",
+          "SKU-A3DFJHOA",
+          "SKU-L92UWKXW",
+          "SKU-GTM2ZRZ3",
+          "SKU-HUZXUB26",
+          "SKU-M8GKKRKU",
+          "SKU-T18SB9UK",
+          "SKU-T9RPYNQV"
+        ],
+        "facts": [
+          "Cheapest SKU-G0ASP2KW ₹559 in_stock. Highest price ₹4,799 is tied across SKU-HUZXUB26, SKU-M8GKKRKU, SKU-T18SB9UK, SKU-T9RPYNQV. Stated cited examples include SKU-HUZXUB26 and SKU-T18SB9UK at ₹4,799."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "All 60 acceptable IDs equal the exhaustive filter. Reference range and cheapest claim are right; cited highest-price examples are genuine tied maxima, and listed brands cover all eligible brands.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-1T8C5HBB",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-YSY3YH6L",
+        "SKU-2NTIZJGC",
+        "SKU-T9RPYNQV"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Carry women running-shoes constraint from C-KJJIQ5SB turn 1; add attributes.colour=blue; exhaustive filter gives 3.",
+        "match_count": 3,
+        "product_ids": [
+          "SKU-YSY3YH6L",
+          "SKU-2NTIZJGC",
+          "SKU-T9RPYNQV"
+        ],
+        "facts": [
+          "SKU-YSY3YH6L ₹1399 in_stock; SKU-2NTIZJGC ₹2799 in_stock; SKU-T9RPYNQV ₹4799 in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct contextual filter and complete set of all 3 blue matches; cited values/stock all match.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-RQHNQJRJ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-YSY3YH6L"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Carry women + running shoes + blue constraints from turns 1–2; compare all 3 filtered products by price_inr.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-YSY3YH6L"
+        ],
+        "facts": [
+          "SKU-YSY3YH6L ₹1399; other matching blue products SKU-2NTIZJGC ₹2799 and SKU-T9RPYNQV ₹4799."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct cheapest blue women’s running shoe after carrying conversation context.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-7Y6WIS2G",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-63VNLCMF"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive attributes.calculator_type=scientific filter; 17 Calculators; sort all by price ascending, no stock filter.",
+        "match_count": 17,
+        "product_ids": [
+          "SKU-40Z97792",
+          "SKU-63VNLCMF",
+          "SKU-6CI2EP2P",
+          "SKU-6TRYYEW3",
+          "SKU-9MJG43J7",
+          "SKU-9Z52MPAY",
+          "SKU-ACVM9J2X",
+          "SKU-BY76NJI4",
+          "SKU-CQ7EC1PU",
+          "SKU-GFZ4BTVL",
+          "SKU-HZRIHPVX",
+          "SKU-JGU2ZO86",
+          "SKU-KJ5B6XN3",
+          "SKU-KUM62ID8",
+          "SKU-LLO38N1D",
+          "SKU-OB16AF6E",
+          "SKU-RRD6TDFH"
+        ],
+        "facts": [
+          "Minimum price ₹209 unique: SKU-63VNLCMF; next cheapest SKU-ACVM9J2X ₹279. SKU-63VNLCMF stock_status=in_stock."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct cheapest scientific calculator over all matches; no availability constraint was added.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-4SH7I33M",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title search for fridge/refrigerator and category search; 0 product matches; catalogue README says store does not sell refrigerators.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [
+          "README §2 product exclusions; catalogue contains no refrigerator/fridge title/category match."
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Correct out-of-catalogue refusal.",
+      "suggested_change": null
+    }
+  ]
+}

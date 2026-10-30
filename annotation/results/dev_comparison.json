@@ -1,0 +1,169 @@
+{
+  "annotated": 40,
+  "total": 40,
+  "action_matches": 40,
+  "exact_structured_matches": 40,
+  "note": "Strict agreement diagnostic, not the official evaluate.py score. Supersets can still be valid.",
+  "questions": [
+    {
+      "question_id": "Q-RXB8IWG9",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-CMQ3FPMX",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-XQWWSYGH",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-D05POKH6",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-Y9NLBBEV",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-YG14JRUQ",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-IIFETJOE",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-RANYU7GE",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-2C3Q37ML",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-B2YN4N72",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-YZLP9KRR",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-UMO19NS5",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-UOYN6V5C",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-IP1IGOII",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-ZPN921HY",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-ZUI0PLEJ",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-7H7GW2B2",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-NMB578C9",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-0PTSKHTK",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-UWWAQR9T",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-KG0KEE41",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-X48IIMR8",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-KXM3IIAY",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-9Q857FIY",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-P5R7I2KZ",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-KF5FBDIZ",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-F1K4SEQW",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-AEVLL1O2",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-EGWKMMK3",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-EZ84TPSW",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-CKQ8UO0K",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-DHPTAIUS",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-M5PD88YP",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-3F8Z8VH6",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-6KYHGJA0",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-1WYDM9S7",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-AZS7PWOJ",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-WRKMWVWS",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-7HVRA0UR",
+      "differences": {}
+    },
+    {
+      "question_id": "Q-WXOEQ8Q1",
+      "differences": {}
+    }
+  ]
+}

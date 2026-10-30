@@ -1,0 +1,697 @@
+[
+  {
+    "question_id": "Q-MV08P3DL",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-CF71F1I8"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-CF71F1I8",
+        "field": "wattage_w",
+        "value": 750
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Zestro QuillLite 100 red mixer grinder (2 jars) [SKU-CF71F1I8] 750 W ka hai; price Rs3,989 aur in stock.",
+    "notes": "Searched 'QuillLite' in Mixer Grinders with colour red: exactly SKU-CF71F1I8, 750 W, 2 jars, Rs3,989, in stock. Wattage attribute asserted.",
+    "conversation_id": "C-E7OG5NO6",
+    "question_text": "Zestro QuillLite 100 red mixer kitne watt ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-R0GVT7Q8",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-A3WRBNNP"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-A3WRBNNP",
+        "field": "price_inr",
+        "value": 549
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Threadcraft AmberDash men’s white polyester round-neck T-shirt [SKU-A3WRBNNP] Rs549 ki hai aur in stock hai.",
+    "notes": "Searched 'AmberDash' in T-Shirts: one white men's polyester round-neck tee, SKU-A3WRBNNP, Rs549, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-EJXTN3XA",
+    "question_text": "threadcraft amber dash white tshirt kitne ki hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-I21GWEX9",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-1RHG8LOX"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Kesariya Ektara beige linen kurta [SKU-1RHG8LOX] ki listing mein \"made in India\" ya country-of-origin attribute nahi diya gaya hai, isliye confirm nahi kar sakta.",
+    "notes": "Searched 'Ektara' in Kurtas: the beige variant is SKU-1RHG8LOX, Rs1,759, in stock. Its attributes contain gender, material, pattern, occasion, sleeve, length, sizes and colour but no country-of-origin/made_in_india field. Missing attribute makes the question unanswerable, so refuse_unanswerable with the product as evidence; the brand name Kesariya is not proof of origin.",
+    "conversation_id": "C-EP5C02HT",
+    "question_text": "Kesariya Ektara beige kurta made in india hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-AMWY5I08",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-LXQZ3KPH",
+      "SKU-AU47O5WQ",
+      "SKU-O9ZQS4UC",
+      "SKU-I5TFNVZM",
+      "SKU-M2E77NQH",
+      "SKU-YUWZQWCU",
+      "SKU-80WB6IYU",
+      "SKU-C4K02ANN",
+      "SKU-PA9XWN9V"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Sonique ZephyrBolt S3 Wireless Earbuds - White [SKU-LXQZ3KPH] — ₹699 (in stock); Sonique NovaTrek 200 Wireless Earbuds - White [SKU-YUWZQWCU] — ₹1,099 (in stock); Chargit VistaSoft Wireless Earbuds - White [SKU-PA9XWN9V] — ₹1,469 (in stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Wireless Earbuds with colour=white returns 9 products at 9 distinct prices (Rs699-Rs1,469), some out of stock. Since the requested price is not unique, clarify with all 9 candidates.",
+    "conversation_id": "C-ERGWMGHA",
+    "question_text": "white earbuds ka price batao",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-TE0UGUZQ",
+    "expected_action": "answer",
+    "question_type": "answer_stock",
+    "acceptable_product_ids": [
+      "SKU-D2TE7YUG"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-D2TE7YUG",
+        "field": "stock_status",
+        "value": "low_stock"
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Haan, Voltura UrbanPrime S3 black air fryer 4.2 L [SKU-D2TE7YUG] stock mein hai, lekin stock low hai - sirf kuch units bachi hain (Rs5,999).",
+    "notes": "Searched 'UrbanPrime' in Air Fryers: the black 4.2 L model is SKU-D2TE7YUG, Rs5,999, stock_status=low_stock; the grey variant SKU-VOZTFJ19 is out_of_stock. Low stock is still orderable per Policy 2.5, so the black one is available.",
+    "conversation_id": "C-EX1DRQ0H",
+    "question_text": "voltura urban prime s3 black air fryer stock me hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-2T6XSXYB",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-Z46V9VAY"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Urbanloom Dhoop charcoal kurta [SKU-Z46V9VAY] ki listing mein washing/care instructions nahi diye gaye hain, isliye confirm nahi kar sakta ki machine wash safe hai.",
+    "notes": "Searched 'Dhoop' in Kurtas: one charcoal cotton-blend embroidered kurta, SKU-Z46V9VAY, Rs499, in stock. Attributes include gender, material, pattern, occasion, sleeve, sizes and colour but no care field, unlike several other kurtas. Missing care attribute = unanswerable, so refuse_unanswerable.",
+    "conversation_id": "C-F41GHW4A",
+    "question_text": "Urbanloom Dhoop kurta washing machine me dho sakte hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-VXWTLL2Y",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-COJKBL6U",
+      "SKU-DPED33ZZ",
+      "SKU-L90RRA30",
+      "SKU-MWZWTFPY",
+      "SKU-0NQK3ONC",
+      "SKU-28R02XAP",
+      "SKU-X51W9L4O",
+      "SKU-F9LF7N2P",
+      "SKU-X4NPSG23",
+      "SKU-SJ4KL85Z",
+      "SKU-U1I61RSZ",
+      "SKU-2P6X46K9"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Urbanloom Utsav Men's Silk Blend Embroidered Kurta - Teal [SKU-COJKBL6U] — ₹469 (out of stock); Northline Utsav Men's Rayon Printed Kurta - Yellow [SKU-F9LF7N2P] — ₹1,349 (in stock); Northline Utsav Weave Men's Cotton Solid Kurta - Grey [SKU-2P6X46K9] — ₹3,059 (low stock). Which product or variant do you mean?",
+    "notes": "Exhaustive search for Utsav in Kurtas gives 12 men's kurtas from four brands, prices Rs469-Rs3,059 and mixed stock. The question is a generic price query with no unique answer, so clarify with all 12 candidates rather than picking one.",
+    "conversation_id": "C-F6ADZCHU",
+    "question_text": "Utsav kurta ka price kya hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-M7F6N7CQ",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-GKR6XC3P"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-GKR6XC3P",
+        "field": "price_inr",
+        "value": 1019
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Zentrix SwiftGrip 300 wireless keyboard (black, full-size) [SKU-GKR6XC3P] Rs1,019 ka hai aur in stock hai.",
+    "notes": "Searched 'SwiftGrip' in Keyboards: one wireless full-size keyboard, SKU-GKR6XC3P, Rs1,019, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-FH590FFC",
+    "question_text": "Zentrix SwiftGrip 300 wireless keyboard kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-MDUP7IMZ",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-TNCQK1WS"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-TNCQK1WS",
+        "field": "price_inr",
+        "value": 359
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Rasoiya MiraLite glass storage container set of 3 [SKU-TNCQK1WS] Rs359 ka hai aur in stock hai.",
+    "notes": "Searched 'MiraLite' in Storage Containers: one 3-piece glass set, SKU-TNCQK1WS, Rs359, in_stock, microwave safe. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-FTA0O12D",
+    "question_text": "rasoiya mira lite glass containers kitne ke hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-PIXS6SVK",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-BY0OA577"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-BY0OA577",
+        "field": "fits_laptop_upto_in",
+        "value": 15.6
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Haan, Yatrik SageDash black 30 L backpack [SKU-BY0OA577] mein 15.6 inch laptop aa jayega - iska laptop compartment 15.6 inch tak supported karta hai. Price Rs1,049, in stock.",
+    "notes": "Searched 'SageDash' in Backpacks: the black 30 L variant is SKU-BY0OA577, Rs1,049, in stock; attributes include laptop_compartment=true and fits_laptop_upto_in=15.6, plus water_resistant=true. The exact fit fact answers the question.",
+    "conversation_id": "C-G1SICSCB",
+    "question_text": "yatrik sage dash black bag me 15.6 inch laptop aayega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-3DC8D6M9",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, smart watch hamare catalogue mein nahi hai - smart watches kisi bhi category mein available nahi hain, Rs3,000 ke andar to bilkul nahi.",
+    "notes": "Searched 'smart watch'/'watch': zero smart-watch products and no Smart Watches sub-category. Out-of-catalogue refusal; no price filter can rescue a non-existent category.",
+    "conversation_id": "C-GLDEC0OS",
+    "question_text": "smart watch under 3000",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-RZEYWOCX",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-QFWR4MRR"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Zentrix LarkFit wireless earbuds (beige) [SKU-QFWR4MRR] ki listing mein active noise cancellation (ANC) ka attribute nahi diya gaya hai, isliye confirm nahi kar sakta ki ANC hai.",
+    "notes": "Searched 'LarkFit' in Wireless Earbuds: one beige pair, SKU-QFWR4MRR, Rs2,339, in stock. Attributes include battery, Bluetooth, IPX4, mic and warranty but omit noise_cancellation. Missing attribute makes the ANC question unanswerable, so refuse_unanswerable with the product as evidence.",
+    "conversation_id": "C-I4LH5AN3",
+    "question_text": "Zentrix LarkFit earbuds me ANC hai kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-36SGG0EQ",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-01K822WP"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "3.1"
+    ],
+    "reference_answer": "Trekora NimbusWave hard-shell cabin trolley (tan) [SKU-01K822WP] ki listing mein warranty period nahi diya gaya hai. Policy 3.1 ke according iska matlab brand warranty nahi hai, lekin 30-day return policy (Section 1) still apply hoti hai. Price Rs1,859, in stock.",
+    "notes": "Searched 'NimbusWave' in Trolley Bags: the tan hard-shell cabin bag is SKU-01K822WP, Rs1,859, in stock, with attributes shell, material, wheels, lock_type, colour and luggage_size but no warranty_months. Policy 3.1 says no listed warranty period means no brand warranty while the 30-day return still applies, so this is an answer with 3.1 rather than a refusal.",
+    "conversation_id": "C-IAUBRO1B",
+    "question_text": "trekora nimbus wave cabin trolley pe warranty hai kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-H6QPIENN",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-LY5H9KUU"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Kitchora PixelNeo 24 cm non-stick kadai [SKU-LY5H9KUU] ki listing mein dishwasher-safe attribute nahi diya gaya hai, isliye confirm nahi kar sakta ki dishwasher mein dhul sakti hai.",
+    "notes": "Searched 'PixelNeo' in Kadai & Woks: one 24 cm non-stick aluminium kadai, SKU-LY5H9KUU, Rs1,019, in stock. Attributes are material, induction_compatible, lid_included and diameter_cm; no dishwasher_safe field. Missing attribute = unanswerable, so refuse_unanswerable with product evidence.",
+    "conversation_id": "C-IPG8M8VD",
+    "question_text": "kitchora pixel neo 24 cm kadai dishwasher safe h kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-V8V73RAI",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-EF2IE7EX"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-EF2IE7EX",
+        "field": "battery_life_hours",
+        "value": 50
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sonique NovaTrek 200 black wireless earbuds [SKU-EF2IE7EX] ka battery backup 50 hours hai (catalogue ke battery_life_hours ke according). Price Rs1,099, in stock.",
+    "notes": "Searched 'NovaTrek' in Wireless Earbuds: the black variant is SKU-EF2IE7EX, Rs1,099, in stock, with battery_life_hours=50. Battery fact asserted.",
+    "conversation_id": "C-ISBPI1KL",
+    "question_text": "sonic novatrek 200 black earbuds ka battery backup kitna hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-Z9WT7M4H",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-2T695EP7",
+      "SKU-D1ZBRDQ9",
+      "SKU-VCTGH19U"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Glowveda TidalLite salicylic acid face wash 3 sizes mein hai: 50 ml [SKU-2T695EP7] Rs499, 100 ml [SKU-D1ZBRDQ9] Rs799 aur 150 ml [SKU-VCTGH19U] Rs1,099. Sab in stock hain. Aapko kaunsa size chahiye?",
+    "notes": "Searched 'TidalLite' in Face Wash: exactly three size variants (50/100/150 ml) at Rs499/Rs799/Rs1,099, all in stock. The price differs by size, so clarify with all three candidates.",
+    "conversation_id": "C-IYM2Q6GI",
+    "question_text": "glowveda tidal lite facewash price?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-WQQARNNZ",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-LLGVNPDI"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-LLGVNPDI",
+        "field": "sizes",
+        "value": [
+          "2-3Y",
+          "4-5Y",
+          "6-7Y",
+          "8-9Y",
+          "10-11Y"
+        ]
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Haan, Threadcraft CoralLoop charcoal boys’ T-shirt and shorts set [SKU-LLGVNPDI] mein 8-9Y size available hai; sizes 2-3Y, 4-5Y, 6-7Y, 8-9Y aur 10-11Y tak hain. Price Rs519, in stock.",
+    "notes": "Searched 'CoralLoop' in Kids Wear: one charcoal boys' cotton set, SKU-LLGVNPDI, Rs519, in stock, with sizes exactly ['2-3Y','4-5Y','6-7Y','8-9Y','10-11Y']. The requested 8-9Y is present, so this is a positive answer with the size list asserted.",
+    "conversation_id": "C-J6FFLBFG",
+    "question_text": "threadcraft coral loop charcoal set 8-9 saal ke bacche ka size milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-4LGTZDXP",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-C6I7TTZQ",
+      "SKU-YV5OYA30",
+      "SKU-LTW2KIV3"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Sanchayo JetCore pressure cooker 3 sizes mein hai: 2 L [SKU-C6I7TTZQ] Rs569, 3 L [SKU-YV5OYA30] Rs719 aur 5 L [SKU-LTW2KIV3] Rs839 (5 L low stock). Aapko kaunsa size chahiye?",
+    "notes": "Searched 'JetCore' in Pressure Cookers: exactly three hard-anodised aluminium cookers, 2 L/3 L/5 L at Rs569/Rs719/Rs839. Price and stock differ by size, so clarify with all three candidates.",
+    "conversation_id": "C-JLWI4W5S",
+    "question_text": "sanchayo jetcore cooker kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-O51CGHE7",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-YV5OYA30"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-YV5OYA30",
+        "field": "price_inr",
+        "value": 719
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sanchayo JetCore 3 litre hard-anodised pressure cooker [SKU-YV5OYA30] Rs719 ka hai aur in stock hai.",
+    "notes": "Carried forward the size constraint from turn 1 (JetCore). Filtering the three JetCore cookers to capacity_l=3 gives exactly SKU-YV5OYA30 at Rs719, in stock; price fact asserted.",
+    "conversation_id": "C-JLWI4W5S",
+    "question_text": "3 litre wala",
+    "turn": 2,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-SAU0ORRM",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-2HVE1UJA"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-2HVE1UJA",
+        "field": "price_inr",
+        "value": 2989
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sabse sasta English willow bat Strikeforce PixelFlex (tennis ball, size 6) [SKU-2HVE1UJA] hai, Rs2,989 mein; yeh in stock hai.",
+    "notes": "Exhaustive filter Cricket Bats with willow=English returns 24 products. Sorted by price: SKU-2HVE1UJA is cheapest at Rs2,989 (next SKU-905AJA3L Rs3,119). Superlative price fact asserted.",
+    "conversation_id": "C-K009OKCW",
+    "question_text": "english willow bat sabse sasta kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-IPMXDGV5",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-G0ASP2KW",
+      "SKU-J4LZLCE8",
+      "SKU-Q1JOLGWN",
+      "SKU-Q79RSRY4",
+      "SKU-V2J2J4RH",
+      "SKU-9RGCR30B",
+      "SKU-6ER49D7M",
+      "SKU-6FOIO78R",
+      "SKU-DSJWTVG7",
+      "SKU-DIBG4SR7",
+      "SKU-F7X9EDLA",
+      "SKU-1R3LSH7K",
+      "SKU-65D0Y0V5",
+      "SKU-YSY3YH6L",
+      "SKU-EPGAX7LX",
+      "SKU-EV939P74",
+      "SKU-H3CZUCYD",
+      "SKU-SMRWUNMD",
+      "SKU-61ZY0ASM",
+      "SKU-K1YAR3Y0",
+      "SKU-QX637SLY",
+      "SKU-1LZ0653A",
+      "SKU-40WUZP58",
+      "SKU-CLLFKON3",
+      "SKU-IJ9E7DJ2",
+      "SKU-24D4MDBF",
+      "SKU-VQQ9JW26",
+      "SKU-ADV9HAT4",
+      "SKU-Y13P8M1L",
+      "SKU-IBA29WT0",
+      "SKU-RUH7N528",
+      "SKU-SCZ7WNX4",
+      "SKU-21MJJ4PS",
+      "SKU-393TFHLY",
+      "SKU-E36J6SZR",
+      "SKU-O80J37RG",
+      "SKU-D1TEFTVF",
+      "SKU-1D6EZCN0",
+      "SKU-L9P7OPGH",
+      "SKU-XYAYJPUI",
+      "SKU-30Q5SBHM",
+      "SKU-AU8XRF50",
+      "SKU-92C8FPWZ",
+      "SKU-QGYZW4P2",
+      "SKU-VTH1AKFI",
+      "SKU-2NTIZJGC",
+      "SKU-8DZPWRYA",
+      "SKU-HBHVY03Q",
+      "SKU-FEDGMREM",
+      "SKU-PENIHWAI",
+      "SKU-RHOTOG9Y",
+      "SKU-20JA277I",
+      "SKU-3QBO12PK",
+      "SKU-A3DFJHOA",
+      "SKU-L92UWKXW",
+      "SKU-GTM2ZRZ3",
+      "SKU-HUZXUB26",
+      "SKU-M8GKKRKU",
+      "SKU-T18SB9UK",
+      "SKU-T9RPYNQV"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Women’s running shoes ke 60 options hain, Rs559 se Rs4,799 tak - Padvi, Kadambh, Stepzo, Trailnest aur Runvex brands mein. Sabse sasta Padvi LumaFusion orange [SKU-G0ASP2KW] Rs559; premium Kadambh RippleFit purple [SKU-HUZXUB26] aur green [SKU-T18SB9UK] Rs4,799. Sab colours/sizes list mein hain.",
+    "notes": "Turn 1 is a browse request. Exhaustive filter Running Shoes with gender=women returns exactly 60 products; all IDs are listed in acceptable_product_ids. No attribute fact was requested beyond the gender filter, so required_facts is empty.",
+    "conversation_id": "C-KJJIQ5SB",
+    "question_text": "women running shoes dikhao",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-1T8C5HBB",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-YSY3YH6L",
+      "SKU-2NTIZJGC",
+      "SKU-T9RPYNQV"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Haan, women’s running shoes mein blue colour ke 3 options hain: Trailnest VistaCore blue [SKU-YSY3YH6L] Rs1,399, Stepzo AstraZip blue [SKU-2NTIZJGC] Rs2,799 aur Kadambh SwiftPlus blue [SKU-T9RPYNQV] Rs4,799. Teeno in stock hain.",
+    "notes": "Carried forward gender=women and added colour=blue. Exhaustive filter returns exactly three products, all in stock; all are listed. Browse turn, so no required facts.",
+    "conversation_id": "C-KJJIQ5SB",
+    "question_text": "blue colour me hai?",
+    "turn": 2,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-RQHNQJRJ",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-YSY3YH6L"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-YSY3YH6L",
+        "field": "price_inr",
+        "value": 1399
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Inme sabse sasti blue women’s running shoe Trailnest VistaCore [SKU-YSY3YH6L] hai, Rs1,399 mein.",
+    "notes": "Carried forward gender=women and colour=blue from earlier turns. Of the three blue candidates, SKU-YSY3YH6L at Rs1,399 is cheaper than SKU-2NTIZJGC (Rs2,799) and SKU-T9RPYNQV (Rs4,799).",
+    "conversation_id": "C-KJJIQ5SB",
+    "question_text": "inme se sabse sasti wali kitne ki hai",
+    "turn": 3,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-7Y6WIS2G",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-63VNLCMF"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-63VNLCMF",
+        "field": "price_inr",
+        "value": 209
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sabse kam price wala scientific calculator Kalamkaar AstraOne [SKU-63VNLCMF] hai, Rs209 mein; yeh in stock hai.",
+    "notes": "Exhaustive filter Calculators with calculator_type=scientific returns 17 products. Sorted by price, SKU-63VNLCMF at Rs209 is cheapest (next SKU-ACVM9J2X Rs279). Price fact asserted.",
+    "conversation_id": "C-KQO4XWO1",
+    "question_text": "scientific calculator sabse kam price wala",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-4SH7I33M",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, double door fridge hamare catalogue mein nahi hai - refrigerators kisi bhi category mein available nahi hain.",
+    "notes": "Searched 'fridge'/'refrigerator': zero matches and no Refrigerators category. Out-of-catalogue refusal.",
+    "conversation_id": "C-L4LKC3HW",
+    "question_text": "double door fridge price",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  }
+]

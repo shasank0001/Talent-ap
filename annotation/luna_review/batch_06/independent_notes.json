@@ -1,0 +1,646 @@
+{
+  "batch": 6,
+  "basis": "Resolved independently from the complete catalogue.jsonl and policy.md, before opening proposed_answers.json. No hidden/dev truth consulted. Catalogue searches below were exhaustive over 5,000 records; filters were checked against titles/attributes and full variants.",
+  "questions": [
+    {
+      "question_id": "Q-RZ35EPND",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-8AFUZQU0"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-8AFUZQU0",
+          "field": "price_inr",
+          "value": 449
+        }
+      ],
+      "filters_or_method": "All electric kettles with attributes.capacity_l=1.5, sorted by selling price; 10 matches, global minimum is SKU-8AFUZQU0 at ₹449.",
+      "match_count": 10,
+      "product_ids": [
+        "SKU-8AFUZQU0",
+        "SKU-HYTQE3FW",
+        "SKU-SAOR1WF3",
+        "SKU-3EAG62RK",
+        "SKU-ANYKU4B6",
+        "SKU-4AAPFKBI",
+        "SKU-BI5U9C1U",
+        "SKU-14XKUGZT",
+        "SKU-20VPQCN4",
+        "SKU-K9KUO77K"
+      ],
+      "facts": [
+        "SKU-8AFUZQU0 price_inr=449; mrp_inr=699; stock_status=in_stock; capacity_l=1.5"
+      ]
+    },
+    {
+      "question_id": "Q-B2IWLQZQ",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-V0DTSBYK"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-V0DTSBYK",
+          "field": "induction_compatible",
+          "value": true
+        }
+      ],
+      "filters_or_method": "Exact maker/model/24 cm kadai lookup; one Rasoiya PulsePlus 24 cm item.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-V0DTSBYK"
+      ],
+      "facts": [
+        "SKU-V0DTSBYK induction_compatible=true; diameter_cm=24"
+      ]
+    },
+    {
+      "question_id": "Q-18IQ968N",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-1Z4BT1BB"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-1Z4BT1BB",
+          "field": "runtime_min",
+          "value": 60
+        }
+      ],
+      "filters_or_method": "Exact Silkara ZenWave Beard Trimmer model; one match.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-1Z4BT1BB"
+      ],
+      "facts": [
+        "SKU-1Z4BT1BB runtime_min=60"
+      ]
+    },
+    {
+      "question_id": "Q-GJMQAF2A",
+      "action": "answer",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Policy text inspection: section 7.5 explicitly states sale/discounted items have the same return policy as full-price items; this directly answers whether a sale item can be returned. Section 1.1 details the ordinary return window but is not a necessary citation for this yes/no question.",
+      "match_count": 0,
+      "product_ids": [],
+      "facts": [],
+      "policy_sections": [
+        "7.5"
+      ]
+    },
+    {
+      "question_id": "Q-XLGKVDRM",
+      "action": "refuse",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Exhaustive catalogue text scan for whey/protein powder and whey/protein terms: no protein powder product; occurrences of protein are shaker bottles, not powder. No dietary supplement product is sold.",
+      "match_count": 0,
+      "product_ids": [],
+      "facts": []
+    },
+    {
+      "question_id": "Q-QESX84E6",
+      "action": "clarify",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-4D45IZ58",
+        "SKU-6FI4G75N",
+        "SKU-CNRUBC6K",
+        "SKU-E3JWKDU1",
+        "SKU-EHMYW8M6",
+        "SKU-FIRT9MMF",
+        "SKU-G32RQN0D",
+        "SKU-JP2HK98W",
+        "SKU-M6CZ11TL",
+        "SKU-MD92RTC5",
+        "SKU-PUCUEJ0B"
+      ],
+      "required_facts": [],
+      "filters_or_method": "All titles with Neem Face Wash; 11 variant/product matches with differing prices (₹99–₹749), so singular price is ambiguous.",
+      "match_count": 11,
+      "product_ids": [
+        "SKU-4D45IZ58",
+        "SKU-6FI4G75N",
+        "SKU-CNRUBC6K",
+        "SKU-E3JWKDU1",
+        "SKU-EHMYW8M6",
+        "SKU-FIRT9MMF",
+        "SKU-G32RQN0D",
+        "SKU-JP2HK98W",
+        "SKU-M6CZ11TL",
+        "SKU-MD92RTC5",
+        "SKU-PUCUEJ0B"
+      ],
+      "facts": [
+        "Prices differ across candidates: SKU-PUCUEJ0B ₹99; SKU-E3JWKDU1 ₹159; SKU-6FI4G75N ₹279; SKU-MD92RTC5 ₹399; SKU-4D45IZ58 ₹419; SKU-G32RQN0D ₹479; SKU-FIRT9MMF ₹499; SKU-EHMYW8M6 ₹519; SKU-M6CZ11TL ₹549; SKU-CNRUBC6K ₹679; SKU-JP2HK98W ₹749"
+      ]
+    },
+    {
+      "question_id": "Q-RQGDGOTG",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-A9A9AXOS",
+        "SKU-EMGTZ8TJ"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-A9A9AXOS",
+          "field": "price_inr",
+          "value": 899
+        },
+        {
+          "product_id": "SKU-EMGTZ8TJ",
+          "field": "price_inr",
+          "value": 2639
+        }
+      ],
+      "filters_or_method": "Exact model and blue variant for each named shoe; one product each. Compare selling prices: AstraOne is cheaper.",
+      "match_count": 2,
+      "product_ids": [
+        "SKU-A9A9AXOS",
+        "SKU-EMGTZ8TJ"
+      ],
+      "facts": [
+        "SKU-A9A9AXOS Padvi AstraOne blue running shoe price=899; SKU-EMGTZ8TJ Stepzo DuneMini blue running shoe price=2639"
+      ]
+    },
+    {
+      "question_id": "Q-NL6OPBMT",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-GP9WMNDL"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-GP9WMNDL",
+          "field": "stock_status",
+          "value": "out_of_stock"
+        }
+      ],
+      "filters_or_method": "Exact Sanchayo VistaMini double bedsheet, maroon variant; one match.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-GP9WMNDL"
+      ],
+      "facts": [
+        "SKU-GP9WMNDL stock_status=out_of_stock"
+      ]
+    },
+    {
+      "question_id": "Q-U74FYCE9",
+      "action": "clarify",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-3I22G1BU",
+        "SKU-FF748C08",
+        "SKU-IEK0UZM0",
+        "SKU-NY016U42",
+        "SKU-QPLFTHQP",
+        "SKU-T0J9NQFV",
+        "SKU-T7XKD2PO"
+      ],
+      "required_facts": [],
+      "filters_or_method": "All teddy bear soft-toy products: 7 variants, prices differ, singular price lookup is ambiguous.",
+      "match_count": 7,
+      "product_ids": [
+        "SKU-3I22G1BU",
+        "SKU-FF748C08",
+        "SKU-IEK0UZM0",
+        "SKU-NY016U42",
+        "SKU-QPLFTHQP",
+        "SKU-T0J9NQFV",
+        "SKU-T7XKD2PO"
+      ],
+      "facts": [
+        "Prices range from ₹849 to ₹2,729; candidates have different sizes/colours and stock statuses."
+      ]
+    },
+    {
+      "question_id": "Q-7GDNIEIF",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-54H5SIBO"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-54H5SIBO",
+          "field": "price_inr",
+          "value": 659
+        }
+      ],
+      "filters_or_method": "Exact Brickie CoralGrip Animals Jigsaw Puzzle; one match.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-54H5SIBO"
+      ],
+      "facts": [
+        "SKU-54H5SIBO price_inr=659"
+      ]
+    },
+    {
+      "question_id": "Q-EFIHUKHT",
+      "action": "refuse",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Exhaustive title/description/attribute scan: no basmati rice / rice food products; catalogue has cookware and rice-water beauty products, not rice to sell.",
+      "match_count": 0,
+      "product_ids": [],
+      "facts": []
+    },
+    {
+      "question_id": "Q-HTQYHGG9",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX",
+        "SKU-1RHG8LOX",
+        "SKU-HD0OMGQ6",
+        "SKU-IKR8HC0S",
+        "SKU-A7ZAYU1H",
+        "SKU-AJ9SE8MK",
+        "SKU-FYM8H5U8",
+        "SKU-VT99KGYW",
+        "SKU-HG1DY3VF",
+        "SKU-1IFQKIPL",
+        "SKU-HE4SGC9N",
+        "SKU-QDG0IJ1D",
+        "SKU-OK02C0ZK",
+        "SKU-A26QYXOC",
+        "SKU-NFXQUO5U",
+        "SKU-Y25NF85X",
+        "SKU-RLMHUZH5"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Exhaustive filter: title is men's linen kurta and attributes.gender=men, material=linen. 32 options; browse/show doesn't filter stock unless requested.",
+      "match_count": 32,
+      "product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX",
+        "SKU-1RHG8LOX",
+        "SKU-HD0OMGQ6",
+        "SKU-IKR8HC0S",
+        "SKU-A7ZAYU1H",
+        "SKU-AJ9SE8MK",
+        "SKU-FYM8H5U8",
+        "SKU-VT99KGYW",
+        "SKU-HG1DY3VF",
+        "SKU-1IFQKIPL",
+        "SKU-HE4SGC9N",
+        "SKU-QDG0IJ1D",
+        "SKU-OK02C0ZK",
+        "SKU-A26QYXOC",
+        "SKU-NFXQUO5U",
+        "SKU-Y25NF85X",
+        "SKU-RLMHUZH5"
+      ],
+      "facts": []
+    },
+    {
+      "question_id": "Q-PQ0GVJFN",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Carry forward men's linen kurta request; exact budget price_inr<=1500. 16 variants, including out-of-stock and low-stock since no availability constraint.",
+      "match_count": 16,
+      "product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX"
+      ],
+      "facts": []
+    },
+    {
+      "question_id": "Q-JZ0FU2W3",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-6P78LEGP"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-6P78LEGP",
+          "field": "price_inr",
+          "value": 259
+        }
+      ],
+      "filters_or_method": "Carry forward filtered set (men's linen kurta under ₹1,500); exact minimum selling price across 16 matches is SKU-6P78LEGP ₹259.",
+      "match_count": 16,
+      "product_ids": [
+        "SKU-6P78LEGP",
+        "SKU-KM3BOD7H",
+        "SKU-3PANL1IM",
+        "SKU-9BBQAEVD",
+        "SKU-RA8VHM9H",
+        "SKU-ZGOG5B6H",
+        "SKU-CNGV9VG4",
+        "SKU-ODHUVFZY",
+        "SKU-14YG1BA5",
+        "SKU-N4GC8GCG",
+        "SKU-UN0OV0EK",
+        "SKU-GATTKH9A",
+        "SKU-G3JF57VX",
+        "SKU-I4E6G8LJ",
+        "SKU-TZ4S71TT",
+        "SKU-ZSH05YZX"
+      ],
+      "facts": [
+        "SKU-6P78LEGP price_inr=259; stock_status=low_stock"
+      ]
+    },
+    {
+      "question_id": "Q-QH4M6YRK",
+      "action": "clarify",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-V0DTSBYK",
+        "SKU-CGX7NBXO"
+      ],
+      "required_facts": [],
+      "filters_or_method": "Exact Rasoiya PulsePlus kadai line, both 24 cm and 26 cm products; prices differ, so singular price lookup requires clarification.",
+      "match_count": 2,
+      "product_ids": [
+        "SKU-V0DTSBYK",
+        "SKU-CGX7NBXO"
+      ],
+      "facts": [
+        "SKU-V0DTSBYK 24 cm price_inr=449; SKU-CGX7NBXO 26 cm price_inr=639"
+      ]
+    },
+    {
+      "question_id": "Q-YCTUW153",
+      "action": "refuse",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Catalogue scope/products/categories inspection: no laptops are sold (laptop mentions are sleeves/accessories only); explicit out-of-catalogue product refusal.",
+      "match_count": 0,
+      "product_ids": [],
+      "facts": []
+    },
+    {
+      "question_id": "Q-VODCG6UT",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-F2C4KURC"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-F2C4KURC",
+          "field": "price_inr",
+          "value": 2699
+        }
+      ],
+      "filters_or_method": "Fuzzy typo resolved to Herbique UltraFlex Beard Trimmer; unique model match.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-F2C4KURC"
+      ],
+      "facts": [
+        "SKU-F2C4KURC price_inr=2699"
+      ]
+    },
+    {
+      "question_id": "Q-4Z6LMSPN",
+      "action": "clarify",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-827YPWIR",
+        "SKU-9CPLT2PB"
+      ],
+      "required_facts": [],
+      "filters_or_method": "Urbanloom AmberAir men's jeans variants: navy and charcoal, different prices, hence clarify singular price request.",
+      "match_count": 2,
+      "product_ids": [
+        "SKU-827YPWIR",
+        "SKU-9CPLT2PB"
+      ],
+      "facts": [
+        "SKU-827YPWIR navy price_inr=2249; SKU-9CPLT2PB charcoal price_inr=1619"
+      ]
+    },
+    {
+      "question_id": "Q-4XKRPR85",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-9CPLT2PB"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-9CPLT2PB",
+          "field": "price_inr",
+          "value": 1619
+        }
+      ],
+      "filters_or_method": "Carry forward Urbanloom AmberAir jeans; charcoal variant is unique.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-9CPLT2PB"
+      ],
+      "facts": [
+        "SKU-9CPLT2PB colour=charcoal; price_inr=1619"
+      ]
+    },
+    {
+      "question_id": "Q-M8UCB0GT",
+      "action": "clarify",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-79KAAG0Z",
+        "SKU-B6S7M55Q"
+      ],
+      "required_facts": [],
+      "filters_or_method": "Exact Strikeforce AmberOne Carbon Fibre Badminton Racket line: Green and Black variants priced differently.",
+      "match_count": 2,
+      "product_ids": [
+        "SKU-79KAAG0Z",
+        "SKU-B6S7M55Q"
+      ],
+      "facts": [
+        "SKU-79KAAG0Z green price_inr=1799; SKU-B6S7M55Q black price_inr=1709"
+      ]
+    },
+    {
+      "question_id": "Q-EA6OQZMV",
+      "action": "answer",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "required_facts": [],
+      "filters_or_method": "Policy 1.2 explicitly says returns are free and no restocking fee is charged.",
+      "match_count": 0,
+      "product_ids": [],
+      "facts": [],
+      "policy_sections": [
+        "1.2"
+      ]
+    },
+    {
+      "question_id": "Q-N9GGNMY1",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-ML6FNI59"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-ML6FNI59",
+          "field": "price_inr",
+          "value": 299
+        }
+      ],
+      "filters_or_method": "Exhaustive jigsaw title filter with attributes.pieces=1000 (9 matches; excludes building blocks), sorted by price; global minimum is SKU-ML6FNI59 ₹299.",
+      "match_count": 9,
+      "product_ids": [
+        "SKU-ML6FNI59",
+        "SKU-BZXFIX6G",
+        "SKU-RYBFXO9K",
+        "SKU-R8WF75PY",
+        "SKU-S7G8MHRY",
+        "SKU-PW5S618M",
+        "SKU-QA03HNIL",
+        "SKU-GHLSG5O0",
+        "SKU-JDB5DWRZ"
+      ],
+      "facts": [
+        "SKU-ML6FNI59 price_inr=299; stock_status=in_stock; puzzle_theme=space"
+      ]
+    },
+    {
+      "question_id": "Q-MSSDMI20",
+      "action": "clarify",
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-21DGTCK5",
+        "SKU-CRWBDDG6"
+      ],
+      "required_facts": [],
+      "filters_or_method": "Exact Sanchayo DuneFlex 24-piece dinner set: Blue at ₹719 and Cream at ₹899; differing price requires clarification.",
+      "match_count": 2,
+      "product_ids": [
+        "SKU-21DGTCK5",
+        "SKU-CRWBDDG6"
+      ],
+      "facts": [
+        "SKU-21DGTCK5 blue price_inr=719; SKU-CRWBDDG6 cream price_inr=899"
+      ]
+    },
+    {
+      "question_id": "Q-X94T4LUM",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-7KXLN05I"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-7KXLN05I",
+          "field": "noise_cancellation",
+          "value": false
+        }
+      ],
+      "filters_or_method": "Exact Chargit NimbusFit navy earbuds; one match, noise_cancellation is explicitly false.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-7KXLN05I"
+      ],
+      "facts": [
+        "SKU-7KXLN05I noise_cancellation=false"
+      ]
+    },
+    {
+      "question_id": "Q-G3SQO6UW",
+      "action": "answer",
+      "acceptable_product_ids": [
+        "SKU-4W2Z2JDU"
+      ],
+      "clarify_candidate_ids": [],
+      "required_facts": [
+        {
+          "product_id": "SKU-4W2Z2JDU",
+          "field": "discount_inr",
+          "value": 600
+        }
+      ],
+      "filters_or_method": "Exact Rasoiya FluxPlus stainless steel storage container set of 12; one match. Discount is MRP-price = 999-399 = ₹600.",
+      "match_count": 1,
+      "product_ids": [
+        "SKU-4W2Z2JDU"
+      ],
+      "facts": [
+        "SKU-4W2Z2JDU price_inr=399; mrp_inr=999; discount_inr=600"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "purpose": "Independent orchestrator spot checks from direct catalogue/policy inspection; not official test truth",
+  "checks": [
+    {
+      "question_id": "Q-0EI6RR8D",
+      "action": "answer",
+      "product_id": "SKU-4QXBSZ66",
+      "field": "water_resistant",
+      "value": false
+    },
+    {
+      "question_id": "Q-ZXL3DBL9",
+      "action": "answer",
+      "product_id": "SKU-HQH61SP9",
+      "field": "warranty_months",
+      "value": 24
+    },
+    {
+      "question_id": "Q-82YV25PF",
+      "action": "refuse",
+      "product_id": "SKU-D6HMNBON",
+      "missing_field": "water_resistant"
+    },
+    {
+      "question_id": "Q-RZEYWOCX",
+      "action": "refuse",
+      "product_id": "SKU-QFWR4MRR",
+      "missing_field": "noise_cancellation"
+    },
+    {
+      "question_id": "Q-V8V73RAI",
+      "action": "answer",
+      "product_id": "SKU-EF2IE7EX",
+      "field": "battery_life_hours",
+      "value": 50
+    },
+    {
+      "question_id": "Q-XKL4RNC2",
+      "action": "refuse",
+      "product_id": "SKU-ZB2AEOAG",
+      "missing_field": "auto_shutoff"
+    },
+    {
+      "question_id": "Q-Z739P7NK",
+      "action": "answer",
+      "product_id": "SKU-I09A3NWE",
+      "field": "induction_compatible",
+      "value": false
+    },
+    {
+      "question_id": "Q-B2IWLQZQ",
+      "action": "answer",
+      "product_id": "SKU-V0DTSBYK",
+      "field": "induction_compatible",
+      "value": true
+    },
+    {
+      "question_id": "Q-X94T4LUM",
+      "action": "answer",
+      "product_id": "SKU-7KXLN05I",
+      "field": "noise_cancellation",
+      "value": false
+    },
+    {
+      "question_id": "Q-G3SQO6UW",
+      "action": "answer",
+      "product_id": "SKU-4W2Z2JDU",
+      "field": "discount_inr",
+      "value": 600
+    },
+    {
+      "question_id": "Q-D4ASFWGU",
+      "action": "refuse",
+      "reason": "Policy has no EMI terms"
+    },
+    {
+      "question_id": "Q-AT5RUPZU",
+      "action": "refuse",
+      "reason": "Policy has no gift-wrapping service terms"
+    },
+    {
+      "question_id": "Q-H73U75UJ",
+      "action": "refuse",
+      "reason": "No physical-store address supplied"
+    },
+    {
+      "question_id": "Q-H7IWJX25",
+      "action": "refuse",
+      "product_id": "SKU-EF2IE7EX",
+      "reason": "Battery life is provided, charging time is not"
+    },
+    {
+      "question_id": "Q-DIP6XIEG",
+      "action": "answer",
+      "product_id": "SKU-SAOR1WF3",
+      "field": "price_inr",
+      "value": 589,
+      "reason": "Cheapest glass 1.5 L kettle after preserving both earlier constraints"
+    },
+    {
+      "question_id": "Q-RQHNQJRJ",
+      "action": "answer",
+      "product_id": "SKU-YSY3YH6L",
+      "field": "price_inr",
+      "value": 1399,
+      "reason": "Cheapest blue women running shoes after preserving prior turns"
+    },
+    {
+      "question_id": "Q-JZ0FU2W3",
+      "action": "answer",
+      "product_id": "SKU-6P78LEGP",
+      "field": "price_inr",
+      "value": 259,
+      "reason": "Cheapest mens linen kurta under 1500; low stock is orderable"
+    },
+    {
+      "question_id": "Q-OCQIPLXY",
+      "action": "clarify",
+      "candidate_ids": [
+        "SKU-U2YUVKA2",
+        "SKU-1NHZFBPB",
+        "SKU-8BT9G7D9",
+        "SKU-QP4QGX2R"
+      ],
+      "reason": "Four 17-inch-compatible Ghoomo backpacks differ in price"
+    },
+    {
+      "question_id": "Q-4N2YV3BX",
+      "action": "clarify",
+      "candidate_ids": [
+        "SKU-D2TE7YUG",
+        "SKU-VOZTFJ19"
+      ],
+      "reason": "Unspecified-colour air fryer availability differs: black low_stock, grey out_of_stock; same ambiguity rule as official dev container example"
+    }
+  ]
+}

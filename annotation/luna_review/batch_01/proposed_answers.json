@@ -1,0 +1,629 @@
+[
+  {
+    "question_id": "Q-PMOBW5ZL",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-FEFY7Q5S"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-FEFY7Q5S",
+        "field": "price_inr",
+        "value": 449
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Boltek EchoStep 300 wired earphones (3.5 mm, teal) [SKU-FEFY7Q5S] ka price Rs449 hai; yeh in stock hai.",
+    "notes": "Exhaustive search for 'EchoStep 300' returns one exact earphone: SKU-FEFY7Q5S (teal, Rs449, in_stock, 6-month warranty). Other EchoStep hits are different products. Price fact asserted.",
+    "conversation_id": "C-022SJGW7",
+    "question_text": "Boltek EchoStep 300 earphone price kya hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-4AMB0TDK",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, boAt Airdopes hamare catalogue mein nahi hain - boAt brand hi available nahi hai. Main koi doosra earbuds suggest kar sakta hoon.",
+    "notes": "Checked all brands and searched 'boat'/'airdopes': there is no boAt product in the 5,000-item catalogue (the string 'boat' does not occur in any title or brand). Out-of-catalogue refusal, no product evidence.",
+    "conversation_id": "C-0JE0405T",
+    "question_text": "boat airdopes kitne ke hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-ZXL3DBL9",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-HQH61SP9"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-HQH61SP9",
+        "field": "warranty_months",
+        "value": 24
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Grindora CoralAir 400 mm brown pedestal fan [SKU-HQH61SP9] par 24 months (2 saal) ki warranty hai.",
+    "notes": "Searched 'CoralAir' with sub_category Fans: one brown pedestal fan SKU-HQH61SP9, Rs1,249, in stock, attributes include warranty_months=24. Warranty fact asserted from catalogue.",
+    "conversation_id": "C-0N3NCN7G",
+    "question_text": "Grindora CoralAir brown fan pe kitni warranty hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-0EI6RR8D",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-4QXBSZ66"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-4QXBSZ66",
+        "field": "water_resistant",
+        "value": false
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Nahi, Ghoomo EchoTrek 60 L black duffel bag [SKU-4QXBSZ66] water resistant nahi hai (catalogue mein water_resistant=false).",
+    "notes": "Searched 'EchoTrek duffel': exactly one black 60 L duffel, SKU-4QXBSZ66, Rs1,539, in stock. Its attributes explicitly set water_resistant=false, so this is a grounded negative answer rather than a missing attribute.",
+    "conversation_id": "C-0SI93W7I",
+    "question_text": "Ghoomo EchoTrek black duffel water resistant hai kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-GOIAHM1E",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "5.2"
+    ],
+    "reference_answer": "Nahi. Policy 5.2 ke according order dispatch hone ke baad cancel nahi ho sakta. Aap delivery refuse kar sakte hain, ya delivery ke baad Section 1 ke tahat return kar sakte hain.",
+    "notes": "Question is about cancelling after shipping. Policy 5.2 (\"After dispatch\") directly says a dispatched order cannot be cancelled; refusal or return are the stated alternatives. Cited 5.2 only.",
+    "conversation_id": "C-0XA6H22U",
+    "question_text": "order ship ho gaya ab cancel kar sakte kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-89KF4L3S",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, Aashirvaad atta ya koi bhi grocery/food item hamare catalogue mein nahi hai, isliye 10 kg atta ka rate nahi bata sakta.",
+    "notes": "Searched 'aashirvaad' and 'atta': zero matches. The catalogue covers ten non-grocery categories (apparel, home, footwear, beauty, sports, electronics accessories, bags, small appliances, toys, stationery) with no food category, so this is out of catalogue.",
+    "conversation_id": "C-20TBQOB6",
+    "question_text": "aashirvaad atta 10 kg ka rate",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-D4ASFWGU",
+    "expected_action": "refuse",
+    "question_type": "refuse_policy_gap",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "The supplied policy does not specify credit-card EMI options, so I cannot confirm whether EMI is available.",
+    "notes": "Reviewed all policy sections: none mention EMI, instalments, credit-card offers or payment plans. Policy 4.2 covers COD only. This is a genuine policy gap, so refuse with no policy citation rather than inventing an EMI rule.",
+    "conversation_id": "C-231I73J3",
+    "question_text": "credit card pe EMI milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept policy-gap refusal; removed tangential COD claim/citations."
+    }
+  },
+  {
+    "question_id": "Q-WYBI6N69",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-4UJTZ64A"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-4UJTZ64A",
+        "field": "price_inr",
+        "value": 259
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sabse sasta men’s cotton kurta Northline CoralFusion (mustard) [SKU-4UJTZ64A] hai, Rs259 mein; yeh in stock hai.",
+    "notes": "Exhaustive filter sub_category=Kurtas, gender=men, material=cotton returns 26 products. Sorted by price, SKU-4UJTZ64A is cheapest at Rs259 (next SKU-SY566YNK Rs319). All 26 were checked; no cheaper cotton men's kurta exists.",
+    "conversation_id": "C-23Q8MDHF",
+    "question_text": "sabse sasta cotton kurta mens wala konsa hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-TLYLNMJ9",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-9Z7FWEQD"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-9Z7FWEQD",
+        "field": "price_inr",
+        "value": 839
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Urbanloom SwiftFit women’s shirt (blue, printed) [SKU-9Z7FWEQD] Rs839 ki hai; stock low hai.",
+    "notes": "Searched 'SwiftFit' in Shirts: one women's cotton-blend casual shirt, SKU-9Z7FWEQD, Rs839, stock_status=low_stock. No other SwiftFit shirt matches the 'ladies shirt' request.",
+    "conversation_id": "C-2L9HTPQ1",
+    "question_text": "urban loom swift fit ladies shirt kitne ka hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-AT5RUPZU",
+    "expected_action": "refuse",
+    "question_type": "refuse_policy_gap",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Policy mein gift wrap ya gift packaging service ka koi zikr nahi hai, isliye main confirm nahi kar sakta ki gift wrap karke bhej sakte hain.",
+    "notes": "Checked every policy section: delivery (2.x), returns (1.x), warranty (3.x), payments (4.x) and the rest contain no gift-wrap, gift message or packaging-service clause. Policy gap, so refuse without citing an unrelated section.",
+    "conversation_id": "C-2XIJ9MHA",
+    "question_text": "gift wrap karke bhej sakte ho?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-LUUDDHXJ",
+    "expected_action": "refuse",
+    "question_type": "refuse_unanswerable",
+    "acceptable_product_ids": [
+      "SKU-FIRT9MMF"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Glowveda JetBolt Neem Face Wash 150 ml [SKU-FIRT9MMF] ki listing mein paraben-free attribute nahi diya gaya hai, isliye main confirm nahi kar sakta ki yeh paraben free hai.",
+    "notes": "Searched 'JetBolt' + neem: exactly one face wash SKU-FIRT9MMF (150 ml, Rs499, in stock). Its attributes list gender, key_ingredient, skin_type and volume_ml only - no paraben_free field, unlike several other face washes. Missing attribute makes the yes/no question unanswerable, so refuse_unanswerable with the product as evidence and no asserted fact.",
+    "conversation_id": "C-3I6SWRS3",
+    "question_text": "glowveda jet bolt neem facewash paraben free hai kya",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-CSR04HLM",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have red kids' school shoes in this catalogue.",
+    "notes": "Exhaustive filter sub_category=Kids School Shoes gives 40 products, colour counts black=21 and white=19; there is no red variant. Since the requested colour does not exist at all, this is out-of-catalogue rather than a size/stock clarification.",
+    "conversation_id": "C-3PH6JRS6",
+    "question_text": "red school shoes bacchon ke",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept exact-colour no-match refusal; removed unnecessary uncited catalogue-wide colour claims."
+    }
+  },
+  {
+    "question_id": "Q-MKR7R76E",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have a 10-litre air fryer in this catalogue.",
+    "notes": "Exhaustive filter sub_category=Air Fryers: the only capacity_l values are 2.5, 4.2 and 5.5. No 10 L model exists, so the requested product is out of catalogue; this is not a missing-attribute case.",
+    "conversation_id": "C-4OY8KA9U",
+    "question_text": "10 litre air fryer hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept capacity no-match refusal; removed unnecessary uncited alternative-capacity claims."
+    }
+  },
+  {
+    "question_id": "Q-ZKZ3H35O",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, Philips brand ka trimmer hamare catalogue mein nahi hai - Philips brand hi available nahi. Doosre brands ke trimmers dekh sakte hain.",
+    "notes": "Brand count for 'philips' is zero; searched 'philips trimmer' and found no Philips product. Trimmers exist under other brands only, so the specific requested brand/product is out of catalogue.",
+    "conversation_id": "C-4U0PYBKK",
+    "question_text": "philips trimmer milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-LWY12PK8",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-PEJNIOVV"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-PEJNIOVV",
+        "field": "price_inr",
+        "value": 249
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sabse sasta in-stock SPF 50 sunscreen Mistique TerraGrip SPF 50 (50 ml) [SKU-PEJNIOVV] hai, Rs249 mein.",
+    "notes": "Exhaustive filter Sunscreen with spf=50, stock_status=in_stock. Sorted by price: SKU-PEJNIOVV Rs249 is cheapest; the Rs189 SPF50 option is out of stock and was correctly excluded by the 'stock me ho' constraint.",
+    "conversation_id": "C-59LS8O32",
+    "question_text": "SPF 50 sunscreen sabse sasta jo stock me ho",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-5ZSCR0YX",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "7.4"
+    ],
+    "reference_answer": "Nahi, hum price match nahi karte. Policy 7.4 ke according doosri websites ya stores ke price se match nahi kiya jata.",
+    "notes": "The question asks for a price match with Amazon. Policy 7.4 (\"No price matching\") directly answers it; no product lookup is needed and no other section applies.",
+    "conversation_id": "C-5OFBMDJD",
+    "question_text": "amazon pe same cheez sasti hai, price match karoge?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-B12NSYC9",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-8A3I9R9X"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-8A3I9R9X",
+        "field": "care",
+        "value": "dry clean only"
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Nahi, Tanvika Jharokha white kurta [SKU-8A3I9R9X] ghar par wash nahi kar sakte - catalogue mein care \"dry clean only\" likha hai.",
+    "notes": "Searched 'Jharokha' with brand Tanvika: the white rayon kurta is SKU-8A3I9R9X, Rs439, in stock, care='dry clean only'. The care attribute directly answers the home-wash question.",
+    "conversation_id": "C-5S4UY7J7",
+    "question_text": "tanvika jharokha white kurta ghar pe dho sakte hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-26Z7YI2S",
+    "expected_action": "answer",
+    "question_type": "answer_stock",
+    "acceptable_product_ids": [
+      "SKU-BAWA3HY7"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-BAWA3HY7",
+        "field": "stock_status",
+        "value": "out_of_stock"
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Nahi, Kadambh LumaPro navy women’s slippers [SKU-BAWA3HY7] abhi out of stock hain (Rs349). Policy 2.5 ke according out-of-stock item order nahi ho sakta aur pre-order bhi nahi hota.",
+    "notes": "Searched 'LumaPro' in Slippers: one women's navy pair, SKU-BAWA3HY7, Rs349, stock_status=out_of_stock. Exact product/colour match, so stock fact is asserted; Policy 2.5 supports the no-order/pre-order statement.",
+    "conversation_id": "C-63QOW9FK",
+    "question_text": "kadamb luma pro navy chappal in stock?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-N8O9PQUJ",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "1.6"
+    ],
+    "reference_answer": "Haan, agar size chhota aa gaya hai to apparel ko 30 din ke andar exchange kar sakte hain - wahi product, different size ya colour, stock ke basis par. Agar desired size available nahi hai to full refund mil jayega (Policy 1.6).",
+    "notes": "Policy 1.6 covers apparel/footwear size or colour exchanges within the same 30-day window, subject to stock, with a full refund if unavailable. The question is a general policy question with no specific product, so 1.6 is the controlling citation.",
+    "conversation_id": "C-66WWLZMD",
+    "question_text": "kurta ka size chota aa gaya exchange ho jayega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-JCUP1B6H",
+    "expected_action": "answer",
+    "question_type": "answer_lookup",
+    "acceptable_product_ids": [
+      "SKU-PG9JUM2V"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-PG9JUM2V",
+        "field": "price_inr",
+        "value": 2299
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Ghoomo ZephyrSoft women’s jute sling bag (beige) [SKU-PG9JUM2V] Rs2,299 ka hai aur in stock hai.",
+    "notes": "Searched 'ZephyrSoft' in Bags: one women's jute sling bag, SKU-PG9JUM2V, beige, Rs2,299, in_stock. Single exact match, so the price fact is asserted.",
+    "conversation_id": "C-67ROADVO",
+    "question_text": "ghumo zephyr soft sling bag kitne ka hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-BBDHETLG",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-GP9WMNDL",
+      "SKU-VEMBU21K"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Sanchayo VistaMini bedsheet do sizes mein hai: Double (maroon, 2 pillow covers) [SKU-GP9WMNDL] Rs2,159 lekin out of stock, aur Single (maroon) [SKU-VEMBU21K] Rs1,439 in stock. Aapko kaunsa size chahiye?",
+    "notes": "Searched 'VistaMini' in Bedsheets: exactly two maroon variants - double SKU-GP9WMNDL Rs2,159 (out_of_stock) and single SKU-VEMBU21K Rs1,439 (in_stock). The requested price/availability differs by size, so clarification is required with both candidates.",
+    "conversation_id": "C-684IN7KW",
+    "question_text": "sanchayo vista mini bedsheet kitne ki hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-B2K1ZV99",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-71Z2UMJR",
+      "SKU-KSS7K1CC",
+      "SKU-OGM3YMIS",
+      "SKU-R84GOXPQ",
+      "SKU-3QK5XXSB",
+      "SKU-DVR7YMLT",
+      "SKU-POIXF173"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "20000 mAh power banks Rs1,000 ke andar 7 options hain: Chargit BlazeMax 300 black [SKU-71Z2UMJR] aur grey [SKU-R84GOXPQ] Rs639; Zentrix UrbanNeo 300 grey [SKU-KSS7K1CC] aur white [SKU-OGM3YMIS] Rs639; Zentrix TidalEdge green [SKU-3QK5XXSB] Rs679; Chargit BlazeMax 300 white [SKU-DVR7YMLT] aur Boltek PixelOne white [SKU-POIXF173] Rs799. Sab in stock hain.",
+    "notes": "Exhaustive filter Power Banks with capacity_mah=20000 and price_inr<=1000 returns exactly these 7 products, all in stock. This is a browsing/filter request, so every match is listed and required_facts is empty.",
+    "conversation_id": "C-6EXFZDEC",
+    "question_text": "20000 mah powerbank 1000 ke andar milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-HG6BN7Q0",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Sorry, bike helmet hamare catalogue mein nahi hai - helmets kisi bhi category mein available nahi hain, ISI-marked to bilkul nahi.",
+    "notes": "Searched 'helmet' across the whole catalogue: zero matches, and there is no helmets/riding-gear sub-category. Out-of-catalogue refusal.",
+    "conversation_id": "C-6IZS77LU",
+    "question_text": "bike helmet ISI wala",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-QLBUSRQ0",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-14XKUGZT",
+      "SKU-20VPQCN4",
+      "SKU-3EAG62RK",
+      "SKU-4AAPFKBI",
+      "SKU-8AFUZQU0",
+      "SKU-ANYKU4B6",
+      "SKU-BI5U9C1U",
+      "SKU-HYTQE3FW",
+      "SKU-K9KUO77K",
+      "SKU-SAOR1WF3"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Some matching options: Voltura ZenFit 700 Stainless Steel Electric Kettle 1.5 L - White [SKU-8AFUZQU0] — ₹449 (in stock); Voltura ZenFit 700 Stainless Steel Electric Kettle 1.5 L - Blue [SKU-HYTQE3FW] — ₹519 (in stock); Grindora BreezeTrek Glass Electric Kettle 1.5 L - Cream [SKU-SAOR1WF3] — ₹589 (in stock).",
+    "notes": "Turn 1 is a browse request with no brand/material constraint. Exhaustive filter Electric Kettles with capacity_l=1.5 returns exactly 10 products; all are listed in acceptable_product_ids and required_facts is empty.",
+    "conversation_id": "C-6JRVOCYH",
+    "question_text": "1.5 litre ki kettle chahiye",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited range endpoint with cited 1.5 L examples; all 10 acceptable IDs retained."
+    }
+  },
+  {
+    "question_id": "Q-VT5PZAVI",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-BI5U9C1U",
+      "SKU-SAOR1WF3"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "1.5 litre glass kettles do hain: Kitchora UrbanRun black [SKU-BI5U9C1U] Rs1,329 aur Grindora BreezeTrek cream [SKU-SAOR1WF3] Rs589. Dono in stock hain.",
+    "notes": "Carried forward turn-1 constraint capacity_l=1.5 and added material=glass. Exhaustive filter returns exactly two glass 1.5 L kettles: SKU-BI5U9C1U (Rs1,329) and SKU-SAOR1WF3 (Rs589), both in stock. Browse turn, so no required facts.",
+    "conversation_id": "C-6JRVOCYH",
+    "question_text": "glass wali ho",
+    "turn": 2,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  },
+  {
+    "question_id": "Q-DIP6XIEG",
+    "expected_action": "answer",
+    "question_type": "answer_superlative",
+    "acceptable_product_ids": [
+      "SKU-SAOR1WF3"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-SAOR1WF3",
+        "field": "price_inr",
+        "value": 589
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Inme sabse sasti glass 1.5 L kettle [SKU-SAOR1WF3] hai, Rs589 mein.",
+    "notes": "Carried forward both earlier constraints (1.5 L and glass). Comparing the two glass candidates, SKU-SAOR1WF3 at Rs589 is cheaper than SKU-BI5U9C1U at Rs1,329, both in stock.",
+    "conversation_id": "C-6JRVOCYH",
+    "question_text": "inme sabse sasti kitne ki hai?",
+    "turn": 3,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    }
+  }
+]

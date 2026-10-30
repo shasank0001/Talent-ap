@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.env
+data/
+models/
+node_modules/
+FULL_CODE/results/cache/
+FULL_CODE/results/runtime/

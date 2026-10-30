@@ -1,0 +1,2102 @@
+{
+  "batch": 4,
+  "reviewer_model": "gpt-6-luna",
+  "question_count": 25,
+  "counts": {
+    "correct": 25,
+    "doubt": 0,
+    "incorrect": 0
+  },
+  "reviews": [
+    {
+      "question_id": "Q-EALW21VL",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-2NTIZJGC",
+        "SKU-A9A9AXOS",
+        "SKU-EMGTZ8TJ",
+        "SKU-L1223Z6A",
+        "SKU-T9RPYNQV",
+        "SKU-XXRBKPAR",
+        "SKU-YSY3YH6L"
+      ],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter title running shoes and attributes.colour=blue: 7 products, selling prices differ (₹899–₹4,799), so singular price lookup is ambiguous. Out-of-stock match remains in candidate set.",
+        "match_count": 7,
+        "product_ids": [
+          "SKU-2NTIZJGC",
+          "SKU-A9A9AXOS",
+          "SKU-EMGTZ8TJ",
+          "SKU-L1223Z6A",
+          "SKU-T9RPYNQV",
+          "SKU-XXRBKPAR",
+          "SKU-YSY3YH6L"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-2NTIZJGC",
+            "title": "Stepzo AstraZip Women's Running Shoes - Blue",
+            "price_inr": 2799,
+            "stock_status": "in_stock",
+            "colour": "blue"
+          },
+          {
+            "product_id": "SKU-A9A9AXOS",
+            "title": "Padvi AstraOne Men's Running Shoes - Blue",
+            "price_inr": 899,
+            "stock_status": "in_stock",
+            "colour": "blue"
+          },
+          {
+            "product_id": "SKU-EMGTZ8TJ",
+            "title": "Stepzo DuneMini Men's Running Shoes - Blue",
+            "price_inr": 2639,
+            "stock_status": "low_stock",
+            "colour": "blue"
+          },
+          {
+            "product_id": "SKU-L1223Z6A",
+            "title": "Trailnest UltraLoop Men's Running Shoes - Blue",
+            "price_inr": 3999,
+            "stock_status": "in_stock",
+            "colour": "blue"
+          },
+          {
+            "product_id": "SKU-T9RPYNQV",
+            "title": "Kadambh SwiftPlus Women's Running Shoes - Blue",
+            "price_inr": 4799,
+            "stock_status": "in_stock",
+            "colour": "blue"
+          },
+          {
+            "product_id": "SKU-XXRBKPAR",
+            "title": "Padvi TidalFusion Men's Running Shoes - Blue",
+            "price_inr": 1099,
+            "stock_status": "out_of_stock",
+            "colour": "blue"
+          },
+          {
+            "product_id": "SKU-YSY3YH6L",
+            "title": "Trailnest VistaCore Women's Running Shoes - Blue",
+            "price_inr": 1399,
+            "stock_status": "in_stock",
+            "colour": "blue"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive filter title running shoes and attributes.colour=blue: 7 products, selling prices differ (₹899–₹4,799), so singular price lookup is ambiguous. Out-of-stock match remains in candidate set.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-YQXB0A29",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "R3 README section 2 explicitly says store does not sell TVs. No catalogue TV product found.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports refuse; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. R3 README section 2 explicitly says store does not sell TVs. No catalogue TV product found.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-AFI6MTCA",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-ANVBSPHH"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact/fuzzy normalized name resolves Kalamkaar (question typo Kalamkar) TidalFit Fountain Pens Blue Ink Pack of 20; one exact item.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-ANVBSPHH"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-ANVBSPHH",
+            "title": "Kalamkaar TidalFit Fountain Pens Blue Ink Pack of 20",
+            "price_inr": 159,
+            "stock_status": "in_stock",
+            "pack_of": 20
+          },
+          {
+            "required_facts_checked": [
+              {
+                "product_id": "SKU-ANVBSPHH",
+                "field": "price_inr",
+                "catalogue_value": 159,
+                "proposed_value": 159
+              }
+            ]
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact/fuzzy normalized name resolves Kalamkaar (question typo Kalamkar) TidalFit Fountain Pens Blue Ink Pack of 20; one exact item.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-Q98R0V79",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-082C2TNO",
+        "SKU-75OES0IB",
+        "SKU-CSVO7M41",
+        "SKU-D3VJIPIM",
+        "SKU-GZ3JAM3V",
+        "SKU-MLDZ6BNQ",
+        "SKU-P55ZL55V",
+        "SKU-Q6OHKYKH",
+        "SKU-W1FCJRQ0",
+        "SKU-WGKCT3NL"
+      ],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter Yoga Mat titles and attributes.colour=pink: 10 matches with differing selling prices. All variants retained.",
+        "match_count": 10,
+        "product_ids": [
+          "SKU-082C2TNO",
+          "SKU-75OES0IB",
+          "SKU-CSVO7M41",
+          "SKU-D3VJIPIM",
+          "SKU-GZ3JAM3V",
+          "SKU-MLDZ6BNQ",
+          "SKU-P55ZL55V",
+          "SKU-Q6OHKYKH",
+          "SKU-W1FCJRQ0",
+          "SKU-WGKCT3NL"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-082C2TNO",
+            "title": "Kridaa ZephyrMini NBR Yoga Mat 4 mm - Pink",
+            "price_inr": 839,
+            "stock_status": "out_of_stock",
+            "colour": "pink",
+            "thickness_mm": 4,
+            "material": "NBR"
+          },
+          {
+            "product_id": "SKU-75OES0IB",
+            "title": "Flexmora SageFlex PVC Yoga Mat 8 mm - Pink",
+            "price_inr": 599,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 8,
+            "material": "PVC"
+          },
+          {
+            "product_id": "SKU-CSVO7M41",
+            "title": "Ironnest KiteOne TPE Yoga Mat 10 mm - Pink",
+            "price_inr": 479,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 10,
+            "material": "TPE"
+          },
+          {
+            "product_id": "SKU-D3VJIPIM",
+            "title": "Ironnest CoralRun PVC Yoga Mat 10 mm - Pink",
+            "price_inr": 1259,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 10,
+            "material": "PVC"
+          },
+          {
+            "product_id": "SKU-GZ3JAM3V",
+            "title": "Shuttlr OrbitSoft PVC Yoga Mat 6 mm - Pink",
+            "price_inr": 199,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 6,
+            "material": "PVC"
+          },
+          {
+            "product_id": "SKU-MLDZ6BNQ",
+            "title": "Flexmora GlideEdge NBR Yoga Mat 6 mm - Pink",
+            "price_inr": 1869,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 6,
+            "material": "NBR"
+          },
+          {
+            "product_id": "SKU-P55ZL55V",
+            "title": "Ironnest RipplePro TPE Yoga Mat 6 mm - Pink",
+            "price_inr": 499,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 6,
+            "material": "TPE"
+          },
+          {
+            "product_id": "SKU-Q6OHKYKH",
+            "title": "Ironnest DriftFit Natural Rubber Yoga Mat 6 mm - Pink",
+            "price_inr": 1529,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 6,
+            "material": "natural rubber"
+          },
+          {
+            "product_id": "SKU-W1FCJRQ0",
+            "title": "Ironnest OpalMax Natural Rubber Yoga Mat 10 mm - Pink",
+            "price_inr": 559,
+            "stock_status": "low_stock",
+            "colour": "pink",
+            "thickness_mm": 10,
+            "material": "natural rubber"
+          },
+          {
+            "product_id": "SKU-WGKCT3NL",
+            "title": "Flexmora MiraRun NBR Yoga Mat 4 mm - Pink",
+            "price_inr": 1529,
+            "stock_status": "in_stock",
+            "colour": "pink",
+            "thickness_mm": 4,
+            "material": "NBR"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive filter Yoga Mat titles and attributes.colour=pink: 10 matches with differing selling prices. All variants retained.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-H73U75UJ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy applies to online store; no Pune physical store/address/location data is present in policy or catalogue. Requested store location unsupported.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports refuse; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Policy applies to online store; no Pune physical store/address/location data is present in policy or catalogue. Requested store location unsupported.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-16DS70P0",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive catalogue title search for treadmill yielded 0 products; no matching at-home treadmill product.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports refuse; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive catalogue title search for treadmill yielded 0 products; no matching at-home treadmill product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-BCFSUVF5",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "R3 README section 2 explicitly says the store does not sell phones; exact catalogue title search for iPhone 15 yielded 0.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports refuse; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. R3 README section 2 explicitly says the store does not sell phones; exact catalogue title search for iPhone 15 yielded 0.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-7REIEJUB",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-18EL3KO2",
+        "SKU-20JDZ55C",
+        "SKU-294LZ0OG",
+        "SKU-3B218IP2",
+        "SKU-3TBUOV5V",
+        "SKU-4T2TPITN",
+        "SKU-4XSD447R",
+        "SKU-5HNXUI7A",
+        "SKU-67YRUZ24",
+        "SKU-87MNXOAI",
+        "SKU-8YU1DSQE",
+        "SKU-B93IGONP",
+        "SKU-BXSLNFWF",
+        "SKU-CALUCY4U",
+        "SKU-D17CPBZQ",
+        "SKU-E035YW5R",
+        "SKU-EJBQ5PCA",
+        "SKU-EPHWSB9T",
+        "SKU-GS8HW6TC",
+        "SKU-JQO30F62",
+        "SKU-L9L6RMMK",
+        "SKU-LVFSRDXC",
+        "SKU-ML6LNYKH",
+        "SKU-N0TYZIIC",
+        "SKU-OH3UXWQ3",
+        "SKU-UHV5W3AM",
+        "SKU-WTOWXON1",
+        "SKU-XGVUVU1L",
+        "SKU-YGROM31P",
+        "SKU-YVSHOBB2"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Earlier turn asked about iPhone 15; turn 2 explicitly changes product request to mobile stands. Exhaustive filter title contains Mobile Stand: 30 products, no stock filtering per browse semantics.",
+        "match_count": 30,
+        "product_ids": [
+          "SKU-18EL3KO2",
+          "SKU-20JDZ55C",
+          "SKU-294LZ0OG",
+          "SKU-3B218IP2",
+          "SKU-3TBUOV5V",
+          "SKU-4T2TPITN",
+          "SKU-4XSD447R",
+          "SKU-5HNXUI7A",
+          "SKU-67YRUZ24",
+          "SKU-87MNXOAI",
+          "SKU-8YU1DSQE",
+          "SKU-B93IGONP",
+          "SKU-BXSLNFWF",
+          "SKU-CALUCY4U",
+          "SKU-D17CPBZQ",
+          "SKU-E035YW5R",
+          "SKU-EJBQ5PCA",
+          "SKU-EPHWSB9T",
+          "SKU-GS8HW6TC",
+          "SKU-JQO30F62",
+          "SKU-L9L6RMMK",
+          "SKU-LVFSRDXC",
+          "SKU-ML6LNYKH",
+          "SKU-N0TYZIIC",
+          "SKU-OH3UXWQ3",
+          "SKU-UHV5W3AM",
+          "SKU-WTOWXON1",
+          "SKU-XGVUVU1L",
+          "SKU-YGROM31P",
+          "SKU-YVSHOBB2"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-18EL3KO2",
+            "title": "Zentrix JetGo Aluminium Mobile Stand - Silver",
+            "price_inr": 179,
+            "stock_status": "in_stock",
+            "colour": "silver",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-20JDZ55C",
+            "title": "Boltek GlideRun Aluminium Mobile Stand - Grey",
+            "price_inr": 399,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-294LZ0OG",
+            "title": "Boltek LarkFlex 500 Plastic Mobile Stand - Black",
+            "price_inr": 699,
+            "stock_status": "out_of_stock",
+            "colour": "black",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-3B218IP2",
+            "title": "Chargit KitePro 100 Aluminium Mobile Stand - Black",
+            "price_inr": 649,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-3TBUOV5V",
+            "title": "Zentrix NimbusEdge Aluminium Mobile Stand - Silver",
+            "price_inr": 209,
+            "stock_status": "low_stock",
+            "colour": "silver",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-4T2TPITN",
+            "title": "Sonique PulseStep Plastic Mobile Stand - Grey",
+            "price_inr": 209,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-4XSD447R",
+            "title": "Wavefin MiraLoop 900 Aluminium Mobile Stand - Black",
+            "price_inr": 419,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "aluminium",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-5HNXUI7A",
+            "title": "Zentrix NimbusEdge Aluminium Mobile Stand - White",
+            "price_inr": 169,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-67YRUZ24",
+            "title": "Boltek FluxMini 200 Plastic Mobile Stand - Black",
+            "price_inr": 319,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-87MNXOAI",
+            "title": "Boltek CometZip X1 Plastic Mobile Stand - Grey",
+            "price_inr": 449,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-8YU1DSQE",
+            "title": "Boltek AmberLoop 500 Plastic Mobile Stand - Black",
+            "price_inr": 319,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "plastic"
+          },
+          {
+            "product_id": "SKU-B93IGONP",
+            "title": "Wavefin MiraLoop 900 Aluminium Mobile Stand - Silver",
+            "price_inr": 389,
+            "stock_status": "out_of_stock",
+            "colour": "silver",
+            "material": "aluminium",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-BXSLNFWF",
+            "title": "Wavefin KiteBolt 200 Aluminium Mobile Stand - Black",
+            "price_inr": 659,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "aluminium"
+          },
+          {
+            "product_id": "SKU-CALUCY4U",
+            "title": "Boltek GlideRun Aluminium Mobile Stand - White",
+            "price_inr": 399,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-D17CPBZQ",
+            "title": "Boltek AmberLoop 500 Plastic Mobile Stand - Silver",
+            "price_inr": 319,
+            "stock_status": "in_stock",
+            "colour": "silver",
+            "material": "plastic"
+          },
+          {
+            "product_id": "SKU-E035YW5R",
+            "title": "Chargit AstraFusion X1 Aluminium Mobile Stand - Silver",
+            "price_inr": 179,
+            "stock_status": "out_of_stock",
+            "colour": "silver",
+            "material": "aluminium",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-EJBQ5PCA",
+            "title": "Chargit KitePro 100 Aluminium Mobile Stand - Silver",
+            "price_inr": 599,
+            "stock_status": "in_stock",
+            "colour": "silver",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-EPHWSB9T",
+            "title": "Boltek LarkFlex 500 Plastic Mobile Stand - Grey",
+            "price_inr": 649,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-GS8HW6TC",
+            "title": "Wavefin CloudPrime 700 Plastic Mobile Stand - Black",
+            "price_inr": 329,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-JQO30F62",
+            "title": "Sonique ZenGrip Plastic Mobile Stand - Grey",
+            "price_inr": 549,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-L9L6RMMK",
+            "title": "Chargit CoralFlex Aluminium Mobile Stand - Black",
+            "price_inr": 369,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "material": "aluminium",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-LVFSRDXC",
+            "title": "Zentrix ZenFit S3 Plastic Mobile Stand - Black",
+            "price_inr": 799,
+            "stock_status": "out_of_stock",
+            "colour": "black",
+            "material": "plastic",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-ML6LNYKH",
+            "title": "Boltek CometZip 500 Aluminium Mobile Stand - White",
+            "price_inr": 219,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-N0TYZIIC",
+            "title": "Sonique ZenGrip Plastic Mobile Stand - Black",
+            "price_inr": 549,
+            "stock_status": "out_of_stock",
+            "colour": "black",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-OH3UXWQ3",
+            "title": "Sonique FluxNeo Plastic Mobile Stand - Silver",
+            "price_inr": 449,
+            "stock_status": "in_stock",
+            "colour": "silver",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-UHV5W3AM",
+            "title": "Boltek CometZip 500 Aluminium Mobile Stand - Grey",
+            "price_inr": 219,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "aluminium",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-WTOWXON1",
+            "title": "Wavefin CloudPrime 700 Plastic Mobile Stand - White",
+            "price_inr": 439,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "material": "plastic",
+            "adjustable": true
+          },
+          {
+            "product_id": "SKU-XGVUVU1L",
+            "title": "Zentrix ZenFit S3 Plastic Mobile Stand - Silver",
+            "price_inr": 699,
+            "stock_status": "low_stock",
+            "colour": "silver",
+            "material": "plastic",
+            "adjustable": false
+          },
+          {
+            "product_id": "SKU-YGROM31P",
+            "title": "Zentrix IonPrime X2 Aluminium Mobile Stand - White",
+            "price_inr": 899,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "material": "aluminium"
+          },
+          {
+            "product_id": "SKU-YVSHOBB2",
+            "title": "Wavefin KiteBolt 200 Aluminium Mobile Stand - Silver",
+            "price_inr": 629,
+            "stock_status": "low_stock",
+            "colour": "silver",
+            "material": "aluminium"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Earlier turn asked about iPhone 15; turn 2 explicitly changes product request to mobile stands. Exhaustive filter title contains Mobile Stand: 30 products, no stock filtering per browse semantics.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-UC5KUVJ2",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-40Z97792",
+        "SKU-63VNLCMF",
+        "SKU-6CI2EP2P",
+        "SKU-6TRYYEW3",
+        "SKU-9MJG43J7",
+        "SKU-9Z52MPAY",
+        "SKU-ACVM9J2X",
+        "SKU-BY76NJI4",
+        "SKU-CQ7EC1PU",
+        "SKU-GFZ4BTVL",
+        "SKU-HZRIHPVX",
+        "SKU-JGU2ZO86",
+        "SKU-KJ5B6XN3",
+        "SKU-KUM62ID8",
+        "SKU-LLO38N1D",
+        "SKU-OB16AF6E",
+        "SKU-RRD6TDFH"
+      ],
+      "evidence": {
+        "filters_or_method": "Exhaustive attributes.calculator_type=scientific filter: 17 items, prices differ. Singular price lookup must clarify; out-of-stock items remain in ambiguity set.",
+        "match_count": 17,
+        "product_ids": [
+          "SKU-40Z97792",
+          "SKU-63VNLCMF",
+          "SKU-6CI2EP2P",
+          "SKU-6TRYYEW3",
+          "SKU-9MJG43J7",
+          "SKU-9Z52MPAY",
+          "SKU-ACVM9J2X",
+          "SKU-BY76NJI4",
+          "SKU-CQ7EC1PU",
+          "SKU-GFZ4BTVL",
+          "SKU-HZRIHPVX",
+          "SKU-JGU2ZO86",
+          "SKU-KJ5B6XN3",
+          "SKU-KUM62ID8",
+          "SKU-LLO38N1D",
+          "SKU-OB16AF6E",
+          "SKU-RRD6TDFH"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-40Z97792",
+            "title": "Inkwell SagePro Scientific Calculator",
+            "price_inr": 419,
+            "stock_status": "out_of_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-63VNLCMF",
+            "title": "Kalamkaar AstraOne Scientific Calculator",
+            "price_inr": 209,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-6CI2EP2P",
+            "title": "Doodlr CometZip Scientific Calculator",
+            "price_inr": 849,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-6TRYYEW3",
+            "title": "Inkwell SwiftStep Scientific Calculator",
+            "price_inr": 439,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-9MJG43J7",
+            "title": "Kalamkaar AmberDash Scientific Calculator",
+            "price_inr": 909,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-9Z52MPAY",
+            "title": "Kalamkaar PixelZip Scientific Calculator",
+            "price_inr": 1199,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-ACVM9J2X",
+            "title": "Inkwell LumaMini Scientific Calculator",
+            "price_inr": 279,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-BY76NJI4",
+            "title": "Pagecraft AeroPrime Scientific Calculator",
+            "price_inr": 629,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-CQ7EC1PU",
+            "title": "Kalamkaar AstraZip Scientific Calculator",
+            "price_inr": 419,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-GFZ4BTVL",
+            "title": "Pagecraft JetZip Scientific Calculator",
+            "price_inr": 1349,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-HZRIHPVX",
+            "title": "Inkwell ZephyrStep Scientific Calculator",
+            "price_inr": 1199,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-JGU2ZO86",
+            "title": "Kalamkaar ZenEdge Scientific Calculator",
+            "price_inr": 649,
+            "stock_status": "out_of_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-KJ5B6XN3",
+            "title": "Likhavat OrbitMax Scientific Calculator",
+            "price_inr": 499,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-KUM62ID8",
+            "title": "Inkwell ZephyrAir Scientific Calculator",
+            "price_inr": 709,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-LLO38N1D",
+            "title": "Pagecraft CloudPlus Scientific Calculator",
+            "price_inr": 489,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-OB16AF6E",
+            "title": "Inkwell SageTrek Scientific Calculator",
+            "price_inr": 749,
+            "stock_status": "out_of_stock",
+            "calculator_type": "scientific"
+          },
+          {
+            "product_id": "SKU-RRD6TDFH",
+            "title": "Doodlr HaloSoft Scientific Calculator",
+            "price_inr": 1199,
+            "stock_status": "in_stock",
+            "calculator_type": "scientific"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive attributes.calculator_type=scientific filter: 17 items, prices differ. Singular price lookup must clarify; out-of-stock items remain in ambiguity set.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-4N2YV3BX",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-D2TE7YUG",
+        "SKU-VOZTFJ19"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact product line Voltura UrbanPrime S3 Air Fryer matches two colour variants: black SKU-D2TE7YUG is low_stock (orderable), grey SKU-VOZTFJ19 is out_of_stock. They differ on asked availability, so clarify variant.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-D2TE7YUG",
+          "SKU-VOZTFJ19"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-D2TE7YUG",
+            "title": "Voltura UrbanPrime S3 Air Fryer 4.2 L 1500 W - Black",
+            "price_inr": 5999,
+            "stock_status": "low_stock",
+            "colour": "black",
+            "wattage_w": 1500,
+            "capacity_l": 4.2
+          },
+          {
+            "product_id": "SKU-VOZTFJ19",
+            "title": "Voltura UrbanPrime S3 Air Fryer 4.2 L 1500 W - Grey",
+            "price_inr": 6749,
+            "stock_status": "out_of_stock",
+            "colour": "grey",
+            "wattage_w": 1500,
+            "capacity_l": 4.2
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact product line Voltura UrbanPrime S3 Air Fryer matches two colour variants: black SKU-D2TE7YUG is low_stock (orderable), grey SKU-VOZTFJ19 is out_of_stock. They differ on asked availability, so clarify variant.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-44VR40B7",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "R3 README section 2 says store does not sell medicines; exact catalogue search for paracetamol yielded no product.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports refuse; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. R3 README section 2 says store does not sell medicines; exact catalogue search for paracetamol yielded no product.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-UN714T0Z",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-OSWO8W5A"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact brand/name/colour match is Boltek ZenFusion USB-C to USB-C Cable 2 m - White; catalogue stock_status=out_of_stock.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-OSWO8W5A"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-OSWO8W5A",
+            "title": "Boltek ZenFusion USB-C to USB-C Cable 2 m - White",
+            "price_inr": 239,
+            "stock_status": "out_of_stock",
+            "colour": "white"
+          },
+          {
+            "required_facts_checked": [
+              {
+                "product_id": "SKU-OSWO8W5A",
+                "field": "stock_status",
+                "catalogue_value": "out_of_stock",
+                "proposed_value": "out_of_stock"
+              }
+            ]
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact brand/name/colour match is Boltek ZenFusion USB-C to USB-C Cable 2 m - White; catalogue stock_status=out_of_stock.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-MXLRREMX",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Order amount ₹300 is below ₹499 minimum for free delivery; Policy 2.1 specifies ₹49 charge.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [
+          {
+            "field": "delivery_charge_inr",
+            "value": 49
+          }
+        ],
+        "policy_sections": [
+          "2.1"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Order amount ₹300 is below ₹499 minimum for free delivery; Policy 2.1 specifies ₹49 charge.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-1DW69UPJ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-VD15PB22",
+        "SKU-ZQ6ESLW6"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact Chargit FrostFusion 300 20000 mAh Power Bank product line has grey at ₹1,999 and blue at ₹1,199; price lookup differs by colour, so clarify.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-VD15PB22",
+          "SKU-ZQ6ESLW6"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-VD15PB22",
+            "title": "Chargit FrostFusion 300 20000 mAh Power Bank 12 W - Grey",
+            "price_inr": 1999,
+            "stock_status": "in_stock",
+            "colour": "grey"
+          },
+          {
+            "product_id": "SKU-ZQ6ESLW6",
+            "title": "Chargit FrostFusion 300 20000 mAh Power Bank 12 W - Blue",
+            "price_inr": 1199,
+            "stock_status": "in_stock",
+            "colour": "blue"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact Chargit FrostFusion 300 20000 mAh Power Bank product line has grey at ₹1,999 and blue at ₹1,199; price lookup differs by colour, so clarify.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-JCVVX32M",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-BRG7A9UT"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact Boltek EchoPrime wired keyboard black match is SKU-BRG7A9UT, selling price ₹699.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-BRG7A9UT"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-BRG7A9UT",
+            "title": "Boltek EchoPrime Wired Keyboard - Black",
+            "price_inr": 699,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "required_facts_checked": [
+              {
+                "product_id": "SKU-BRG7A9UT",
+                "field": "price_inr",
+                "catalogue_value": 699,
+                "proposed_value": 699
+              }
+            ]
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact Boltek EchoPrime wired keyboard black match is SKU-BRG7A9UT, selling price ₹699.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-OO16NDEH",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-0CJ43IV0",
+        "SKU-75R51T28",
+        "SKU-7NC8UVLY",
+        "SKU-AIBAJKQ2",
+        "SKU-HL72ZEPC",
+        "SKU-OYJUE1H4",
+        "SKU-S3POFHFQ",
+        "SKU-SUVBFKX4",
+        "SKU-UQJ9VXJ0",
+        "SKU-Y659GXTG"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter Bluetooth Speaker titles and attributes.water_resistance_rating=IPX7: 10 matching products. Browse request retains out-of-stock SKU-0CJ43IV0.",
+        "match_count": 10,
+        "product_ids": [
+          "SKU-0CJ43IV0",
+          "SKU-75R51T28",
+          "SKU-7NC8UVLY",
+          "SKU-AIBAJKQ2",
+          "SKU-HL72ZEPC",
+          "SKU-OYJUE1H4",
+          "SKU-S3POFHFQ",
+          "SKU-SUVBFKX4",
+          "SKU-UQJ9VXJ0",
+          "SKU-Y659GXTG"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-0CJ43IV0",
+            "title": "Chargit TerraPlus 40 W Bluetooth Speaker - Beige",
+            "price_inr": 959,
+            "stock_status": "out_of_stock",
+            "colour": "beige",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-75R51T28",
+            "title": "Sonique LarkMax 5 W Bluetooth Speaker - Blue",
+            "price_inr": 1049,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-7NC8UVLY",
+            "title": "Sonique LarkMax 5 W Bluetooth Speaker - Navy",
+            "price_inr": 1049,
+            "stock_status": "in_stock",
+            "colour": "navy",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-AIBAJKQ2",
+            "title": "Zentrix CometFusion X1 20 W Bluetooth Speaker - Teal",
+            "price_inr": 1319,
+            "stock_status": "in_stock",
+            "colour": "teal",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-HL72ZEPC",
+            "title": "Boltek JetTrek 900 16 W Bluetooth Speaker - White",
+            "price_inr": 1019,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-OYJUE1H4",
+            "title": "Zentrix CometFusion X1 20 W Bluetooth Speaker - Green",
+            "price_inr": 2199,
+            "stock_status": "in_stock",
+            "colour": "green",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-S3POFHFQ",
+            "title": "Chargit QuillFlex X1 20 W Bluetooth Speaker - Grey",
+            "price_inr": 3249,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-SUVBFKX4",
+            "title": "Boltek JetTrek 900 16 W Bluetooth Speaker - Red",
+            "price_inr": 1079,
+            "stock_status": "low_stock",
+            "colour": "red",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-UQJ9VXJ0",
+            "title": "Boltek JetTrek 900 16 W Bluetooth Speaker - Purple",
+            "price_inr": 1019,
+            "stock_status": "low_stock",
+            "colour": "purple",
+            "water_resistance_rating": "IPX7"
+          },
+          {
+            "product_id": "SKU-Y659GXTG",
+            "title": "Chargit QuillFlex X1 20 W Bluetooth Speaker - Navy",
+            "price_inr": 3739,
+            "stock_status": "in_stock",
+            "colour": "navy",
+            "water_resistance_rating": "IPX7"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive filter Bluetooth Speaker titles and attributes.water_resistance_rating=IPX7: 10 matching products. Browse request retains out-of-stock SKU-0CJ43IV0.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-QS00G3B4",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-27H9LEZ1",
+        "SKU-2Q8NUGDZ",
+        "SKU-37ZXBZE5",
+        "SKU-6YVFZB7P",
+        "SKU-816OXEA7",
+        "SKU-CHAISTOL",
+        "SKU-E0DUA0EA",
+        "SKU-GQAOVXQJ",
+        "SKU-I1S8JWQC",
+        "SKU-L4J32CEO",
+        "SKU-LP7RANWE",
+        "SKU-MDLAAGWD",
+        "SKU-N7GM14KD",
+        "SKU-XJBNBAX9",
+        "SKU-ZQ85LEU6"
+      ],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter Mixer Grinder title and attributes.wattage_w=1000: 15 products with different prices. Singular rate lookup must clarify.",
+        "match_count": 15,
+        "product_ids": [
+          "SKU-27H9LEZ1",
+          "SKU-2Q8NUGDZ",
+          "SKU-37ZXBZE5",
+          "SKU-6YVFZB7P",
+          "SKU-816OXEA7",
+          "SKU-CHAISTOL",
+          "SKU-E0DUA0EA",
+          "SKU-GQAOVXQJ",
+          "SKU-I1S8JWQC",
+          "SKU-L4J32CEO",
+          "SKU-LP7RANWE",
+          "SKU-MDLAAGWD",
+          "SKU-N7GM14KD",
+          "SKU-XJBNBAX9",
+          "SKU-ZQ85LEU6"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-27H9LEZ1",
+            "title": "Grindora ZephyrBolt 1000 W Mixer Grinder with 3 Jars - Red",
+            "price_inr": 4619,
+            "stock_status": "in_stock",
+            "colour": "red",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-2Q8NUGDZ",
+            "title": "Zestro NovaPrime 1000 W Mixer Grinder with 3 Jars - Black",
+            "price_inr": 1319,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-37ZXBZE5",
+            "title": "Grindora NimbusStep X1 1000 W Mixer Grinder with 3 Jars - Black",
+            "price_inr": 5019,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-6YVFZB7P",
+            "title": "Kitchora AstraFit 200 1000 W Mixer Grinder with 2 Jars - Grey",
+            "price_inr": 3699,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 2,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-816OXEA7",
+            "title": "Pavana QuillFit 1000 W Mixer Grinder with 4 Jars - Black",
+            "price_inr": 3519,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "jars": 4,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-CHAISTOL",
+            "title": "Zestro EchoPro 1000 W Mixer Grinder with 3 Jars - Red",
+            "price_inr": 2019,
+            "stock_status": "out_of_stock",
+            "colour": "red",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-E0DUA0EA",
+            "title": "Zestro CometBolt 900 1000 W Mixer Grinder with 3 Jars - Grey",
+            "price_inr": 4029,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-GQAOVXQJ",
+            "title": "Zestro CometBolt 900 1000 W Mixer Grinder with 3 Jars - Blue",
+            "price_inr": 4029,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-I1S8JWQC",
+            "title": "Zestro NovaPrime 1000 W Mixer Grinder with 3 Jars - Red",
+            "price_inr": 1319,
+            "stock_status": "low_stock",
+            "colour": "red",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-L4J32CEO",
+            "title": "Voltura ZenAir 1000 W Mixer Grinder with 3 Jars - Grey",
+            "price_inr": 2429,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-LP7RANWE",
+            "title": "Zestro VistaPlus 500 1000 W Mixer Grinder with 2 Jars - White",
+            "price_inr": 2169,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "jars": 2,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-MDLAAGWD",
+            "title": "Pavana OpalFit 200 1000 W Mixer Grinder with 2 Jars - Blue",
+            "price_inr": 2749,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "jars": 2,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-N7GM14KD",
+            "title": "Grindora ZephyrBolt 1000 W Mixer Grinder with 3 Jars - Blue",
+            "price_inr": 5279,
+            "stock_status": "low_stock",
+            "colour": "blue",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-XJBNBAX9",
+            "title": "Voltura AeroBolt 1000 W Mixer Grinder with 3 Jars - Red",
+            "price_inr": 2969,
+            "stock_status": "in_stock",
+            "colour": "red",
+            "jars": 3,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-ZQ85LEU6",
+            "title": "Pavana NovaFlex 1000 W Mixer Grinder with 3 Jars - Red",
+            "price_inr": 5309,
+            "stock_status": "out_of_stock",
+            "colour": "red",
+            "jars": 3,
+            "wattage_w": 1000
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive filter Mixer Grinder title and attributes.wattage_w=1000: 15 products with different prices. Singular rate lookup must clarify.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-F4JXO3LS",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-6AFRPAZG",
+        "SKU-X0VOPGSK"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact Khilona CometMini Unicorn Soft Toy line has 25 cm at ₹259 and 45 cm at ₹479; unspecified size and differing prices require clarification.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-6AFRPAZG",
+          "SKU-X0VOPGSK"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-6AFRPAZG",
+            "title": "Khilona CometMini Unicorn Soft Toy 25 cm",
+            "price_inr": 259,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "plush polyester",
+            "height_cm": 25
+          },
+          {
+            "product_id": "SKU-X0VOPGSK",
+            "title": "Khilona CometMini Unicorn Soft Toy 45 cm",
+            "price_inr": 479,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "material": "plush polyester",
+            "height_cm": 45
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact Khilona CometMini Unicorn Soft Toy line has 25 cm at ₹259 and 45 cm at ₹479; unspecified size and differing prices require clarification.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-K3TJP6GV",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-DGDOIP2Z"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Normalized split name Zephyr Pro matches unique Sanchayo ZephyrPro Iron Tawa 30 cm, SKU-DGDOIP2Z; price ₹719.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-DGDOIP2Z"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-DGDOIP2Z",
+            "title": "Sanchayo ZephyrPro Iron Tawa 30 cm",
+            "price_inr": 719,
+            "stock_status": "in_stock",
+            "material": "iron"
+          },
+          {
+            "required_facts_checked": [
+              {
+                "product_id": "SKU-DGDOIP2Z",
+                "field": "price_inr",
+                "catalogue_value": 719,
+                "proposed_value": 719
+              }
+            ]
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Normalized split name Zephyr Pro matches unique Sanchayo ZephyrPro Iron Tawa 30 cm, SKU-DGDOIP2Z; price ₹719.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-O8EW5M77",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy 1.1 allows most products to be returned within 30 days of delivery; exception category is described in Section 6.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [
+          {
+            "field": "return_window_days",
+            "value": 30
+          }
+        ],
+        "policy_sections": [
+          "1.1"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Policy 1.1 allows most products to be returned within 30 days of delivery; exception category is described in Section 6.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-QHOASXQA",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Turn 2 asks refund timeline in return conversation; Policy 1.5 states initiation after quality check, usually within 2 business days of pickup, and funds usually reflect within 5-7 business days.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [
+          {
+            "field": "refund_initiation",
+            "value": "after quality check, usually within 2 business days of pickup"
+          },
+          {
+            "field": "refund_reflection",
+            "value": "usually within 5-7 business days"
+          }
+        ],
+        "policy_sections": [
+          "1.5"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Turn 2 asks refund timeline in return conversation; Policy 1.5 states initiation after quality check, usually within 2 business days of pickup, and funds usually reflect within 5-7 business days.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-6WATHHTW",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Turn 3 supplies COD payment context; Policy 1.5 says COD refunds go to bank account or UPI ID provided, or store credit if preferred.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [
+          {
+            "field": "cod_refund_methods",
+            "value": [
+              "bank account",
+              "UPI ID",
+              "Saffron store credit"
+            ]
+          }
+        ],
+        "policy_sections": [
+          "1.5"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Turn 3 supplies COD payment context; Policy 1.5 says COD refunds go to bank account or UPI ID provided, or store credit if preferred.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-EH1FDBSV",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-03TFZ2E5",
+        "SKU-VE054I60"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact Glowveda GlideGo Cherry Lip Balm line has pack_of=2 at ₹249 and pack_of=1 at ₹129; price differs by pack, so clarify.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-03TFZ2E5",
+          "SKU-VE054I60"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-03TFZ2E5",
+            "title": "Glowveda GlideGo Cherry Lip Balm 4.5 g",
+            "price_inr": 249,
+            "stock_status": "in_stock",
+            "pack_of": 2
+          },
+          {
+            "product_id": "SKU-VE054I60",
+            "title": "Glowveda GlideGo Cherry Lip Balm 4.5 g",
+            "price_inr": 129,
+            "stock_status": "in_stock",
+            "pack_of": 1
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exact Glowveda GlideGo Cherry Lip Balm line has pack_of=2 at ₹249 and pack_of=1 at ₹129; price differs by pack, so clarify.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-FHBHWMTC",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-6M5070SJ",
+        "SKU-7BB9WPMB",
+        "SKU-8JZWMDDM",
+        "SKU-AMENGDP1",
+        "SKU-BWPATJL6",
+        "SKU-C0M3D31M",
+        "SKU-D9T4GYEI",
+        "SKU-EEG55HTF",
+        "SKU-HFV1XE10",
+        "SKU-KLMHFIZ8",
+        "SKU-NUURDI5P",
+        "SKU-U3ZKR1WK"
+      ],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter title Formal Shoes and attributes.colour=black: 12 products with differing prices. Singular price query requires clarification.",
+        "match_count": 12,
+        "product_ids": [
+          "SKU-6M5070SJ",
+          "SKU-7BB9WPMB",
+          "SKU-8JZWMDDM",
+          "SKU-AMENGDP1",
+          "SKU-BWPATJL6",
+          "SKU-C0M3D31M",
+          "SKU-D9T4GYEI",
+          "SKU-EEG55HTF",
+          "SKU-HFV1XE10",
+          "SKU-KLMHFIZ8",
+          "SKU-NUURDI5P",
+          "SKU-U3ZKR1WK"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-6M5070SJ",
+            "title": "Padvi BreezeFlex Men's Leather Derby Formal Shoes - Black",
+            "price_inr": 699,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-7BB9WPMB",
+            "title": "Kadambh NovaBolt Men's Synthetic Leather Loafer Formal Shoes - Black",
+            "price_inr": 1439,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-8JZWMDDM",
+            "title": "Kadambh SwiftNeo Men's Synthetic Leather Oxford Formal Shoes - Black",
+            "price_inr": 3999,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-AMENGDP1",
+            "title": "Trailnest LumaTrek Men's Leather Loafer Formal Shoes - Black",
+            "price_inr": 1299,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-BWPATJL6",
+            "title": "Runvex NovaMini Men's Synthetic Leather Oxford Formal Shoes - Black",
+            "price_inr": 2459,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-C0M3D31M",
+            "title": "Runvex ZenTrek Men's Synthetic Leather Oxford Formal Shoes - Black",
+            "price_inr": 2799,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-D9T4GYEI",
+            "title": "Trailnest TidalNeo Men's Leather Oxford Formal Shoes - Black",
+            "price_inr": 2159,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-EEG55HTF",
+            "title": "Runvex SagePrime Men's Synthetic Leather Oxford Formal Shoes - Black",
+            "price_inr": 839,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-HFV1XE10",
+            "title": "Kadambh AstraWave Men's Leather Derby Formal Shoes - Black",
+            "price_inr": 3359,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-KLMHFIZ8",
+            "title": "Trailnest TidalSoft Men's Leather Derby Formal Shoes - Black",
+            "price_inr": 1189,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-NUURDI5P",
+            "title": "Padvi VegaGrip Men's Leather Loafer Formal Shoes - Black",
+            "price_inr": 1609,
+            "stock_status": "in_stock",
+            "colour": "black"
+          },
+          {
+            "product_id": "SKU-U3ZKR1WK",
+            "title": "Runvex AmberStep Men's Leather Loafer Formal Shoes - Black",
+            "price_inr": 1329,
+            "stock_status": "in_stock",
+            "colour": "black"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports clarify; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive filter title Formal Shoes and attributes.colour=black: 12 products with differing prices. Singular price query requires clarification.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-3A1BK8Z0",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-3S1DC0MC",
+        "SKU-5EOUGJAA",
+        "SKU-816OXEA7",
+        "SKU-BKSAVY18",
+        "SKU-CZTHL0UD",
+        "SKU-FZINDT8K",
+        "SKU-JHCCS8P4",
+        "SKU-JKA4B2N8",
+        "SKU-P4GE28TD",
+        "SKU-P779FOWD",
+        "SKU-PJWM5G6W",
+        "SKU-PMSO4MA9",
+        "SKU-T82BZSRT",
+        "SKU-ULFK2Z1J",
+        "SKU-X1KG2OZS",
+        "SKU-ZU8QWQ7M"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter Mixer Grinder title and attributes.jars=4: 16 products. This is a browse/show-options request, so include matching products regardless of stock status.",
+        "match_count": 16,
+        "product_ids": [
+          "SKU-3S1DC0MC",
+          "SKU-5EOUGJAA",
+          "SKU-816OXEA7",
+          "SKU-BKSAVY18",
+          "SKU-CZTHL0UD",
+          "SKU-FZINDT8K",
+          "SKU-JHCCS8P4",
+          "SKU-JKA4B2N8",
+          "SKU-P4GE28TD",
+          "SKU-P779FOWD",
+          "SKU-PJWM5G6W",
+          "SKU-PMSO4MA9",
+          "SKU-T82BZSRT",
+          "SKU-ULFK2Z1J",
+          "SKU-X1KG2OZS",
+          "SKU-ZU8QWQ7M"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-3S1DC0MC",
+            "title": "Voltura OrbitGo 500 W Mixer Grinder with 4 Jars - White",
+            "price_inr": 2269,
+            "stock_status": "in_stock",
+            "colour": "white",
+            "jars": 4,
+            "wattage_w": 500
+          },
+          {
+            "product_id": "SKU-5EOUGJAA",
+            "title": "Voltura UrbanPlus S3 550 W Mixer Grinder with 4 Jars - Grey",
+            "price_inr": 3499,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 4,
+            "wattage_w": 550
+          },
+          {
+            "product_id": "SKU-816OXEA7",
+            "title": "Pavana QuillFit 1000 W Mixer Grinder with 4 Jars - Black",
+            "price_inr": 3519,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "jars": 4,
+            "wattage_w": 1000
+          },
+          {
+            "product_id": "SKU-BKSAVY18",
+            "title": "Grindora TerraDash X1 750 W Mixer Grinder with 4 Jars - Blue",
+            "price_inr": 2719,
+            "stock_status": "out_of_stock",
+            "colour": "blue",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-CZTHL0UD",
+            "title": "Voltura UrbanPlus S3 550 W Mixer Grinder with 4 Jars - Blue",
+            "price_inr": 3799,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "jars": 4,
+            "wattage_w": 550
+          },
+          {
+            "product_id": "SKU-FZINDT8K",
+            "title": "Pavana JetAir 750 W Mixer Grinder with 4 Jars - Grey",
+            "price_inr": 1749,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-JHCCS8P4",
+            "title": "Voltura MiraCore S3 750 W Mixer Grinder with 4 Jars - Blue",
+            "price_inr": 3909,
+            "stock_status": "out_of_stock",
+            "colour": "blue",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-JKA4B2N8",
+            "title": "Grindora OrbitGrip 200 750 W Mixer Grinder with 4 Jars - Red",
+            "price_inr": 2299,
+            "stock_status": "in_stock",
+            "colour": "red",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-P4GE28TD",
+            "title": "Voltura VegaEdge 750 W Mixer Grinder with 4 Jars - Blue",
+            "price_inr": 4999,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-P779FOWD",
+            "title": "Grindora ZephyrMax 550 W Mixer Grinder with 4 Jars - Grey",
+            "price_inr": 1609,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 4,
+            "wattage_w": 550
+          },
+          {
+            "product_id": "SKU-PJWM5G6W",
+            "title": "Voltura MiraCore S3 750 W Mixer Grinder with 4 Jars - Black",
+            "price_inr": 3909,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-PMSO4MA9",
+            "title": "Pavana JetAir 750 W Mixer Grinder with 4 Jars - Black",
+            "price_inr": 1749,
+            "stock_status": "in_stock",
+            "colour": "black",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-T82BZSRT",
+            "title": "Grindora ZephyrMax 550 W Mixer Grinder with 4 Jars - Blue",
+            "price_inr": 1609,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "jars": 4,
+            "wattage_w": 550
+          },
+          {
+            "product_id": "SKU-ULFK2Z1J",
+            "title": "Grindora MiraPro 550 W Mixer Grinder with 4 Jars - Blue",
+            "price_inr": 3199,
+            "stock_status": "in_stock",
+            "colour": "blue",
+            "jars": 4,
+            "wattage_w": 550
+          },
+          {
+            "product_id": "SKU-X1KG2OZS",
+            "title": "Grindora OrbitGrip 200 750 W Mixer Grinder with 4 Jars - Grey",
+            "price_inr": 2399,
+            "stock_status": "in_stock",
+            "colour": "grey",
+            "jars": 4,
+            "wattage_w": 750
+          },
+          {
+            "product_id": "SKU-ZU8QWQ7M",
+            "title": "Voltura OrbitGo 500 W Mixer Grinder with 4 Jars - Black",
+            "price_inr": 2969,
+            "stock_status": "low_stock",
+            "colour": "black",
+            "jars": 4,
+            "wattage_w": 500
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive/source resolution supports answer; proposed expected_action, full applicable product-ID set, structured required facts, and reference claims agree with the supplied catalogue/policy and R3 rules. Exhaustive filter Mixer Grinder title and attributes.jars=4: 16 products. This is a browse/show-options request, so include matching products regardless of stock status.",
+      "suggested_change": null
+    }
+  ]
+}

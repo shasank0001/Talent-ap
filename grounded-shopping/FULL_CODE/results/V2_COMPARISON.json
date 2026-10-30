@@ -1,0 +1,262 @@
+[
+  {
+    "model": "gemma4_e2b_q4",
+    "version": "v1",
+    "split": "dev",
+    "score": 0.975,
+    "exact_action_matches": 39,
+    "follow_up_actions": [
+      2,
+      2
+    ],
+    "semantic_repairs": 0,
+    "interpretation_uncertain": 0,
+    "unnecessary_refusals": 1,
+    "latency_ms": {
+      "mean": 1522.45,
+      "p50": 1459.58,
+      "p95": 1892.47,
+      "max": 2083.09
+    },
+    "tokens": {
+      "mean_in": 2296.47,
+      "mean_out": 171.1,
+      "total_in": 91859,
+      "total_out": 6844
+    }
+  },
+  {
+    "model": "gemma4_e2b_q4",
+    "version": "v1",
+    "split": "test",
+    "score": 0.76975,
+    "exact_action_matches": 119,
+    "follow_up_actions": [
+      8,
+      13
+    ],
+    "semantic_repairs": 0,
+    "interpretation_uncertain": 0,
+    "unnecessary_refusals": 29,
+    "latency_ms": {
+      "mean": 1597.3,
+      "p50": 1507.46,
+      "p95": 2006.47,
+      "max": 3729.86
+    },
+    "tokens": {
+      "mean_in": 2291.53,
+      "mean_out": 178.33,
+      "total_in": 343730,
+      "total_out": 26749
+    }
+  },
+  {
+    "model": "gemma4_e2b_q4",
+    "version": "v2",
+    "split": "dev",
+    "score": 1.0,
+    "exact_action_matches": 40,
+    "follow_up_actions": [
+      2,
+      2
+    ],
+    "semantic_repairs": 1,
+    "interpretation_uncertain": 0,
+    "unnecessary_refusals": 0,
+    "latency_ms": {
+      "mean": 1962.7,
+      "p50": 2011.42,
+      "p95": 2914.82,
+      "max": 3460.38
+    },
+    "tokens": {
+      "mean_in": 1686.67,
+      "mean_out": 193.07,
+      "total_in": 67467,
+      "total_out": 7723
+    }
+  },
+  {
+    "model": "gemma4_e2b_q4",
+    "version": "v2",
+    "split": "test",
+    "score": 0.887017,
+    "exact_action_matches": 138,
+    "follow_up_actions": [
+      11,
+      13
+    ],
+    "semantic_repairs": 3,
+    "interpretation_uncertain": 2,
+    "unnecessary_refusals": 7,
+    "latency_ms": {
+      "mean": 1905.52,
+      "p50": 1997.22,
+      "p95": 2793.71,
+      "max": 4478.34
+    },
+    "tokens": {
+      "mean_in": 1630.52,
+      "mean_out": 186.74,
+      "total_in": 244578,
+      "total_out": 28011
+    }
+  },
+  {
+    "model": "gemma4_e2b_q4",
+    "version": "v2_1",
+    "split": "dev",
+    "score": 1.0,
+    "exact_action_matches": 40,
+    "follow_up_actions": [
+      2,
+      2
+    ],
+    "semantic_repairs": 1,
+    "interpretation_uncertain": 0,
+    "unnecessary_refusals": 0,
+    "latency_ms": {
+      "mean": 1948.75,
+      "p50": 2004.05,
+      "p95": 2920.79,
+      "max": 3431.46
+    },
+    "tokens": {
+      "mean_in": 1686.67,
+      "mean_out": 191.38,
+      "total_in": 67467,
+      "total_out": 7655
+    }
+  },
+  {
+    "model": "gemma4_e2b_q4",
+    "version": "v2_1",
+    "split": "test",
+    "score": 0.911017,
+    "exact_action_matches": 141,
+    "follow_up_actions": [
+      11,
+      13
+    ],
+    "semantic_repairs": 3,
+    "interpretation_uncertain": 2,
+    "unnecessary_refusals": 4,
+    "latency_ms": {
+      "mean": 1942.34,
+      "p50": 2010.97,
+      "p95": 2759.28,
+      "max": 7091.31
+    },
+    "tokens": {
+      "mean_in": 1632.71,
+      "mean_out": 189.97,
+      "total_in": 244906,
+      "total_out": 28495
+    }
+  },
+  {
+    "model": "lfm3_1_7b_q8",
+    "version": "v1",
+    "split": "dev",
+    "score": 0.7175,
+    "exact_action_matches": 30,
+    "follow_up_actions": [
+      2,
+      2
+    ],
+    "semantic_repairs": 0,
+    "interpretation_uncertain": 0,
+    "unnecessary_refusals": 9,
+    "latency_ms": {
+      "mean": 1209.4,
+      "p50": 1159.95,
+      "p95": 1828.9,
+      "max": 2085.05
+    },
+    "tokens": {
+      "mean_in": 2361.65,
+      "mean_out": 138.72,
+      "total_in": 94466,
+      "total_out": 5549
+    }
+  },
+  {
+    "model": "lfm3_1_7b_q8",
+    "version": "v1",
+    "split": "test",
+    "score": 0.543058,
+    "exact_action_matches": 85,
+    "follow_up_actions": [
+      5,
+      13
+    ],
+    "semantic_repairs": 0,
+    "interpretation_uncertain": 0,
+    "unnecessary_refusals": 58,
+    "latency_ms": {
+      "mean": 1222.79,
+      "p50": 1196.51,
+      "p95": 1740.2,
+      "max": 3026.08
+    },
+    "tokens": {
+      "mean_in": 2301.41,
+      "mean_out": 140.92,
+      "total_in": 345212,
+      "total_out": 21138
+    }
+  },
+  {
+    "model": "lfm3_1_7b_q8",
+    "version": "v2",
+    "split": "dev",
+    "score": 0.355,
+    "exact_action_matches": 18,
+    "follow_up_actions": [
+      0,
+      2
+    ],
+    "semantic_repairs": 24,
+    "interpretation_uncertain": 24,
+    "unnecessary_refusals": 0,
+    "latency_ms": {
+      "mean": 3120.18,
+      "p50": 4034.79,
+      "p95": 4724.72,
+      "max": 4909.91
+    },
+    "tokens": {
+      "mean_in": 3130.95,
+      "mean_out": 350.38,
+      "total_in": 125238,
+      "total_out": 14015
+    }
+  },
+  {
+    "model": "lfm3_1_7b_q8",
+    "version": "v2",
+    "split": "test",
+    "score": 0.38645,
+    "exact_action_matches": 72,
+    "follow_up_actions": [
+      7,
+      13
+    ],
+    "semantic_repairs": 90,
+    "interpretation_uncertain": 78,
+    "unnecessary_refusals": 5,
+    "latency_ms": {
+      "mean": 3379.87,
+      "p50": 4034.79,
+      "p95": 5882.03,
+      "max": 7911.29
+    },
+    "tokens": {
+      "mean_in": 3013.11,
+      "mean_out": 388.88,
+      "total_in": 451966,
+      "total_out": 58332
+    }
+  }
+]

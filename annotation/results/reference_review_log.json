@@ -1,0 +1,70 @@
+{
+  "dev": [
+    {
+      "question_id": "Q-7H7GW2B2",
+      "reason": "Replaced uncited price list with three explicitly cited catalogue examples; full acceptable set retained."
+    }
+  ],
+  "test": [
+    {
+      "question_id": "Q-D4ASFWGU",
+      "reason": "Kept policy-gap refusal; removed tangential COD claim/citations."
+    },
+    {
+      "question_id": "Q-CSR04HLM",
+      "reason": "Kept exact-colour no-match refusal; removed unnecessary uncited catalogue-wide colour claims."
+    },
+    {
+      "question_id": "Q-MKR7R76E",
+      "reason": "Kept capacity no-match refusal; removed unnecessary uncited alternative-capacity claims."
+    },
+    {
+      "question_id": "Q-QLBUSRQ0",
+      "reason": "Replaced uncited range endpoint with cited 1.5 L examples; all 10 acceptable IDs retained."
+    },
+    {
+      "question_id": "Q-7QL6AVO5",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    },
+    {
+      "question_id": "Q-WCXL9NPW",
+      "reason": "Removed an uncited alternative price; retained requested-budget no-match refusal."
+    },
+    {
+      "question_id": "Q-AMWY5I08",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    },
+    {
+      "question_id": "Q-VXWTLL2Y",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    },
+    {
+      "question_id": "Q-Q98R0V79",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    },
+    {
+      "question_id": "Q-QS00G3B4",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    },
+    {
+      "question_id": "Q-QHOASXQA",
+      "reason": "Added explicit policy citation to refund-timeline prose."
+    },
+    {
+      "question_id": "Q-R9E7Q5VL",
+      "reason": "Removed unsupported suggestion of other-brand lipsticks; no lipstick subcategory exists."
+    },
+    {
+      "question_id": "Q-CSW3VJPS",
+      "reason": "Kept both source prices and cheaper-product conclusion; removed cross-product rupee subtraction flagged by evaluator."
+    },
+    {
+      "question_id": "Q-LXMCLJUW",
+      "reason": "Kept explicit dishwasher-safe negative; removed washing advice not established by that field."
+    },
+    {
+      "question_id": "Q-RQGDGOTG",
+      "reason": "Kept both source prices and cheaper-product conclusion; removed cross-product rupee subtraction flagged by evaluator."
+    }
+  ]
+}

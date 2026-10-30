@@ -1,0 +1,11 @@
+{
+  "n_questions": 40,
+  "random_seeds": [
+    71,
+    73
+  ],
+  "kind": "synthetic catalogue-derived regression challenge",
+  "official": false,
+  "named_product_lines_exclude_original_question_mentions": true,
+  "uses_answer_keys": false
+}

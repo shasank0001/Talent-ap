@@ -1,0 +1,494 @@
+[
+  {
+    "question_id": "Q-D4ASFWGU",
+    "expected_action": "refuse",
+    "question_type": "refuse_policy_gap",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "The supplied policy does not specify credit-card EMI options, so I cannot confirm whether EMI is available.",
+    "notes": "Reviewed all policy sections: none mention EMI, instalments, credit-card offers or payment plans. Policy 4.2 covers COD only. This is a genuine policy gap, so refuse with no policy citation rather than inventing an EMI rule.",
+    "conversation_id": "C-231I73J3",
+    "question_text": "credit card pe EMI milega?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept policy-gap refusal; removed tangential COD claim/citations."
+    }
+  },
+  {
+    "question_id": "Q-CSR04HLM",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have red kids' school shoes in this catalogue.",
+    "notes": "Exhaustive filter sub_category=Kids School Shoes gives 40 products, colour counts black=21 and white=19; there is no red variant. Since the requested colour does not exist at all, this is out-of-catalogue rather than a size/stock clarification.",
+    "conversation_id": "C-3PH6JRS6",
+    "question_text": "red school shoes bacchon ke",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept exact-colour no-match refusal; removed unnecessary uncited catalogue-wide colour claims."
+    }
+  },
+  {
+    "question_id": "Q-MKR7R76E",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have a 10-litre air fryer in this catalogue.",
+    "notes": "Exhaustive filter sub_category=Air Fryers: the only capacity_l values are 2.5, 4.2 and 5.5. No 10 L model exists, so the requested product is out of catalogue; this is not a missing-attribute case.",
+    "conversation_id": "C-4OY8KA9U",
+    "question_text": "10 litre air fryer hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept capacity no-match refusal; removed unnecessary uncited alternative-capacity claims."
+    }
+  },
+  {
+    "question_id": "Q-QLBUSRQ0",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-14XKUGZT",
+      "SKU-20VPQCN4",
+      "SKU-3EAG62RK",
+      "SKU-4AAPFKBI",
+      "SKU-8AFUZQU0",
+      "SKU-ANYKU4B6",
+      "SKU-BI5U9C1U",
+      "SKU-HYTQE3FW",
+      "SKU-K9KUO77K",
+      "SKU-SAOR1WF3"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Some matching options: Voltura ZenFit 700 Stainless Steel Electric Kettle 1.5 L - White [SKU-8AFUZQU0] — ₹449 (in stock); Voltura ZenFit 700 Stainless Steel Electric Kettle 1.5 L - Blue [SKU-HYTQE3FW] — ₹519 (in stock); Grindora BreezeTrek Glass Electric Kettle 1.5 L - Cream [SKU-SAOR1WF3] — ₹589 (in stock).",
+    "notes": "Turn 1 is a browse request with no brand/material constraint. Exhaustive filter Electric Kettles with capacity_l=1.5 returns exactly 10 products; all are listed in acceptable_product_ids and required_facts is empty.",
+    "conversation_id": "C-6JRVOCYH",
+    "question_text": "1.5 litre ki kettle chahiye",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited range endpoint with cited 1.5 L examples; all 10 acceptable IDs retained."
+    }
+  },
+  {
+    "question_id": "Q-7QL6AVO5",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-V13VL1QN",
+      "SKU-E977JMUL",
+      "SKU-OA1TL3VN",
+      "SKU-EZ255Y69",
+      "SKU-ZLQGL7DK",
+      "SKU-19WZLHOO",
+      "SKU-0DJM2EHL",
+      "SKU-LLR9JLP6",
+      "SKU-GYAL5XPT",
+      "SKU-WJMG4TLR",
+      "SKU-Y3AJ1V31",
+      "SKU-84KPJ2TC",
+      "SKU-CVLEQ2WI",
+      "SKU-IFU67LF9",
+      "SKU-9F7UIPPA",
+      "SKU-XJ4G88X5",
+      "SKU-JGD5HRL7",
+      "SKU-ST0QKHOK",
+      "SKU-462EAI5Q",
+      "SKU-5G48O483",
+      "SKU-U9AHSVWV",
+      "SKU-Q0MWO86X",
+      "SKU-U48PVXID",
+      "SKU-YKXCL2D0",
+      "SKU-6GF2TAG0",
+      "SKU-LG47OQP8",
+      "SKU-5SK0K7ZY",
+      "SKU-ASPBKZPN",
+      "SKU-82E7W0IG",
+      "SKU-SVO1JEV7",
+      "SKU-XMZG8XAV",
+      "SKU-X9J71GNG"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Ironnest SwiftEdge Kashmir Willow Cricket Bat Tennis Ball - Size 6 [SKU-V13VL1QN] — ₹319 (in stock); Flexmora VistaEdge Kashmir Willow Cricket Bat Leather Ball - Size SH [SKU-ST0QKHOK] — ₹849 (in stock); Ironnest PixelPro Kashmir Willow Cricket Bat Leather Ball - Size 6 [SKU-X9J71GNG] — ₹1,899 (in stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Cricket Bats with willow=Kashmir returns 32 products across sizes 5/6/SH and tennis/leather ball types, priced Rs319-Rs1,899. Because the requested 'rate' differs by variant, this is a price lookup with ambiguity, so clarify with all 32 candidates rather than asserting one price.",
+    "conversation_id": "C-89IK7R6I",
+    "question_text": "kashmir willow bat ka rate kya hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-WCXL9NPW",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have running shoes below ₹500 in this catalogue.",
+    "notes": "Exhaustive filter Running Shoes with price_inr<500 returns zero products; the cheapest running shoe overall is SKU-G0ASP2KW at Rs559. The requested price band has no catalogue match, so refuse_out_of_catalogue.",
+    "conversation_id": "C-C9FH8U1C",
+    "question_text": "running shoes 500 se kam me",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Removed an uncited alternative price; retained requested-budget no-match refusal."
+    }
+  },
+  {
+    "question_id": "Q-AMWY5I08",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-LXQZ3KPH",
+      "SKU-AU47O5WQ",
+      "SKU-O9ZQS4UC",
+      "SKU-I5TFNVZM",
+      "SKU-M2E77NQH",
+      "SKU-YUWZQWCU",
+      "SKU-80WB6IYU",
+      "SKU-C4K02ANN",
+      "SKU-PA9XWN9V"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Sonique ZephyrBolt S3 Wireless Earbuds - White [SKU-LXQZ3KPH] — ₹699 (in stock); Sonique NovaTrek 200 Wireless Earbuds - White [SKU-YUWZQWCU] — ₹1,099 (in stock); Chargit VistaSoft Wireless Earbuds - White [SKU-PA9XWN9V] — ₹1,469 (in stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Wireless Earbuds with colour=white returns 9 products at 9 distinct prices (Rs699-Rs1,469), some out of stock. Since the requested price is not unique, clarify with all 9 candidates.",
+    "conversation_id": "C-ERGWMGHA",
+    "question_text": "white earbuds ka price batao",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-VXWTLL2Y",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-COJKBL6U",
+      "SKU-DPED33ZZ",
+      "SKU-L90RRA30",
+      "SKU-MWZWTFPY",
+      "SKU-0NQK3ONC",
+      "SKU-28R02XAP",
+      "SKU-X51W9L4O",
+      "SKU-F9LF7N2P",
+      "SKU-X4NPSG23",
+      "SKU-SJ4KL85Z",
+      "SKU-U1I61RSZ",
+      "SKU-2P6X46K9"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Urbanloom Utsav Men's Silk Blend Embroidered Kurta - Teal [SKU-COJKBL6U] — ₹469 (out of stock); Northline Utsav Men's Rayon Printed Kurta - Yellow [SKU-F9LF7N2P] — ₹1,349 (in stock); Northline Utsav Weave Men's Cotton Solid Kurta - Grey [SKU-2P6X46K9] — ₹3,059 (low stock). Which product or variant do you mean?",
+    "notes": "Exhaustive search for Utsav in Kurtas gives 12 men's kurtas from four brands, prices Rs469-Rs3,059 and mixed stock. The question is a generic price query with no unique answer, so clarify with all 12 candidates rather than picking one.",
+    "conversation_id": "C-F6ADZCHU",
+    "question_text": "Utsav kurta ka price kya hai",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-Q98R0V79",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-GZ3JAM3V",
+      "SKU-CSVO7M41",
+      "SKU-P55ZL55V",
+      "SKU-W1FCJRQ0",
+      "SKU-75OES0IB",
+      "SKU-082C2TNO",
+      "SKU-D3VJIPIM",
+      "SKU-Q6OHKYKH",
+      "SKU-WGKCT3NL",
+      "SKU-MLDZ6BNQ"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Shuttlr OrbitSoft PVC Yoga Mat 6 mm - Pink [SKU-GZ3JAM3V] — ₹199 (in stock); Flexmora SageFlex PVC Yoga Mat 8 mm - Pink [SKU-75OES0IB] — ₹599 (in stock); Flexmora GlideEdge NBR Yoga Mat 6 mm - Pink [SKU-MLDZ6BNQ] — ₹1,869 (in stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Yoga Mats with colour=pink returns 10 products at prices Rs199-Rs1,869 with different thickness/material and one out-of-stock option. The requested price is not unique, so clarify with all 10 candidates.",
+    "conversation_id": "C-LGR1O3PX",
+    "question_text": "pink yoga mat kitne ki",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-QS00G3B4",
+    "expected_action": "clarify",
+    "question_type": "clarify_ambiguous",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [
+      "SKU-2Q8NUGDZ",
+      "SKU-I1S8JWQC",
+      "SKU-CHAISTOL",
+      "SKU-LP7RANWE",
+      "SKU-L4J32CEO",
+      "SKU-MDLAAGWD",
+      "SKU-XJBNBAX9",
+      "SKU-816OXEA7",
+      "SKU-6YVFZB7P",
+      "SKU-E0DUA0EA",
+      "SKU-GQAOVXQJ",
+      "SKU-27H9LEZ1",
+      "SKU-37ZXBZE5",
+      "SKU-N7GM14KD",
+      "SKU-ZQ85LEU6"
+    ],
+    "policy_sections": [],
+    "reference_answer": "Several products match: Zestro NovaPrime 1000 W Mixer Grinder with 3 Jars - Black [SKU-2Q8NUGDZ] — ₹1,319 (in stock); Pavana QuillFit 1000 W Mixer Grinder with 4 Jars - Black [SKU-816OXEA7] — ₹3,519 (in stock); Pavana NovaFlex 1000 W Mixer Grinder with 3 Jars - Red [SKU-ZQ85LEU6] — ₹5,309 (out of stock). Which product or variant do you mean?",
+    "notes": "Exhaustive filter Mixer Grinders with wattage_w=1000 returns 15 products at 13 distinct prices (Rs1,319-Rs5,309). The question asks a generic 1000 W mixer rate, so clarify with all 15 candidates.",
+    "conversation_id": "C-OTKPGRGA",
+    "question_text": "1000 watt wala mixer ka rate",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price ranges with three cited examples spanning prices; exhaustive candidate set retained."
+    }
+  },
+  {
+    "question_id": "Q-QHOASXQA",
+    "expected_action": "answer",
+    "question_type": "answer_policy",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [
+      "1.5"
+    ],
+    "reference_answer": "Refund return pickup ke quality check ke baad initiate hota hai, usually pickup ke 2 business days ke andar. Prepaid order ka paisa original payment method mein aata hai, usually 5-7 business days mein. COD order bank account/UPI ya Saffron store credit mein refund hota hai. (Policy 1.5).",
+    "notes": "Policy 1.5 gives the refund initiation timing (after QC, usually 2 business days of pickup) and the 5-7 business day reflection for prepaid orders. Direct policy answer citing 1.5.",
+    "conversation_id": "C-P5UNVJNL",
+    "question_text": "paise kab tak wapas aayenge",
+    "turn": 2,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Added explicit policy citation to refund-timeline prose."
+    }
+  },
+  {
+    "question_id": "Q-R9E7Q5VL",
+    "expected_action": "refuse",
+    "question_type": "refuse_out_of_catalogue",
+    "acceptable_product_ids": [],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "I don't have Lakme lipstick in this catalogue.",
+    "notes": "Brand count for 'lakme' is zero; searched 'lakme lipstick red' and found no Lakme product. Lip Balm exists but no lipsticks/Lakme, so the requested brand/product is out of catalogue.",
+    "conversation_id": "C-Q5VPNQZO",
+    "question_text": "lakme lipstick red shade",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Removed unsupported suggestion of other-brand lipsticks; no lipstick subcategory exists."
+    }
+  },
+  {
+    "question_id": "Q-CSW3VJPS",
+    "expected_action": "answer",
+    "question_type": "answer_compare",
+    "acceptable_product_ids": [
+      "SKU-FZINDT8K",
+      "SKU-JKA4B2N8"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-FZINDT8K",
+        "field": "price_inr",
+        "value": 1749
+      },
+      {
+        "product_id": "SKU-JKA4B2N8",
+        "field": "price_inr",
+        "value": 2299
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Pavana JetAir 750 W Mixer Grinder with 4 Jars - Grey [SKU-FZINDT8K] — ₹1,749 (in stock); Grindora OrbitGrip 200 750 W Mixer Grinder with 4 Jars - Red [SKU-JKA4B2N8] — ₹2,299 (in stock). Pavana JetAir 750 W Mixer Grinder with 4 Jars - Grey [SKU-FZINDT8K] is cheaper.",
+    "notes": "Searched both model names: SKU-FZINDT8K (Pavana JetAir, grey, 750 W, 4 jars, Rs1,749) and SKU-JKA4B2N8 (Grindora OrbitGrip 200, red, 750 W, 4 jars, Rs2,299), both in stock. A comparison requires both products and both prices, so both IDs and both price facts are included.",
+    "conversation_id": "C-RPZQ54VB",
+    "question_text": "pavana jetair grey mixer vs grindora orbitgrip 200 red mixer which is cheaper",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept both source prices and cheaper-product conclusion; removed cross-product rupee subtraction flagged by evaluator."
+    }
+  },
+  {
+    "question_id": "Q-LXMCLJUW",
+    "expected_action": "answer",
+    "question_type": "answer_attribute",
+    "acceptable_product_ids": [
+      "SKU-837CLLX8"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-837CLLX8",
+        "field": "dishwasher_safe",
+        "value": false
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "No. Sootli KiteGrip 26 cm kadai [SKU-837CLLX8] is listed as dishwasher_safe=false.",
+    "notes": "Searched 'KiteGrip' in Kadai & Woks: one 26 cm hard-anodised aluminium kadai, SKU-837CLLX8, Rs1,099, in stock. Attribute dishwasher_safe is explicitly false, so this is a grounded negative answer.",
+    "conversation_id": "C-U3OZKGCU",
+    "question_text": "sootli kite grip kadai dishwasher me dhul sakti hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept explicit dishwasher-safe negative; removed washing advice not established by that field."
+    }
+  },
+  {
+    "question_id": "Q-RQGDGOTG",
+    "expected_action": "answer",
+    "question_type": "answer_compare",
+    "acceptable_product_ids": [
+      "SKU-A9A9AXOS",
+      "SKU-EMGTZ8TJ"
+    ],
+    "required_facts": [
+      {
+        "product_id": "SKU-A9A9AXOS",
+        "field": "price_inr",
+        "value": 899
+      },
+      {
+        "product_id": "SKU-EMGTZ8TJ",
+        "field": "price_inr",
+        "value": 2639
+      }
+    ],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Padvi AstraOne Men's Running Shoes - Blue [SKU-A9A9AXOS] — ₹899 (in stock); Stepzo DuneMini Men's Running Shoes - Blue [SKU-EMGTZ8TJ] — ₹2,639 (low stock). Padvi AstraOne Men's Running Shoes - Blue [SKU-A9A9AXOS] is cheaper.",
+    "notes": "Searched both named models: SKU-A9A9AXOS (Padvi AstraOne, blue, Rs899, in stock) and SKU-EMGTZ8TJ (Stepzo DuneMini, blue, Rs2,639, low stock). A comparison requires both products and both prices, so both IDs and price facts are included.",
+    "conversation_id": "C-XNTL3VB2",
+    "question_text": "padvi astra one blue ya stepzo dune mini blue running shoe, kaunsa sasta hai?",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Kept both source prices and cheaper-product conclusion; removed cross-product rupee subtraction flagged by evaluator."
+    }
+  }
+]

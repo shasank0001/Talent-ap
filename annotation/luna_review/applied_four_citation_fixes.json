@@ -1,0 +1,30 @@
+{
+  "scope": "Four user-authorized citation fixes only; removed optional uncited alternatives",
+  "changes": [
+    {
+      "question_id": "Q-ZKZ3H35O",
+      "before": "Sorry, Philips brand ka trimmer hamare catalogue mein nahi hai - Philips brand hi available nahi. Doosre brands ke trimmers dekh sakte hain.",
+      "after": "Sorry, Philips brand ka trimmer hamare catalogue mein nahi hai."
+    },
+    {
+      "question_id": "Q-UP7IZIQF",
+      "before": "Sorry, Nike running shoes hamare catalogue mein nahi hain - Nike brand available nahi hai. Doosre brands ke running shoes dekh sakte hain.",
+      "after": "Sorry, Nike running shoes hamare catalogue mein nahi hain."
+    },
+    {
+      "question_id": "Q-OKUPNJN8",
+      "before": "Sorry, Prestige ka 5 litre pressure cooker hamare catalogue mein nahi hai - Prestige brand available nahi. Doosre brands ke 5 L cookers dekh sakte hain.",
+      "after": "Sorry, Prestige ka 5 litre pressure cooker hamare catalogue mein nahi hai."
+    },
+    {
+      "question_id": "Q-YCTUW153",
+      "before": "Sorry, laptop hamare catalogue mein nahi hai - laptops/computers kisi bhi budget mein available nahi hain. Backpacks aur accessories zaroor dekh sakte hain.",
+      "after": "Sorry, laptop hamare catalogue mein nahi hai."
+    }
+  ],
+  "before_sha256": "b19be24072e17a66e65440d4f9f3e2eac8b93baba5747b0bbd5e5871e4ccba07",
+  "after_sha256": "e8009b27d82b1379b7bba2a02b5db311da291c4c00c553d7ffe029bdd7cfe6b2",
+  "supporting_notes_changed": false,
+  "optional_policy_citation_changed": false,
+  "applied_at_utc": "2026-10-29T14:01:20.528618+00:00"
+}

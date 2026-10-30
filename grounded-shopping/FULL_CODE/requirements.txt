@@ -1,0 +1,7 @@
+requests==2.32.5
+pydantic==2.12.4
+rapidfuzz==3.14.6
+pytest==8.3.4
+ruff==0.15.4
+numpy==2.3.5
+pandas==2.2.3

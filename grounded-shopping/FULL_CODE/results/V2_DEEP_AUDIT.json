@@ -1,0 +1,286 @@
+{
+  "scope": "Saved Gemma V2.1 150-question run; manual inspection of all 25 below-full-credit responses, source review, simple categorical screen across all 150 traces, and offline deterministic comparison probe. No new model benchmark and no runtime changes.",
+  "reference_is_official": false,
+  "full_credit": 125,
+  "partial_credit": 16,
+  "zero_credit": 9,
+  "groups": [
+    {
+      "root_cause": "Dropped explicit product requirements",
+      "count": 12,
+      "lost_score_points": 2.8975,
+      "cases": [
+        {
+          "question_id": "Q-LWY12PK8",
+          "question": "SPF 50 sunscreen sabse sasta jo stock me ho",
+          "score": 0.4,
+          "reason": "exhaustive_numeric_ranking",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-7QL6AVO5",
+          "question": "kashmir willow bat ka rate kya hai",
+          "score": 0.9099999999999999,
+          "reason": "requested_values_differ",
+          "predicted_action": "clarify",
+          "reference_action": "clarify"
+        },
+        {
+          "question_id": "Q-B8AO5EPW",
+          "question": "wireless mouse 500 se kam me",
+          "score": 0.9099999999999999,
+          "reason": "matching_options",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-741UXCOR",
+          "question": "cheapest hard shell cabin trolley bag?",
+          "score": 0.4,
+          "reason": "exhaustive_numeric_ranking",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-36SGG0EQ",
+          "question": "trekora nimbus wave cabin trolley pe warranty hai kya",
+          "score": 0.95,
+          "reason": "unique_or_shared_answer",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-SAU0ORRM",
+          "question": "english willow bat sabse sasta kitne ka hai",
+          "score": 0.4,
+          "reason": "exhaustive_numeric_ranking",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-3A1BK8Z0",
+          "question": "4 jar wala mixer grinder dikhao",
+          "score": 0.94,
+          "reason": "matching_options",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-D6K9KQMY",
+          "question": "laptop wala backpack chahiye",
+          "score": 0.97,
+          "reason": "matching_options",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-U0ZG8U38",
+          "question": "cabin size trolley bag ka price",
+          "score": 0.9099999999999999,
+          "reason": "requested_values_differ",
+          "predicted_action": "clarify",
+          "reference_action": "clarify"
+        },
+        {
+          "question_id": "Q-Z739P7NK",
+          "question": "Sootli DuneTrek 26 cm kadai induction pe chalegi?",
+          "score": 0.95,
+          "reason": "unique_or_shared_answer",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-B2IWLQZQ",
+          "question": "Rasoiya PulsePlus 24 cm kadai induction compatible hai?",
+          "score": 0.9624999999999999,
+          "reason": "unique_or_shared_answer",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-U74FYCE9",
+          "question": "teddy bear kitne ka hai",
+          "score": 0.4,
+          "reason": "requested_values_differ",
+          "predicted_action": "clarify",
+          "reference_action": "clarify"
+        }
+      ]
+    },
+    {
+      "root_cause": "Wrong policy support selection",
+      "count": 4,
+      "lost_score_points": 3.6,
+      "cases": [
+        {
+          "question_id": "Q-5ZSCR0YX",
+          "question": "amazon pe same cheez sasti hai, price match karoge?",
+          "score": 0.0,
+          "reason": "policy_gap",
+          "predicted_action": "refuse",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-EAJHV6TK",
+          "question": "out of stock wala item pre order kar sakte?",
+          "score": 0.0,
+          "reason": "policy_gap",
+          "predicted_action": "refuse",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-VVGR30B0",
+          "question": "dubai me deliver karte ho?",
+          "score": 0.0,
+          "reason": "policy_gap",
+          "predicted_action": "refuse",
+          "reference_action": "answer"
+        },
+        {
+          "question_id": "Q-GJMQAF2A",
+          "question": "sale me liya tha return hoga?",
+          "score": 0.4,
+          "reason": "policy_quoted_verbatim",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Reversed numeric comparison",
+      "count": 1,
+      "lost_score_points": 0.6,
+      "cases": [
+        {
+          "question_id": "Q-FMP5SPB4",
+          "question": "17 inch wala laptop aana chahiye",
+          "score": 0.4,
+          "reason": "matching_options",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Follow-up intent and propagated previous error",
+      "count": 1,
+      "lost_score_points": 1.0,
+      "cases": [
+        {
+          "question_id": "Q-OCQIPLXY",
+          "question": "ghoomo wala kitne ka hai",
+          "score": 0.0,
+          "reason": "matching_options",
+          "predicted_action": "answer",
+          "reference_action": "clarify"
+        }
+      ]
+    },
+    {
+      "root_cause": "Wrong requested attribute",
+      "count": 1,
+      "lost_score_points": 0.15,
+      "cases": [
+        {
+          "question_id": "Q-PIXS6SVK",
+          "question": "yatrik sage dash black bag me 15.6 inch laptop aayega?",
+          "score": 0.85,
+          "reason": "unique_or_shared_answer",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Spurious removal exhausts repair",
+      "count": 1,
+      "lost_score_points": 1.0,
+      "cases": [
+        {
+          "question_id": "Q-O51CGHE7",
+          "question": "3 litre wala",
+          "score": 0.0,
+          "reason": "interpretation_uncertain",
+          "predicted_action": "clarify",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Incorrectly normalized evidence exhausts repair",
+      "count": 1,
+      "lost_score_points": 1.0,
+      "cases": [
+        {
+          "question_id": "Q-Q5OAUJ4Q",
+          "question": "ghar kraft quil edge steel container set price?",
+          "score": 0.0,
+          "reason": "interpretation_uncertain",
+          "predicted_action": "clarify",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Product description accepted as brand",
+      "count": 1,
+      "lost_score_points": 1.0,
+      "cases": [
+        {
+          "question_id": "Q-QESX84E6",
+          "question": "neem face wash kitne ka hai",
+          "score": 0.0,
+          "reason": "no_matching_product",
+          "predicted_action": "refuse",
+          "reference_action": "clarify"
+        }
+      ]
+    },
+    {
+      "root_cause": "Incomplete comparison targets and omitted colours",
+      "count": 1,
+      "lost_score_points": 1.0,
+      "cases": [
+        {
+          "question_id": "Q-RQGDGOTG",
+          "question": "padvi astra one blue ya stepzo dune mini blue running shoe, kaunsa sasta hai?",
+          "score": 0.0,
+          "reason": "comparison_target_ambiguous",
+          "predicted_action": "clarify",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Existence request treated as attribute lookup",
+      "count": 1,
+      "lost_score_points": 1.0,
+      "cases": [
+        {
+          "question_id": "Q-OO16NDEH",
+          "question": "IPX7 wala bluetooth speaker hai?",
+          "score": 0.0,
+          "reason": "requested_values_differ",
+          "predicted_action": "clarify",
+          "reference_action": "answer"
+        }
+      ]
+    },
+    {
+      "root_cause": "Reference asks for extra price alongside correct discount",
+      "count": 1,
+      "lost_score_points": 0.1,
+      "cases": [
+        {
+          "question_id": "Q-G3SQO6UW",
+          "question": "rasoiya flux plus steel dabba set pe kitna discount hai",
+          "score": 0.8999999999999999,
+          "reason": "unique_or_shared_answer",
+          "predicted_action": "answer",
+          "reference_action": "answer"
+        }
+      ]
+    }
+  ]
+}

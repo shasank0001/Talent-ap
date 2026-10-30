@@ -1,0 +1,15 @@
+{
+  "action_agreement": 150,
+  "total": 150,
+  "product_set_differences": [
+    {
+      "question_id": "Q-LUUDDHXJ",
+      "field": "acceptable_product_ids",
+      "independent": [],
+      "proposed": [
+        "SKU-FIRT9MMF"
+      ],
+      "interpretation": "Optional product evidence in a missing-attribute refusal; does not affect refusal scoring."
+    }
+  ]
+}

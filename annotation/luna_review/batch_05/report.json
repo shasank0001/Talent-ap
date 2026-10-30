@@ -1,0 +1,962 @@
+{
+  "batch": 5,
+  "reviewer_model": "gpt-6-luna",
+  "question_count": 25,
+  "counts": {
+    "correct": 24,
+    "doubt": 1,
+    "incorrect": 0
+  },
+  "reviews": [
+    {
+      "question_id": "Q-V1K02NYN",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-ZSBLCD0I"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter sub_category=Air Fryers (29); max price_inr over all stock states.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-ZSBLCD0I"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-ZSBLCD0I",
+            "field": "price_inr",
+            "value": 7499
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. Maximum is 7499 on SKU-ZSBLCD0I among all 29 air fryers; out-of-stock remains eligible because availability was not requested.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-R9E7Q5VL",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive catalogue scan across title and brand for Lakme; zero matches.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal is supported by the exhaustive catalogue search or absent requested attribute, and the reference states no unsupported product fact. No catalogue product matches the requested Lakme lipstick; refuse unsupported availability.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-TQ7CEURV",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-CAA97FWL"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive exact filter sub_category=Hair Dryers, wattage_w=2000, stock_status != out_of_stock; min price over orderable results.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-CAA97FWL"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-CAA97FWL",
+            "field": "price_inr",
+            "value": 649
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. Cheapest orderable 2000 W dryer is SKU-CAA97FWL at 649; includes low_stock, excludes out_of_stock.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-9XF00OH4",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy lookup: opened and used beauty/personal-care product; section 6.1.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [
+          "6.1"
+        ]
+      },
+      "findings": [],
+      "reason": "Action and required policy section match the independent policy reading: Policy 6.1 bars return of beauty/personal care items after seal is opened, except damaged/defective/wrong cases. Shopper says opened/used and disliked it, not exception.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-CSW3VJPS",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-FZINDT8K",
+        "SKU-JKA4B2N8"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact name/brand/colour/subcategory lookup for both products; compare selling prices.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-FZINDT8K",
+          "SKU-JKA4B2N8"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-FZINDT8K",
+            "field": "price_inr",
+            "value": 1749
+          },
+          {
+            "product_id": "SKU-JKA4B2N8",
+            "field": "price_inr",
+            "value": 2299
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. The Pavana JetAir grey is ₹1749 and Grindora OrbitGrip 200 red is ₹2299, so Pavana is cheaper.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-OKUPNJN8",
+      "status": "doubt",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact filter brand Prestige, sub_category=Pressure Cookers, capacity_l=5; zero matches.",
+        "match_count": 0,
+        "product_ids": [
+          "SKU-LTW2KIV3"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-LTW2KIV3",
+            "field": "capacity_l",
+            "value": 5,
+            "context": "optional alternative mentioned in reference"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [
+        {
+          "field": "reference_answer",
+          "current": "Doosre brands ke 5 L cookers dekh sakte hain.",
+          "independently_established": "A different-brand 5 L cooker exists (Sanchayo JetCore, SKU-LTW2KIV3), but the optional suggestion has no product ID citation in the reference prose.",
+          "evidence": "Exact catalogue record SKU-LTW2KIV3: Sanchayo JetCore Hard Anodised Aluminium Pressure Cooker 5 L, capacity_l=5.",
+          "suggested_change": "Remove the optional alternative suggestion, or cite SKU-LTW2KIV3."
+        }
+      ],
+      "reason": "Exhaustive brand/capacity filter finds no Prestige 5 L pressure cooker, so refuse is correct. A different-brand Sanchayo JetCore 5 L cooker (SKU-LTW2KIV3) exists; the optional alternative suggestion lacks an ID citation, so this is a wording-level doubt.",
+      "suggested_change": "Remove the optional alternative suggestion, or add the matching product ID citation."
+    },
+    {
+      "question_id": "Q-ZCVF8ECL",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-K1YAR3Y0"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/subcategory/colour lookup; inspect all matching attributes for weight_g.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-K1YAR3Y0"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal is supported by the exhaustive catalogue search or absent requested attribute, and the reference states no unsupported product fact. One matching pink shoe SKU-K1YAR3Y0; its attributes omit weight_g, so the requested weight is unknown and must be refused.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-10HI3LDB",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-9JOAS23Z"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/title type/colour filter.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-9JOAS23Z"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-9JOAS23Z",
+            "field": "price_inr",
+            "value": 1699
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. One matching product, SKU-9JOAS23Z, at ₹1699.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-Q5OAUJ4Q",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-YUQGGEB1"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/type/material filter.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-YUQGGEB1"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-YUQGGEB1",
+            "field": "price_inr",
+            "value": 1709
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. One matching stainless steel container set, SKU-YUQGGEB1, at ₹1709.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-D6K9KQMY",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-1A3QXQFW",
+        "SKU-1NHZFBPB",
+        "SKU-21FM8E87",
+        "SKU-7F6U1SKH",
+        "SKU-84MVDZMU",
+        "SKU-8BT9G7D9",
+        "SKU-BY0OA577",
+        "SKU-CY8JX3BA",
+        "SKU-EULVOP5Z",
+        "SKU-G55DK2ON",
+        "SKU-GRX0LLW7",
+        "SKU-I8HFCXEN",
+        "SKU-KLVJZ9TW",
+        "SKU-OI91LVZU",
+        "SKU-ON45FADI",
+        "SKU-PW2760LF",
+        "SKU-PYOG0PRT",
+        "SKU-QP4QGX2R",
+        "SKU-U2YUVKA2",
+        "SKU-U5K7ZW7L",
+        "SKU-VDFJBWHZ",
+        "SKU-ZXCA3QRY"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter sub_category=Backpacks and laptop_compartment=true; browsing/request for options; no stock restriction.",
+        "match_count": 22,
+        "product_ids": [
+          "SKU-1A3QXQFW",
+          "SKU-1NHZFBPB",
+          "SKU-21FM8E87",
+          "SKU-7F6U1SKH",
+          "SKU-84MVDZMU",
+          "SKU-8BT9G7D9",
+          "SKU-BY0OA577",
+          "SKU-CY8JX3BA",
+          "SKU-EULVOP5Z",
+          "SKU-G55DK2ON",
+          "SKU-GRX0LLW7",
+          "SKU-I8HFCXEN",
+          "SKU-KLVJZ9TW",
+          "SKU-OI91LVZU",
+          "SKU-ON45FADI",
+          "SKU-PW2760LF",
+          "SKU-PYOG0PRT",
+          "SKU-QP4QGX2R",
+          "SKU-U2YUVKA2",
+          "SKU-U5K7ZW7L",
+          "SKU-VDFJBWHZ",
+          "SKU-ZXCA3QRY"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. There are 22 catalogue backpacks explicitly listed with a laptop compartment.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-FMP5SPB4",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-1NHZFBPB",
+        "SKU-7F6U1SKH",
+        "SKU-8BT9G7D9",
+        "SKU-CY8JX3BA",
+        "SKU-PW2760LF",
+        "SKU-QP4QGX2R",
+        "SKU-U2YUVKA2"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Carry prior laptop-backpack request; exact exhaustive filter laptop_compartment=true and fits_laptop_upto_in >= 17; no stock restriction.",
+        "match_count": 7,
+        "product_ids": [
+          "SKU-1NHZFBPB",
+          "SKU-7F6U1SKH",
+          "SKU-8BT9G7D9",
+          "SKU-CY8JX3BA",
+          "SKU-PW2760LF",
+          "SKU-QP4QGX2R",
+          "SKU-U2YUVKA2"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. Seven products match the carried backpack request and explicit 17-inch capacity.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-OCQIPLXY",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-1NHZFBPB",
+        "SKU-8BT9G7D9",
+        "SKU-QP4QGX2R",
+        "SKU-U2YUVKA2"
+      ],
+      "evidence": {
+        "filters_or_method": "Carry laptop-backpack and 17-inch constraints; exact filter brand=Ghoomo plus prior constraints.",
+        "match_count": 4,
+        "product_ids": [
+          "SKU-1NHZFBPB",
+          "SKU-8BT9G7D9",
+          "SKU-QP4QGX2R",
+          "SKU-U2YUVKA2"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Clarification is required because the exhaustive matching set has differing requested prices/values; the full candidate ID set and reference examples agree. Four Ghoomo variants match; three cost ₹589 and one ₹519, so singular price differs and requires clarification.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-XKL4RNC2",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-ZB2AEOAG"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/subcategory lookup; inspect for auto_shutoff.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-ZB2AEOAG"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal is supported by the exhaustive catalogue search or absent requested attribute, and the reference states no unsupported product fact. One matching kettle SKU-ZB2AEOAG, but auto_shutoff is absent; do not infer.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-9M69KBXA",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title and sub_category scan for cycle/bicycle; zero matches.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal is supported by the exhaustive catalogue search or absent requested attribute, and the reference states no unsupported product fact. No cycle/bicycle product is in the catalogue.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-5ANSRN3H",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-1S48TVFZ",
+        "SKU-8RIO98QK",
+        "SKU-9UC9PT8P",
+        "SKU-BMSFKR3L",
+        "SKU-FB23GGGN",
+        "SKU-N425EV4J",
+        "SKU-NWLBVPW6",
+        "SKU-YQL7DIHZ"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive filter sub_category=Electric Kettles and colour=red; singular price with different matching prices.",
+        "match_count": 8,
+        "product_ids": [
+          "SKU-1S48TVFZ",
+          "SKU-8RIO98QK",
+          "SKU-9UC9PT8P",
+          "SKU-BMSFKR3L",
+          "SKU-FB23GGGN",
+          "SKU-N425EV4J",
+          "SKU-NWLBVPW6",
+          "SKU-YQL7DIHZ"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Clarification is required because the exhaustive matching set has differing requested prices/values; the full candidate ID set and reference examples agree. Eight red kettles match with differing prices; no brand/size/material narrows intent.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-VVGR30B0",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy lookup for international delivery; section 2.3.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [
+          "2.3"
+        ]
+      },
+      "findings": [],
+      "reason": "Action and required policy section match the independent policy reading: Policy says delivery only within India and no international shipping.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-LXMCLJUW",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-837CLLX8"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive title/brand lookup for Sootli KiteGrip Kadai; matched SKU-837CLLX8 and inspected dishwasher_safe.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-837CLLX8"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-837CLLX8",
+            "field": "dishwasher_safe",
+            "value": false
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. SKU-837CLLX8 explicitly has dishwasher_safe=false.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-H479AOMG",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive catalogue scan for Samsung phone/mobile product; zero matches. Store pack states phones are not sold.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal is supported by the exhaustive catalogue search or absent requested attribute, and the reference states no unsupported product fact. The store does not sell phones and no Samsung phone matches.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-H7IWJX25",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [
+        "SKU-EF2IE7EX"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/subcategory/colour lookup; inspect charging-time fields.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-EF2IE7EX"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Refusal is supported by the exhaustive catalogue search or absent requested attribute, and the reference states no unsupported product fact. SKU-EF2IE7EX exists but no full-charge-time attribute is listed. Battery life is not charging time.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-U0ZG8U38",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-01K822WP",
+        "SKU-23X71A5S",
+        "SKU-3HSFG5CG",
+        "SKU-4VBX81OJ",
+        "SKU-6GH0R5E1",
+        "SKU-6X30QT5F",
+        "SKU-89NLDWKF",
+        "SKU-8GVKNMDU",
+        "SKU-A82ZBDAL",
+        "SKU-AQFP6AAW",
+        "SKU-B2OE9V0Q",
+        "SKU-C9YSH7FC",
+        "SKU-FZ15NOLY",
+        "SKU-G993Y9FQ",
+        "SKU-HZQ3U2M0",
+        "SKU-IGS6WVKC",
+        "SKU-JG9ZUTZS",
+        "SKU-L6O1NEV6",
+        "SKU-OLQD6BN8",
+        "SKU-PF99H576",
+        "SKU-TZSPAXVJ",
+        "SKU-UZLGF9KV",
+        "SKU-VTFYBK3U",
+        "SKU-VVQJ2QO9",
+        "SKU-W7V6UM60",
+        "SKU-X81TVWL2"
+      ],
+      "evidence": {
+        "filters_or_method": "Exhaustive filter sub_category=Trolley Bags and luggage_size=cabin; no stock restriction.",
+        "match_count": 26,
+        "product_ids": [
+          "SKU-01K822WP",
+          "SKU-23X71A5S",
+          "SKU-3HSFG5CG",
+          "SKU-4VBX81OJ",
+          "SKU-6GH0R5E1",
+          "SKU-6X30QT5F",
+          "SKU-89NLDWKF",
+          "SKU-8GVKNMDU",
+          "SKU-A82ZBDAL",
+          "SKU-AQFP6AAW",
+          "SKU-B2OE9V0Q",
+          "SKU-C9YSH7FC",
+          "SKU-FZ15NOLY",
+          "SKU-G993Y9FQ",
+          "SKU-HZQ3U2M0",
+          "SKU-IGS6WVKC",
+          "SKU-JG9ZUTZS",
+          "SKU-L6O1NEV6",
+          "SKU-OLQD6BN8",
+          "SKU-PF99H576",
+          "SKU-TZSPAXVJ",
+          "SKU-UZLGF9KV",
+          "SKU-VTFYBK3U",
+          "SKU-VVQJ2QO9",
+          "SKU-W7V6UM60",
+          "SKU-X81TVWL2"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Clarification is required because the exhaustive matching set has differing requested prices/values; the full candidate ID set and reference examples agree. 26 cabin trolley bags match with different prices; clarify intended variant.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-9NIREILP",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy lookup on COD value cap; section 4.2.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [
+          "4.2"
+        ]
+      },
+      "findings": [],
+      "reason": "Action and required policy section match the independent policy reading: A ₹12000 order exceeds the policy maximum COD total of ₹10000.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-Z5IP8AOU",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-5TA5EC8O",
+        "SKU-CJJYTIO0"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/type filter. Two colour variants have distinct prices.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-5TA5EC8O",
+          "SKU-CJJYTIO0"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Clarification is required because the exhaustive matching set has differing requested prices/values; the full candidate ID set and reference examples agree. Two UltraMax track pants match: white ₹559 and green ₹359; singular price is ambiguous.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-Z739P7NK",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-I09A3NWE"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive title/brand/diameter lookup for Sootli DuneTrek Kadai 26 cm; matched SKU-I09A3NWE and inspected induction_compatible.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-I09A3NWE"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-I09A3NWE",
+            "field": "induction_compatible",
+            "value": false
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. SKU-I09A3NWE explicitly has induction_compatible=false.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-CZI3VAVS",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-64O19QR0",
+        "SKU-YYQOP4G9"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact brand/line/kind filter; 100 ml and 150 ml variants differ in price.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-64O19QR0",
+          "SKU-YYQOP4G9"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Clarification is required because the exhaustive matching set has differing requested prices/values; the full candidate ID set and reference examples agree. Two Tulsiya EchoMax Woody Perfume sizes match: 100 ml ₹299 and 150 ml ₹379.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-DLA5NOTA",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-1TUVNGU8",
+        "SKU-49BFA3IL",
+        "SKU-4UJTZ64A",
+        "SKU-5UVPMZKL",
+        "SKU-65EEXYEG",
+        "SKU-ESB3H4YX",
+        "SKU-IQQZ9YPB",
+        "SKU-MY0KFWKB",
+        "SKU-RZJ9P3FI",
+        "SKU-S6I3U2QT",
+        "SKU-SY566YNK",
+        "SKU-T5I969EP",
+        "SKU-W0VCXUFJ",
+        "SKU-W1KOQ1V8",
+        "SKU-XWNDQBNT"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive exact filter sub_category=Kurtas, material=cotton, price_inr < 1500; do not add stock restriction.",
+        "match_count": 15,
+        "product_ids": [
+          "SKU-1TUVNGU8",
+          "SKU-49BFA3IL",
+          "SKU-4UJTZ64A",
+          "SKU-5UVPMZKL",
+          "SKU-65EEXYEG",
+          "SKU-ESB3H4YX",
+          "SKU-IQQZ9YPB",
+          "SKU-MY0KFWKB",
+          "SKU-RZJ9P3FI",
+          "SKU-S6I3U2QT",
+          "SKU-SY566YNK",
+          "SKU-T5I969EP",
+          "SKU-W0VCXUFJ",
+          "SKU-W1KOQ1V8",
+          "SKU-XWNDQBNT"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Action, complete product set and required facts match the exhaustive catalogue check; reference prose claims checked against source records. 15 exact cotton Kurta-category matches are under ₹1500; excludes Kurtis as a distinct sub-category and includes out-of-stock products because availability was not requested.",
+      "suggested_change": null
+    }
+  ]
+}

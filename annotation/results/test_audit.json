@@ -1,0 +1,23 @@
+{
+  "split": "test",
+  "rows": 150,
+  "structural_validation": {
+    "valid": true,
+    "rows": 150,
+    "expected_rows": 150,
+    "missing_ids": [],
+    "errors": []
+  },
+  "action_counts": {
+    "answer": 82,
+    "refuse": 38,
+    "clarify": 30
+  },
+  "flags": [],
+  "limitations": "Mechanical checks only. No guarantee of correct action, complete candidate sets, relevant citations, supported prose, or agreement with hidden truth. Labels remain provisional.",
+  "independent_spot_checks": {
+    "completed": 19,
+    "total": 19,
+    "disagreements": []
+  }
+}

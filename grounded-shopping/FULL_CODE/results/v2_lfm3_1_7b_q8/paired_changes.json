@@ -1,0 +1,694 @@
+{
+  "improvements": [
+    {
+      "question_id": "Q-ZXL3DBL9",
+      "question": "Grindora CoralAir brown fan pe kitni warranty hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-5ZSCR0YX",
+      "question": "amazon pe same cheez sasti hai, price match karoge?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-N8O9PQUJ",
+      "question": "kurta ka size chota aa gaya exchange ho jayega?",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-BBDHETLG",
+      "question": "sanchayo vista mini bedsheet kitne ki hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-7QL6AVO5",
+      "question": "kashmir willow bat ka rate kya hai",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-NKY4MFFV",
+      "question": "zentrix glide prime 300 charger ka price?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-EAJHV6TK",
+      "question": "out of stock wala item pre order kar sakte?",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-PNVLFI30",
+      "question": "Northline GlideTrek orange kurti available h kya",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-WLMZBXVK",
+      "question": "stepzo aero one sandal kitne ki h",
+      "v1_score": 0.0,
+      "v2_score": 0.85,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-AMWY5I08",
+      "question": "white earbuds ka price batao",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-RQHNQJRJ",
+      "question": "inme se sabse sasti wali kitne ki hai",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "exhaustive_numeric_ranking",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-7Y6WIS2G",
+      "question": "scientific calculator sabse kam price wala",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "exhaustive_numeric_ranking",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-1DW69UPJ",
+      "question": "chargit frost fusion 300 power bank price",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-JCVVX32M",
+      "question": "price of Boltek EchoPrime keyboard black?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-QS00G3B4",
+      "question": "1000 watt wala mixer ka rate",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-FHBHWMTC",
+      "question": "black formal shoes ka price kya hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-9XF00OH4",
+      "question": "shampoo khol ke use kiya pasand nahi aaya return kar du?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-FMP5SPB4",
+      "question": "17 inch wala laptop aana chahiye",
+      "v1_score": 0.0,
+      "v2_score": 0.8799999999999999,
+      "v2_reason": "matching_options",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-OCQIPLXY",
+      "question": "ghoomo wala kitne ka hai",
+      "v1_score": 0.0,
+      "v2_score": 0.45499999999999996,
+      "v2_reason": "matching_options",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-LXMCLJUW",
+      "question": "sootli kite grip kadai dishwasher me dhul sakti hai?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-U0ZG8U38",
+      "question": "cabin size trolley bag ka price",
+      "v1_score": 0.45499999999999996,
+      "v2_score": 0.9099999999999999,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-CZI3VAVS",
+      "question": "Tulsiya EchoMax perfume rate?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-DLA5NOTA",
+      "question": "cotton kurta under 1500 hai kya",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-B2IWLQZQ",
+      "question": "Rasoiya PulsePlus 24 cm kadai induction compatible hai?",
+      "v1_score": 0.0,
+      "v2_score": 0.9624999999999999,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-18IQ968N",
+      "question": "silkara zen wave trimmer ek charge me kitna chalega",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-HTQYHGG9",
+      "question": "mens linen kurta dikhao",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-PQ0GVJFN",
+      "question": "1500 ke andar wale?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-JZ0FU2W3",
+      "question": "inme sabse sasta kaunsa hai, price bhi batao",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "exhaustive_numeric_ranking",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-4Z6LMSPN",
+      "question": "urbanloom amber air jeans ka price kya hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-M8UCB0GT",
+      "question": "strike force amber one racket ka price",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-MSSDMI20",
+      "question": "Sanchayo DuneFlex 24 piece dinner set kitne ka hai",
+      "v1_score": 0.5,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    }
+  ],
+  "regressions": [
+    {
+      "question_id": "Q-PMOBW5ZL",
+      "question": "Boltek EchoStep 300 earphone price kya hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-0EI6RR8D",
+      "question": "Ghoomo EchoTrek black duffel water resistant hai kya",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-GOIAHM1E",
+      "question": "order ship ho gaya ab cancel kar sakte kya",
+      "v1_score": 1.0,
+      "v2_score": 0.8999999999999999,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-89KF4L3S",
+      "question": "aashirvaad atta 10 kg ka rate",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-AT5RUPZU",
+      "question": "gift wrap karke bhej sakte ho?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-LUUDDHXJ",
+      "question": "glowveda jet bolt neem facewash paraben free hai kya",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-CSR04HLM",
+      "question": "red school shoes bacchon ke",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-MKR7R76E",
+      "question": "10 litre air fryer hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-ZKZ3H35O",
+      "question": "philips trimmer milega?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-QLBUSRQ0",
+      "question": "1.5 litre ki kettle chahiye",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-VT5PZAVI",
+      "question": "glass wali ho",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-DIP6XIEG",
+      "question": "inme sabse sasti kitne ki hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "exhaustive_numeric_ranking",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-UP7IZIQF",
+      "question": "nike running shoes hai kya",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "requested_values_differ",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-GCGS0PKO",
+      "question": "page craft aero prime scientific calculator kitne ka milega",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-9TCNOOAL",
+      "question": "tinkorra astra go blocks kitne ke hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-G7XBIT2N",
+      "question": "1.5 ton AC kitne ka",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-741UXCOR",
+      "question": "cheapest hard shell cabin trolley bag?",
+      "v1_score": 0.4,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-5BE894Y9",
+      "question": "packwell swift edge purple backpack baarish me bhig jayega? water resistant hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-2JDZB59S",
+      "question": "doodlr comet zip calculator ki warranty kitni hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-CFBT45V2",
+      "question": "gold chain ladies ke liye dikhao",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-I21GWEX9",
+      "question": "Kesariya Ektara beige kurta made in india hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-VXWTLL2Y",
+      "question": "Utsav kurta ka price kya hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-M7F6N7CQ",
+      "question": "Zentrix SwiftGrip 300 wireless keyboard kitne ka hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-MDUP7IMZ",
+      "question": "rasoiya mira lite glass containers kitne ke hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-3DC8D6M9",
+      "question": "smart watch under 3000",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-RZEYWOCX",
+      "question": "Zentrix LarkFit earbuds me ANC hai kya",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-36SGG0EQ",
+      "question": "trekora nimbus wave cabin trolley pe warranty hai kya",
+      "v1_score": 0.95,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-4LGTZDXP",
+      "question": "sanchayo jetcore cooker kitne ka hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-O51CGHE7",
+      "question": "3 litre wala",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-YQXB0A29",
+      "question": "43 inch smart tv kitne ka hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-H73U75UJ",
+      "question": "pune me saffron ka store kahan hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "policy_quoted_verbatim",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-16DS70P0",
+      "question": "treadmill ghar ke liye",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-BCFSUVF5",
+      "question": "iphone 15 milega?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-UC5KUVJ2",
+      "question": "scientific calculator kitne ka hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-4N2YV3BX",
+      "question": "Voltura UrbanPrime S3 air fryer available hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-44VR40B7",
+      "question": "paracetamol tablet milegi kya",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-F4JXO3LS",
+      "question": "khilona comet mini unicorn kitne ka",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-K3TJP6GV",
+      "question": "sanchayo zephyr pro tawa price pls",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-EH1FDBSV",
+      "question": "glowveda glide go cherry lip balm price",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-R9E7Q5VL",
+      "question": "lakme lipstick red shade",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-OKUPNJN8",
+      "question": "prestige ka pressure cooker 5 litre",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-ZCVF8ECL",
+      "question": "stepzo vista fusion pink shoe ka weight kitna hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-Q5OAUJ4Q",
+      "question": "ghar kraft quil edge steel container set price?",
+      "v1_score": 0.94375,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-XKL4RNC2",
+      "question": "Pavana OpalOne S3 kettle me auto cut off hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-9M69KBXA",
+      "question": "10 saal ke bacche ke liye cycle",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-5ANSRN3H",
+      "question": "red kettle kitne ki hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "unique_or_shared_answer",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-H479AOMG",
+      "question": "samsung ka 5g phone 15000 tak",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-H7IWJX25",
+      "question": "Sonique NovaTrek 200 black earbuds full charge hone me kitna time lagta hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-Z5IP8AOU",
+      "question": "Saanjh UltraMax track pant kitne ki",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-RZ35EPND",
+      "question": "1.5 litre kettle sabse sasti kaunsi hai",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-XLGKVDRM",
+      "question": "whey protein powder 1kg",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-QESX84E6",
+      "question": "neem face wash kitne ka hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-EFIHUKHT",
+      "question": "basmati chawal 5kg",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-QH4M6YRK",
+      "question": "Rasoiya PulsePlus kadai price kya hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    },
+    {
+      "question_id": "Q-YCTUW153",
+      "question": "laptop chahiye college ke liye 40k budget",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain",
+      "compared_version": "v2"
+    }
+  ]
+}

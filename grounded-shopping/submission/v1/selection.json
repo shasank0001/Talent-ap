@@ -1,0 +1,10 @@
+{
+  "selected_model": "gemma4-e2b-q4_0",
+  "criterion": "Higher official dev score in the frozen common pipeline",
+  "dev_score": 0.975,
+  "test_reference_is_official": false,
+  "alternatives": [
+    "R3_predictions_gemma.jsonl",
+    "R3_predictions_lfm.jsonl"
+  ]
+}

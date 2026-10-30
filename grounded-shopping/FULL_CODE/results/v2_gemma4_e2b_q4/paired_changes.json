@@ -1,0 +1,244 @@
+{
+  "improvements": [
+    {
+      "question_id": "Q-D4ASFWGU",
+      "question": "credit card pe EMI milega?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "policy_gap"
+    },
+    {
+      "question_id": "Q-BBDHETLG",
+      "question": "sanchayo vista mini bedsheet kitne ki hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ"
+    },
+    {
+      "question_id": "Q-B2K1ZV99",
+      "question": "20000 mah powerbank 1000 ke andar milega?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-DIP6XIEG",
+      "question": "inme sabse sasti kitne ki hai?",
+      "v1_score": 0.4,
+      "v2_score": 1.0,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-IJL3PG1X",
+      "question": "Kesariya Utsav kurta stock me hai?",
+      "v1_score": 0.4,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ"
+    },
+    {
+      "question_id": "Q-7QL6AVO5",
+      "question": "kashmir willow bat ka rate kya hai",
+      "v1_score": 0.0,
+      "v2_score": 0.9099999999999999,
+      "v2_reason": "requested_values_differ"
+    },
+    {
+      "question_id": "Q-741UXCOR",
+      "question": "cheapest hard shell cabin trolley bag?",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-72YC7U7H",
+      "question": "sabse sasta induction chulha konsa hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-MV08P3DL",
+      "question": "Zestro QuillLite 100 red mixer kitne watt ka hai",
+      "v1_score": 0.85,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    },
+    {
+      "question_id": "Q-VXWTLL2Y",
+      "question": "Utsav kurta ka price kya hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ"
+    },
+    {
+      "question_id": "Q-V8V73RAI",
+      "question": "sonic novatrek 200 black earbuds ka battery backup kitna hai",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    },
+    {
+      "question_id": "Q-SAU0ORRM",
+      "question": "english willow bat sabse sasta kitne ka hai",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-AFI6MTCA",
+      "question": "kalamkar tidal fit fountain pen 20 wala pack kitne ka",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    },
+    {
+      "question_id": "Q-7REIEJUB",
+      "question": "ok toh mobile stand dikha do",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-EH1FDBSV",
+      "question": "glowveda glide go cherry lip balm price",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "requested_values_differ"
+    },
+    {
+      "question_id": "Q-D6K9KQMY",
+      "question": "laptop wala backpack chahiye",
+      "v1_score": 0.0,
+      "v2_score": 0.97,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-FMP5SPB4",
+      "question": "17 inch wala laptop aana chahiye",
+      "v1_score": 0.0,
+      "v2_score": 0.4,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-LXMCLJUW",
+      "question": "sootli kite grip kadai dishwasher me dhul sakti hai?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    },
+    {
+      "question_id": "Q-U0ZG8U38",
+      "question": "cabin size trolley bag ka price",
+      "v1_score": 0.0,
+      "v2_score": 0.9099999999999999,
+      "v2_reason": "requested_values_differ"
+    },
+    {
+      "question_id": "Q-DLA5NOTA",
+      "question": "cotton kurta under 1500 hai kya",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-18IQ968N",
+      "question": "silkara zen wave trimmer ek charge me kitna chalega",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    },
+    {
+      "question_id": "Q-7GDNIEIF",
+      "question": "brickie coral grip animal puzzle ka price batao",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    },
+    {
+      "question_id": "Q-HTQYHGG9",
+      "question": "mens linen kurta dikhao",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-PQ0GVJFN",
+      "question": "1500 ke andar wale?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-JZ0FU2W3",
+      "question": "inme sabse sasta kaunsa hai, price bhi batao",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-X94T4LUM",
+      "question": "chargit nimbus fit navy earbuds me noise cancellation hai?",
+      "v1_score": 0.0,
+      "v2_score": 1.0,
+      "v2_reason": "unique_or_shared_answer"
+    }
+  ],
+  "regressions": [
+    {
+      "question_id": "Q-LWY12PK8",
+      "question": "SPF 50 sunscreen sabse sasta jo stock me ho",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-HG6BN7Q0",
+      "question": "bike helmet ISI wala",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "interpretation_uncertain"
+    },
+    {
+      "question_id": "Q-B8AO5EPW",
+      "question": "wireless mouse 500 se kam me",
+      "v1_score": 1.0,
+      "v2_score": 0.9099999999999999,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-1T8C5HBB",
+      "question": "blue colour me hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "no_matching_product"
+    },
+    {
+      "question_id": "Q-RQHNQJRJ",
+      "question": "inme se sabse sasti wali kitne ki hai",
+      "v1_score": 1.0,
+      "v2_score": 0.4,
+      "v2_reason": "exhaustive_numeric_ranking"
+    },
+    {
+      "question_id": "Q-3A1BK8Z0",
+      "question": "4 jar wala mixer grinder dikhao",
+      "v1_score": 1.0,
+      "v2_score": 0.94,
+      "v2_reason": "matching_options"
+    },
+    {
+      "question_id": "Q-QESX84E6",
+      "question": "neem face wash kitne ka hai",
+      "v1_score": 0.4,
+      "v2_score": 0.0,
+      "v2_reason": "no_matching_product"
+    },
+    {
+      "question_id": "Q-RQGDGOTG",
+      "question": "padvi astra one blue ya stepzo dune mini blue running shoe, kaunsa sasta hai?",
+      "v1_score": 1.0,
+      "v2_score": 0.0,
+      "v2_reason": "comparison_target_ambiguous"
+    }
+  ]
+}

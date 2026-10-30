@@ -1,0 +1,40 @@
+# Local secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Supplied datasets, model weights and runtime binaries stay local.
+data/
+models/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.db
+*.sqlite
+*.sqlite3
+grounded-shopping/FULL_CODE/results/cache/
+grounded-shopping/FULL_CODE/results/runtime/
+
+# Environments, dependencies and build/cache output
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+# Redundant generated archives and pre-freeze protocol experiments.
+# Final predictions, traces, metrics, reports and source snapshots are tracked.
+*.zip
+grounded-shopping-v3/results/smoke_*.json

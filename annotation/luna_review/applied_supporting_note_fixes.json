@@ -1,0 +1,35 @@
+{
+  "scope": "Two supporting-note corrections and one explicit reference policy citation; required policy targets and action/product/price facts unchanged",
+  "changes": [
+    {
+      "question_id": "Q-LWY12PK8",
+      "fields": {
+        "notes": {
+          "before": "Exhaustive filter Sunscreen with spf=50, stock_status=in_stock. Sorted by price: SKU-PEJNIOVV Rs249 is cheapest; the Rs189 SPF50 option is out of stock and was correctly excluded by the 'stock me ho' constraint.",
+          "after": "Exhaustive filter Sunscreen with spf=50 and stock_status != out_of_stock, retaining both in_stock and low_stock products. There are 26 eligible products. Sorted by price, SKU-PEJNIOVV at Rs249 is the unique cheapest. The Rs189 SPF50 option is out of stock and is excluded by the availability constraint."
+        }
+      }
+    },
+    {
+      "question_id": "Q-FTJKC20S",
+      "fields": {
+        "reference_answer": {
+          "before": "Haan, Saanjh Saawan green men’s cotton kurta [SKU-Z64FV2LM] stock mein hai, lekin stock low hai - sirf kuch units bachi hain (Rs2,379).",
+          "after": "Haan, Saanjh Saawan green men’s cotton kurta [SKU-Z64FV2LM] stock mein hai, lekin stock low hai — Policy 2.5 ke mutabik sirf kuch units bachi hain (Rs2,379)."
+        }
+      }
+    },
+    {
+      "question_id": "Q-741UXCOR",
+      "fields": {
+        "notes": {
+          "before": "Exhaustive filter Trolley Bags with shell=hard and luggage_size=cabin. Sorted by price: SKU-W7V6UM60 is cheapest at Rs1,759 (next hard-shell cabin is SKU-A82ZBDAL Rs2,079). All matches checked.",
+          "after": "Exhaustive filter Trolley Bags with shell=hard and luggage_size=cabin, sorted by price. SKU-W7V6UM60 is cheapest at Rs1,759; second-cheapest is SKU-01K822WP at Rs1,859. All matching products checked."
+        }
+      }
+    }
+  ],
+  "before_sha256": "e8009b27d82b1379b7bba2a02b5db311da291c4c00c553d7ffe029bdd7cfe6b2",
+  "after_sha256": "9e4355701181b840faab3505a1b9319f8144c27c6581d56002b4544f0f4a84c9",
+  "applied_at_utc": "2026-10-29T14:03:14.816829+00:00"
+}

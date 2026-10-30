@@ -1,0 +1,23 @@
+{
+  "model": "lfm3-1.7b-q8_0",
+  "base_url": "http://127.0.0.1:8092/v1",
+  "temperature": 0.0,
+  "seed": 42,
+  "max_tokens": 700,
+  "questions": "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev.csv",
+  "questions_sha256": "7cc88812bf54ff1786f9637fc51a69a88db71d079ec06c082adbd7b9a99ab5ea",
+  "source_sha256": {
+    "shopping/__init__.py": "79c19793c59dbf0072f703827f3dcf28e4d0d8c1efed293463041d64c64673d8",
+    "shopping/catalogue.py": "415d6ac81fa759e9410b3130dc89a04e7f7a3b7feb18bbf7eed2901a5113a3b2",
+    "shopping/config.py": "9b953c891d622ea55fc36b24a268dc2f636b36d21a8c3dc08a5919d57c920c2e",
+    "shopping/engine.py": "22e091f33a77e5b93502541d990841af8d576891ab87c90f4e43199b07c2b357",
+    "shopping/llm.py": "458ab28a742034a811908f33ffa48f65f89f7bc5249853dcc6eea74b4c29ec0c",
+    "shopping/normalization.py": "86e860e11792eb87ec653b2f2423e89e7d31c65d6d0390fd3600ec6635933355",
+    "shopping/prompts.py": "c9bcf8d22ddba18395b4e85fa94da55554dcbfe1fcd81e028e2b5aceffc989f6",
+    "shopping/schema.py": "67a44739690b03a5a5595c2352deb9e0bd6436db6db56c68e163c883495d6dbe",
+    "run.py": "f3af66c11868a4d485c69295c25e8a5bb250c3e0c9dbdb895bd944e34eba7be8"
+  },
+  "answer_keys_read_by_app": false,
+  "cache_enabled": false,
+  "n_predictions": 40
+}

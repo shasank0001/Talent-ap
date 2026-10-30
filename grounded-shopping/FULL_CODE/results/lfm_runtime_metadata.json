@@ -1,0 +1,61 @@
+{
+  "models": [
+    {
+      "name": "lfm3-1.7b-q8_0",
+      "model": "lfm3-1.7b-q8_0",
+      "modified_at": "",
+      "size": "",
+      "digest": "",
+      "type": "model",
+      "description": "",
+      "tags": [
+        ""
+      ],
+      "capabilities": [
+        "completion"
+      ],
+      "parameters": "",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "",
+        "families": [
+          ""
+        ],
+        "parameter_size": "",
+        "quantization_level": ""
+      }
+    }
+  ],
+  "object": "list",
+  "data": [
+    {
+      "id": "lfm3-1.7b-q8_0",
+      "aliases": [
+        "lfm3-1.7b-q8_0"
+      ],
+      "tags": [],
+      "object": "model",
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "created": 1793289453,
+      "owned_by": "llamacpp",
+      "meta": {
+        "vocab_type": 2,
+        "n_vocab": 128000,
+        "n_ctx": 8192,
+        "n_ctx_train": 262144,
+        "n_embd": 2048,
+        "n_params": 1728801600,
+        "size": 1837991168,
+        "ftype": "Q8_0"
+      }
+    }
+  ]
+}

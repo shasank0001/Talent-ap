@@ -1,0 +1,248 @@
+{
+  "method": "Independent resolution before reading proposed_answers.json. Source: R3 catalogue.jsonl exhaustive scans with exact title, attribute, stock and category filters; policy.md. R3 README conventions applied. No dev truth or external sources used.",
+  "resolutions": [
+    {
+      "question_id": "Q-PMOBW5ZL",
+      "action": "answer",
+      "ids": [
+        "SKU-FEFY7Q5S"
+      ],
+      "method": "Exact title substring Boltek EchoStep 300; 1 catalogue match.",
+      "facts": {
+        "price_inr": 449,
+        "stock_status": "in_stock"
+      }
+    },
+    {
+      "question_id": "Q-4AMB0TDK",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exhaustive title search for Airdopes; 0 matches; R3 states unsupported/out-of-catalogue requests should be refused."
+    },
+    {
+      "question_id": "Q-ZXL3DBL9",
+      "action": "answer",
+      "ids": [
+        "SKU-HQH61SP9"
+      ],
+      "method": "Exact title/product-line + colour brown; 1 match.",
+      "facts": {
+        "warranty_months": 24
+      }
+    },
+    {
+      "question_id": "Q-0EI6RR8D",
+      "action": "answer",
+      "ids": [
+        "SKU-4QXBSZ66"
+      ],
+      "method": "Exact Ghoomo EchoTrek black Duffel title match; 1 match.",
+      "facts": {
+        "water_resistant": false
+      }
+    },
+    {
+      "question_id": "Q-GOIAHM1E",
+      "action": "answer",
+      "ids": [],
+      "policy": [
+        "5.2"
+      ],
+      "method": "Policy question; user says already dispatched/shipped, so after-dispatch rule applies."
+    },
+    {
+      "question_id": "Q-89KF4L3S",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exhaustive catalogue title/brand search for Aashirvaad; 0 matches; groceries not sold per R3 README."
+    },
+    {
+      "question_id": "Q-D4ASFWGU",
+      "action": "refuse",
+      "ids": [],
+      "method": "Policy 4.1 lists accepted credit cards but the supplied policy has no credit-card EMI terms; unsupported policy gap."
+    },
+    {
+      "question_id": "Q-WYBI6N69",
+      "action": "answer",
+      "ids": [
+        "SKU-4UJTZ64A"
+      ],
+      "method": "Exact exhaustive filter sub_category=Kurtas, gender=men, material=cotton (26 matches, no stock exclusion); lowest selling price is ₹259, unique.",
+      "facts": {
+        "price_inr": 259
+      }
+    },
+    {
+      "question_id": "Q-TLYLNMJ9",
+      "action": "answer",
+      "ids": [
+        "SKU-9Z7FWEQD"
+      ],
+      "method": "Exact normalized title substring Urbanloom SwiftFit; 1 match.",
+      "facts": {
+        "price_inr": 839
+      }
+    },
+    {
+      "question_id": "Q-AT5RUPZU",
+      "action": "refuse",
+      "ids": [],
+      "method": "Policy scan: no gift-wrap service stated; policy gap."
+    },
+    {
+      "question_id": "Q-LUUDDHXJ",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exact Glowveda JetBolt Neem Face Wash match SKU-FIRT9MMF; the product exists, but its paraben_free attribute is absent, so answer is unanswerable and refusal is required. Product ID is evidence context, not an answerable candidate."
+    },
+    {
+      "question_id": "Q-CSR04HLM",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exhaustive category/subcategory filter for kids school shoes with colour=red: 0 matches. A browse/options request with no matching products is refused."
+    },
+    {
+      "question_id": "Q-MKR7R76E",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exhaustive title/category and capacity_l scan for air fryers at 10 L: 0 matches."
+    },
+    {
+      "question_id": "Q-ZKZ3H35O",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exhaustive title/brand search for Philips trimmer; no Philips products. R3 source says real brands outside catalogue should be refused."
+    },
+    {
+      "question_id": "Q-LWY12PK8",
+      "action": "answer",
+      "ids": [
+        "SKU-PEJNIOVV"
+      ],
+      "method": "Exact exhaustive SPF=50 and stock_status != out_of_stock filter: 26 matches; low_stock retained; minimum price ₹249, unique.",
+      "facts": {
+        "price_inr": 249,
+        "stock_status": "in_stock"
+      }
+    },
+    {
+      "question_id": "Q-5ZSCR0YX",
+      "action": "answer",
+      "ids": [],
+      "policy": [
+        "7.4"
+      ],
+      "method": "Direct policy coverage: 7.4 states the store does not match outside prices."
+    },
+    {
+      "question_id": "Q-B12NSYC9",
+      "action": "answer",
+      "ids": [
+        "SKU-8A3I9R9X"
+      ],
+      "method": "Exact Tanvika Jharokha white men's kurta title/variant match; 1 match. Care attribute is dry clean only.",
+      "facts": {
+        "care": "hand wash"
+      }
+    },
+    {
+      "question_id": "Q-26Z7YI2S",
+      "action": "answer",
+      "ids": [
+        "SKU-BAWA3HY7"
+      ],
+      "method": "Exact Kadambh LumaPro women’s slippers + navy match; 1 match.",
+      "facts": {
+        "stock_status": "out_of_stock"
+      }
+    },
+    {
+      "question_id": "Q-N8O9PQUJ",
+      "action": "answer",
+      "ids": [],
+      "policy": [
+        "1.6"
+      ],
+      "method": "Policy question; size exchange for apparel is permitted within return window subject to stock."
+    },
+    {
+      "question_id": "Q-JCUP1B6H",
+      "action": "answer",
+      "ids": [
+        "SKU-PG9JUM2V"
+      ],
+      "method": "Exact normalized title search Ghoomo ZephyrSoft Sling Bag; 1 match.",
+      "facts": {
+        "price_inr": 2299,
+        "stock_status": "in_stock"
+      }
+    },
+    {
+      "question_id": "Q-BBDHETLG",
+      "action": "clarify",
+      "ids": [
+        "SKU-GP9WMNDL",
+        "SKU-VEMBU21K"
+      ],
+      "method": "Exact Sanchayo VistaMini bedsheet filter returns double and single variants, with differing prices ₹2159 and ₹1439; singular price lookup requires clarification."
+    },
+    {
+      "question_id": "Q-B2K1ZV99",
+      "action": "answer",
+      "ids": [
+        "SKU-3QK5XXSB",
+        "SKU-71Z2UMJR",
+        "SKU-DVR7YMLT",
+        "SKU-KSS7K1CC",
+        "SKU-OGM3YMIS",
+        "SKU-POIXF173",
+        "SKU-R84GOXPQ"
+      ],
+      "method": "Exact exhaustive capacity_mah=20000 and price_inr<=1000: 7 matches; all have stock in_stock. Therefore yes."
+    },
+    {
+      "question_id": "Q-HG6BN7Q0",
+      "action": "refuse",
+      "ids": [],
+      "method": "Exhaustive title and attribute search for helmets / ISI certification; no catalogue match/ISI fact."
+    },
+    {
+      "question_id": "Q-QLBUSRQ0",
+      "action": "answer",
+      "ids": [
+        "SKU-14XKUGZT",
+        "SKU-20VPQCN4",
+        "SKU-3EAG62RK",
+        "SKU-4AAPFKBI",
+        "SKU-8AFUZQU0",
+        "SKU-ANYKU4B6",
+        "SKU-BI5U9C1U",
+        "SKU-HYTQE3FW",
+        "SKU-K9KUO77K",
+        "SKU-SAOR1WF3"
+      ],
+      "method": "Exact exhaustive Electric Kettles capacity_l=1.5 filter: 10 matches, no stock exclusion."
+    },
+    {
+      "question_id": "Q-VT5PZAVI",
+      "action": "answer",
+      "ids": [
+        "SKU-BI5U9C1U",
+        "SKU-SAOR1WF3"
+      ],
+      "method": "Carry forward 1.5 L kettle constraint from turn 1 and filter material=glass; exactly two matches."
+    },
+    {
+      "question_id": "Q-DIP6XIEG",
+      "action": "answer",
+      "ids": [
+        "SKU-SAOR1WF3"
+      ],
+      "method": "Carry forward 1.5 L + glass constraints; compare all 2 matching prices, ₹589 and ₹1329; cheapest unique SKU-SAOR1WF3 at ₹589.",
+      "facts": {
+        "price_inr": 589
+      }
+    }
+  ]
+}

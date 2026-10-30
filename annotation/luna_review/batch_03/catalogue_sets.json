@@ -1,0 +1,1849 @@
+{
+  "english_willow_bats": [
+    {
+      "product_id": "SKU-2HVE1UJA",
+      "title": "Strikeforce PixelFlex English Willow Cricket Bat Tennis Ball - Size 6",
+      "price_inr": 2989,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "6",
+        "weight_g": 1100
+      }
+    },
+    {
+      "product_id": "SKU-2VPGGM40",
+      "title": "Kridaa ZephyrCore English Willow Cricket Bat Tennis Ball - Size SH",
+      "price_inr": 5489,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "SH",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-3YTUYSK7",
+      "title": "Flexmora BlazePlus English Willow Cricket Bat Leather Ball - Size 6",
+      "price_inr": 4479,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "6",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-5HBATHBA",
+      "title": "Kridaa ZephyrCore English Willow Cricket Bat Tennis Ball - Size 5",
+      "price_inr": 5699,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "5",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-905AJA3L",
+      "title": "Shuttlr LumaSoft English Willow Cricket Bat Tennis Ball - Size 5",
+      "price_inr": 3119,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "5",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-9WG5Z2LR",
+      "title": "Kridaa FrostFusion English Willow Cricket Bat Leather Ball - Size 6",
+      "price_inr": 10399,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "6"
+      }
+    },
+    {
+      "product_id": "SKU-ABT3VRR8",
+      "title": "Flexmora GlideLite English Willow Cricket Bat Tennis Ball - Size 6",
+      "price_inr": 4809,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "6",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-B6QY7ARH",
+      "title": "Flexmora GlideLite English Willow Cricket Bat Tennis Ball - Size SH",
+      "price_inr": 4999,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "SH",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-DDDB6ALI",
+      "title": "Ironnest CoralGo English Willow Cricket Bat Leather Ball - Size SH",
+      "price_inr": 4349,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "SH"
+      }
+    },
+    {
+      "product_id": "SKU-E2ZLNCT0",
+      "title": "Flexmora BlazePlus English Willow Cricket Bat Leather Ball - Size 5",
+      "price_inr": 5019,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "5",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-FTY06HW4",
+      "title": "Flexmora BlazePlus English Willow Cricket Bat Leather Ball - Size SH",
+      "price_inr": 7099,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "SH",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-FWPDNVAS",
+      "title": "Kridaa BreezeGrip English Willow Cricket Bat Tennis Ball - Size 5",
+      "price_inr": 5259,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "5"
+      }
+    },
+    {
+      "product_id": "SKU-LL9LYMPZ",
+      "title": "Kridaa FrostFusion English Willow Cricket Bat Leather Ball - Size SH",
+      "price_inr": 13399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "SH"
+      }
+    },
+    {
+      "product_id": "SKU-M08Q7M7S",
+      "title": "Ironnest TidalAir English Willow Cricket Bat Tennis Ball - Size 6",
+      "price_inr": 3999,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "6",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-NEGIM0UT",
+      "title": "Flexmora CoralMax English Willow Cricket Bat Tennis Ball - Size SH",
+      "price_inr": 3249,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "SH"
+      }
+    },
+    {
+      "product_id": "SKU-TF6RPU0Q",
+      "title": "Flexmora PulsePro English Willow Cricket Bat Leather Ball - Size 6",
+      "price_inr": 4499,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "6",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-WYQ3EV7D",
+      "title": "Ironnest TidalAir English Willow Cricket Bat Tennis Ball - Size SH",
+      "price_inr": 4239,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "SH",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-X13PLK2V",
+      "title": "Strikeforce TidalSoft English Willow Cricket Bat Leather Ball - Size SH",
+      "price_inr": 4029,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "SH",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-X5VNX21Z",
+      "title": "Strikeforce IonGrip English Willow Cricket Bat Leather Ball - Size SH",
+      "price_inr": 5299,
+      "stock_status": "low_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "SH",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-Y1VIR00S",
+      "title": "Flexmora PulsePro English Willow Cricket Bat Leather Ball - Size SH",
+      "price_inr": 4499,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "SH",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-Y7QQTVNU",
+      "title": "Ironnest QuillOne English Willow Cricket Bat Tennis Ball - Size 5",
+      "price_inr": 8329,
+      "stock_status": "low_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "5",
+        "weight_g": 1150
+      }
+    },
+    {
+      "product_id": "SKU-YJT1MA7E",
+      "title": "Ironnest TidalAir English Willow Cricket Bat Tennis Ball - Size 5",
+      "price_inr": 3839,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "5",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-Z5ZSLRCF",
+      "title": "Strikeforce IonGrip English Willow Cricket Bat Leather Ball - Size 5",
+      "price_inr": 4319,
+      "stock_status": "in_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "leather ball",
+        "bat_size": "5",
+        "weight_g": 1200
+      }
+    },
+    {
+      "product_id": "SKU-ZJASPDXJ",
+      "title": "Flexmora GlideLite English Willow Cricket Bat Tennis Ball - Size 5",
+      "price_inr": 4609,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "willow": "English",
+        "ball_type": "tennis ball",
+        "bat_size": "5",
+        "weight_g": 1150
+      }
+    }
+  ],
+  "women_running_shoes": [
+    {
+      "product_id": "SKU-1D6EZCN0",
+      "title": "Stepzo MiraPro Women's Running Shoes - Grey",
+      "price_inr": 2299,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "weight_g": 300,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "grey"
+      }
+    },
+    {
+      "product_id": "SKU-1LZ0653A",
+      "title": "Runvex TerraFlex Women's Running Shoes - Purple",
+      "price_inr": 1519,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "purple"
+      }
+    },
+    {
+      "product_id": "SKU-1R3LSH7K",
+      "title": "Padvi LumaFusion Women's Running Shoes - Navy",
+      "price_inr": 1399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "navy"
+      }
+    },
+    {
+      "product_id": "SKU-20JA277I",
+      "title": "Trailnest UrbanDash Women's Running Shoes - Purple",
+      "price_inr": 3299,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "purple"
+      }
+    },
+    {
+      "product_id": "SKU-21MJJ4PS",
+      "title": "Kadambh SwiftPlus Women's Running Shoes - Red",
+      "price_inr": 1919,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-24D4MDBF",
+      "title": "Runvex TerraFlex Women's Running Shoes - White",
+      "price_inr": 1679,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "white"
+      }
+    },
+    {
+      "product_id": "SKU-2NTIZJGC",
+      "title": "Stepzo AstraZip Women's Running Shoes - Blue",
+      "price_inr": 2799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "blue"
+      }
+    },
+    {
+      "product_id": "SKU-30Q5SBHM",
+      "title": "Stepzo AstraZip Women's Running Shoes - Orange",
+      "price_inr": 2499,
+      "stock_status": "low_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "orange"
+      }
+    },
+    {
+      "product_id": "SKU-393TFHLY",
+      "title": "Stepzo MiraPro Women's Running Shoes - Green",
+      "price_inr": 2069,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "weight_g": 300,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "green"
+      }
+    },
+    {
+      "product_id": "SKU-3QBO12PK",
+      "title": "Trailnest UrbanDash Women's Running Shoes - Green",
+      "price_inr": 3299,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "green"
+      }
+    },
+    {
+      "product_id": "SKU-40WUZP58",
+      "title": "Trailnest SageOne Women's Running Shoes - Orange",
+      "price_inr": 1599,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "orange"
+      }
+    },
+    {
+      "product_id": "SKU-61ZY0ASM",
+      "title": "Stepzo VistaFusion Women's Running Shoes - Beige",
+      "price_inr": 1499,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "beige"
+      }
+    },
+    {
+      "product_id": "SKU-65D0Y0V5",
+      "title": "Trailnest VistaCore Women's Running Shoes - Navy",
+      "price_inr": 1399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "navy"
+      }
+    },
+    {
+      "product_id": "SKU-6ER49D7M",
+      "title": "Padvi LumaFusion Women's Running Shoes - White",
+      "price_inr": 1119,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "white"
+      }
+    },
+    {
+      "product_id": "SKU-6FOIO78R",
+      "title": "Stepzo CloudAir Women's Running Shoes - White",
+      "price_inr": 1119,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "white"
+      }
+    },
+    {
+      "product_id": "SKU-8DZPWRYA",
+      "title": "Stepzo VistaGrip Women's Running Shoes - Pink",
+      "price_inr": 2879,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "pink"
+      }
+    },
+    {
+      "product_id": "SKU-92C8FPWZ",
+      "title": "Padvi VegaRun Women's Running Shoes - Grey",
+      "price_inr": 2699,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "grey"
+      }
+    },
+    {
+      "product_id": "SKU-9RGCR30B",
+      "title": "Kadambh UltraLoop Women's Running Shoes - Olive",
+      "price_inr": 999,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "olive"
+      }
+    },
+    {
+      "product_id": "SKU-A3DFJHOA",
+      "title": "Trailnest UrbanDash Women's Running Shoes - Tan",
+      "price_inr": 3299,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "tan"
+      }
+    },
+    {
+      "product_id": "SKU-ADV9HAT4",
+      "title": "Trailnest DriftAir Women's Running Shoes - Pink",
+      "price_inr": 1799,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "pink"
+      }
+    },
+    {
+      "product_id": "SKU-AU8XRF50",
+      "title": "Stepzo AstraZip Women's Running Shoes - Red",
+      "price_inr": 2499,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-CLLFKON3",
+      "title": "Trailnest VistaCore Women's Running Shoes - Beige",
+      "price_inr": 1599,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "beige"
+      }
+    },
+    {
+      "product_id": "SKU-D1TEFTVF",
+      "title": "Runvex CoralDash Women's Running Shoes - Orange",
+      "price_inr": 2149,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 280,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "orange"
+      }
+    },
+    {
+      "product_id": "SKU-DIBG4SR7",
+      "title": "Trailnest DriftAir Women's Running Shoes - Brown",
+      "price_inr": 1229,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "brown"
+      }
+    },
+    {
+      "product_id": "SKU-DSJWTVG7",
+      "title": "Trailnest PulseTrek Women's Running Shoes - White",
+      "price_inr": 1119,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "white"
+      }
+    },
+    {
+      "product_id": "SKU-E36J6SZR",
+      "title": "Stepzo MiraPro Women's Running Shoes - Brown",
+      "price_inr": 2069,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "weight_g": 300,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "brown"
+      }
+    },
+    {
+      "product_id": "SKU-EPGAX7LX",
+      "title": "Trailnest SageOne Women's Running Shoes - Pink",
+      "price_inr": 1439,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "pink"
+      }
+    },
+    {
+      "product_id": "SKU-EV939P74",
+      "title": "Trailnest SageOne Women's Running Shoes - Tan",
+      "price_inr": 1439,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "tan"
+      }
+    },
+    {
+      "product_id": "SKU-F7X9EDLA",
+      "title": "Trailnest VistaCore Women's Running Shoes - Tan",
+      "price_inr": 1259,
+      "stock_status": "low_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "tan"
+      }
+    },
+    {
+      "product_id": "SKU-FEDGMREM",
+      "title": "Kadambh SwiftLoop Women's Running Shoes - Tan",
+      "price_inr": 3199,
+      "stock_status": "low_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "tan"
+      }
+    },
+    {
+      "product_id": "SKU-G0ASP2KW",
+      "title": "Padvi LumaFusion Women's Running Shoes - Orange",
+      "price_inr": 559,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "orange"
+      }
+    },
+    {
+      "product_id": "SKU-GTM2ZRZ3",
+      "title": "Kadambh SwiftPlus Women's Running Shoes - Teal",
+      "price_inr": 3599,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "teal"
+      }
+    },
+    {
+      "product_id": "SKU-H3CZUCYD",
+      "title": "Trailnest SageOne Women's Running Shoes - Olive",
+      "price_inr": 1439,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "olive"
+      }
+    },
+    {
+      "product_id": "SKU-HBHVY03Q",
+      "title": "Padvi AstraAir Women's Running Shoes - Red",
+      "price_inr": 3069,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-HUZXUB26",
+      "title": "Kadambh RippleFit Women's Running Shoes - Purple",
+      "price_inr": 4799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "purple"
+      }
+    },
+    {
+      "product_id": "SKU-IBA29WT0",
+      "title": "Runvex ZephyrFusion Women's Running Shoes - Red",
+      "price_inr": 1899,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-IJ9E7DJ2",
+      "title": "Stepzo CloudAir Women's Running Shoes - Beige",
+      "price_inr": 1599,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "beige"
+      }
+    },
+    {
+      "product_id": "SKU-J4LZLCE8",
+      "title": "Padvi LumaFusion Women's Running Shoes - Red",
+      "price_inr": 839,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-K1YAR3Y0",
+      "title": "Stepzo VistaFusion Women's Running Shoes - Pink",
+      "price_inr": 1499,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "pink"
+      }
+    },
+    {
+      "product_id": "SKU-L92UWKXW",
+      "title": "Trailnest UrbanDash Women's Running Shoes - Brown",
+      "price_inr": 3299,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "brown"
+      }
+    },
+    {
+      "product_id": "SKU-L9P7OPGH",
+      "title": "Kadambh TerraStep Women's Running Shoes - Red",
+      "price_inr": 2399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": true,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-M8GKKRKU",
+      "title": "Kadambh SwiftPlus Women's Running Shoes - Beige",
+      "price_inr": 4799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "beige"
+      }
+    },
+    {
+      "product_id": "SKU-O80J37RG",
+      "title": "Stepzo MiraPro Women's Running Shoes - Teal",
+      "price_inr": 2069,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "weight_g": 300,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "teal"
+      }
+    },
+    {
+      "product_id": "SKU-PENIHWAI",
+      "title": "Kadambh SwiftLoop Women's Running Shoes - Red",
+      "price_inr": 3199,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "red"
+      }
+    },
+    {
+      "product_id": "SKU-Q1JOLGWN",
+      "title": "Kadambh AeroGo Women's Running Shoes - Brown",
+      "price_inr": 839,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": true,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "brown"
+      }
+    },
+    {
+      "product_id": "SKU-Q79RSRY4",
+      "title": "Kadambh AeroGo Women's Running Shoes - Orange",
+      "price_inr": 839,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": true,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "orange"
+      }
+    },
+    {
+      "product_id": "SKU-QGYZW4P2",
+      "title": "Padvi VegaRun Women's Running Shoes - Beige",
+      "price_inr": 2699,
+      "stock_status": "low_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "beige"
+      }
+    },
+    {
+      "product_id": "SKU-QX637SLY",
+      "title": "Stepzo VistaFusion Women's Running Shoes - Green",
+      "price_inr": 1499,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "green"
+      }
+    },
+    {
+      "product_id": "SKU-RHOTOG9Y",
+      "title": "Kadambh SwiftLoop Women's Running Shoes - Grey",
+      "price_inr": 3199,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "grey"
+      }
+    },
+    {
+      "product_id": "SKU-RUH7N528",
+      "title": "Runvex ZephyrFusion Women's Running Shoes - Tan",
+      "price_inr": 1899,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "tan"
+      }
+    },
+    {
+      "product_id": "SKU-SCZ7WNX4",
+      "title": "Runvex ZephyrFusion Women's Running Shoes - Grey",
+      "price_inr": 1899,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "grey"
+      }
+    },
+    {
+      "product_id": "SKU-SMRWUNMD",
+      "title": "Trailnest PulseTrek Women's Running Shoes - Black",
+      "price_inr": 1439,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "weight_g": 260,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "black"
+      }
+    },
+    {
+      "product_id": "SKU-T18SB9UK",
+      "title": "Kadambh RippleFit Women's Running Shoes - Green",
+      "price_inr": 4799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "green"
+      }
+    },
+    {
+      "product_id": "SKU-T9RPYNQV",
+      "title": "Kadambh SwiftPlus Women's Running Shoes - Blue",
+      "price_inr": 4799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "blue"
+      }
+    },
+    {
+      "product_id": "SKU-V2J2J4RH",
+      "title": "Kadambh AeroTrek Women's Running Shoes - White",
+      "price_inr": 969,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": true,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "white"
+      }
+    },
+    {
+      "product_id": "SKU-VQQ9JW26",
+      "title": "Trailnest DriftAir Women's Running Shoes - Olive",
+      "price_inr": 1709,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "olive"
+      }
+    },
+    {
+      "product_id": "SKU-VTH1AKFI",
+      "title": "Padvi NovaFlex Women's Running Shoes - Teal",
+      "price_inr": 2759,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "teal"
+      }
+    },
+    {
+      "product_id": "SKU-XYAYJPUI",
+      "title": "Kadambh TerraStep Women's Running Shoes - Black",
+      "price_inr": 2399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "water_resistant": true,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "black"
+      }
+    },
+    {
+      "product_id": "SKU-Y13P8M1L",
+      "title": "Trailnest DriftAir Women's Running Shoes - Grey",
+      "price_inr": 1889,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA and rubber",
+        "closure": "lace-up",
+        "weight_g": 240,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "grey"
+      }
+    },
+    {
+      "product_id": "SKU-YSY3YH6L",
+      "title": "Trailnest VistaCore Women's Running Shoes - Blue",
+      "price_inr": 1399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "blue"
+      }
+    }
+  ],
+  "blue_women_running_shoes": [
+    {
+      "product_id": "SKU-2NTIZJGC",
+      "title": "Stepzo AstraZip Women's Running Shoes - Blue",
+      "price_inr": 2799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "synthetic",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "blue"
+      }
+    },
+    {
+      "product_id": "SKU-T9RPYNQV",
+      "title": "Kadambh SwiftPlus Women's Running Shoes - Blue",
+      "price_inr": 4799,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "mesh",
+        "sole_material": "rubber",
+        "closure": "lace-up",
+        "water_resistant": false,
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7"
+        ],
+        "colour": "blue"
+      }
+    },
+    {
+      "product_id": "SKU-YSY3YH6L",
+      "title": "Trailnest VistaCore Women's Running Shoes - Blue",
+      "price_inr": 1399,
+      "stock_status": "in_stock",
+      "attributes": {
+        "gender": "women",
+        "upper_material": "knit",
+        "sole_material": "EVA",
+        "closure": "lace-up",
+        "sizes": [
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "UK 6",
+          "UK 7",
+          "UK 8"
+        ],
+        "colour": "blue"
+      }
+    }
+  ],
+  "scientific_calculators": [
+    {
+      "product_id": "SKU-40Z97792",
+      "title": "Inkwell SagePro Scientific Calculator",
+      "price_inr": 419,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-63VNLCMF",
+      "title": "Kalamkaar AstraOne Scientific Calculator",
+      "price_inr": 209,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "solar and battery"
+      }
+    },
+    {
+      "product_id": "SKU-6CI2EP2P",
+      "title": "Doodlr CometZip Scientific Calculator",
+      "price_inr": 849,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-6TRYYEW3",
+      "title": "Inkwell SwiftStep Scientific Calculator",
+      "price_inr": 439,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery"
+      }
+    },
+    {
+      "product_id": "SKU-9MJG43J7",
+      "title": "Kalamkaar AmberDash Scientific Calculator",
+      "price_inr": 909,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-9Z52MPAY",
+      "title": "Kalamkaar PixelZip Scientific Calculator",
+      "price_inr": 1199,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-ACVM9J2X",
+      "title": "Inkwell LumaMini Scientific Calculator",
+      "price_inr": 279,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-BY76NJI4",
+      "title": "Pagecraft AeroPrime Scientific Calculator",
+      "price_inr": 629,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-CQ7EC1PU",
+      "title": "Kalamkaar AstraZip Scientific Calculator",
+      "price_inr": 419,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-GFZ4BTVL",
+      "title": "Pagecraft JetZip Scientific Calculator",
+      "price_inr": 1349,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-HZRIHPVX",
+      "title": "Inkwell ZephyrStep Scientific Calculator",
+      "price_inr": 1199,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-JGU2ZO86",
+      "title": "Kalamkaar ZenEdge Scientific Calculator",
+      "price_inr": 649,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery"
+      }
+    },
+    {
+      "product_id": "SKU-KJ5B6XN3",
+      "title": "Likhavat OrbitMax Scientific Calculator",
+      "price_inr": 499,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-KUM62ID8",
+      "title": "Inkwell ZephyrAir Scientific Calculator",
+      "price_inr": 709,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "solar and battery"
+      }
+    },
+    {
+      "product_id": "SKU-LLO38N1D",
+      "title": "Pagecraft CloudPlus Scientific Calculator",
+      "price_inr": 489,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "battery"
+      }
+    },
+    {
+      "product_id": "SKU-OB16AF6E",
+      "title": "Inkwell SageTrek Scientific Calculator",
+      "price_inr": 749,
+      "stock_status": "out_of_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 12,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    },
+    {
+      "product_id": "SKU-RRD6TDFH",
+      "title": "Doodlr HaloSoft Scientific Calculator",
+      "price_inr": 1199,
+      "stock_status": "in_stock",
+      "attributes": {
+        "calculator_type": "scientific",
+        "digits": 10,
+        "power": "solar and battery",
+        "warranty_months": 12
+      }
+    }
+  ]
+}

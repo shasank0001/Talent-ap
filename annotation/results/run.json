@@ -1,0 +1,38 @@
+{
+  "purpose": "Internal provisional answer generation, not an official answer key or submission",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "session_id": "ses_e786b773fffeAhybxIHuv9Yj4j",
+  "dev_task_id": "979eb4bb-5c86-41d8-beee-a2b00e232f51",
+  "dev_protocol": "Blind generation: worker instructed not to read official truth",
+  "status": "completed",
+  "test_task_id": "e54cb9e0-873f-4ae8-a4d9-b75e3de264da",
+  "blind_dev_action_matches": 36,
+  "blind_dev_exact_structured_matches": 32,
+  "blind_dev_total": 40,
+  "completed_at_utc": "2026-10-29T12:46:34.963631+00:00",
+  "outputs": {
+    "dev": "annotation/results/dev_provisional_truth.jsonl",
+    "test": "annotation/results/test_provisional_truth.jsonl"
+  },
+  "test_counts": {
+    "answer": 82,
+    "clarify": 30,
+    "refuse": 38
+  },
+  "tool_tests_passed": 10,
+  "independent_test_spot_checks": {
+    "checked": 19,
+    "disagreements": 0
+  },
+  "mechanical_audit_flags": {
+    "dev": 0,
+    "test": 0
+  },
+  "limitations": "Provisional labels; no official hidden test answers. Spot checks and mechanical validation do not prove correctness of all labels or prose.",
+  "data_sha256": {
+    "catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+    "policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6",
+    "questions_dev.csv": "7cc88812bf54ff1786f9637fc51a69a88db71d079ec06c082adbd7b9a99ab5ea",
+    "questions_test.csv": "07741690f52595e55d8f2d43d3c526367180f5de67ab64675805874ea5216078"
+  }
+}

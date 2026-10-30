@@ -1,0 +1,93 @@
+{
+  "primary_score": 0.638067,
+  "primary_score_range": "best 1.0; 0 = nothing useful; negative = hallucinated prices",
+  "n_truth_questions": 150,
+  "n_missing_predictions": 0,
+  "missing_examples": [],
+  "components": {
+    "action_accuracy": 0.7,
+    "grounded_rate_when_action_correct": 0.8762,
+    "grounded_rate_all_answered": 0.7133,
+    "mean_helpfulness_when_action_correct": 0.8289,
+    "hallucinated_prices_total": 0,
+    "questions_with_hallucinated_price": 0,
+    "price_penalty_total": 0.0,
+    "refusal": {
+      "precision": 0.6571,
+      "recall": 0.6053,
+      "f1": 0.6301,
+      "support": 38
+    },
+    "clarify": {
+      "precision": 0.5357,
+      "recall": 1.0,
+      "f1": 0.6977,
+      "support": 30
+    },
+    "answer": {
+      "precision": 0.8814,
+      "recall": 0.6341,
+      "f1": 0.7376,
+      "support": 82
+    }
+  },
+  "confusion_expected_vs_predicted": {
+    "answer": {
+      "answer": 52,
+      "clarify": 18,
+      "refuse": 12,
+      "missing": 0
+    },
+    "clarify": {
+      "answer": 0,
+      "clarify": 30,
+      "refuse": 0,
+      "missing": 0
+    },
+    "refuse": {
+      "answer": 7,
+      "clarify": 8,
+      "refuse": 23,
+      "missing": 0
+    }
+  },
+  "score_by_question_type": {
+    "answer_attribute": 0.6133,
+    "answer_compare": 0.9,
+    "answer_filter": 0.6093,
+    "answer_lookup": 0.2632,
+    "answer_policy": 0.6308,
+    "answer_stock": 0.8333,
+    "answer_superlative": 0.5538,
+    "clarify_ambiguous": 0.926,
+    "refuse_out_of_catalogue": 0.6087,
+    "refuse_policy_gap": 1.0,
+    "refuse_unanswerable": 0.5
+  },
+  "latency_ms": {
+    "mean": 1.66,
+    "p50": 1.89,
+    "p95": 2.45,
+    "max": 2.85
+  },
+  "tokens": {
+    "mean_in": 0.0,
+    "mean_out": 0.0,
+    "total_in": 0,
+    "total_out": 0
+  },
+  "constants": {
+    "W_ACTION": 0.4,
+    "W_GROUNDED": 0.3,
+    "W_HELPFUL": 0.3,
+    "CLARIFY_AS_ANSWER_CREDIT": 0.5,
+    "HALLUCINATED_PRICE_PENALTY": 3.0,
+    "PRECISION_FLOOR": 0.5,
+    "MIN_CLARIFY_CANDIDATES": 2,
+    "PARENT_SECTION_CREDIT": 0.5,
+    "FREE_EXTRA_POLICY_CITATIONS": 1,
+    "MAX_CITED_PRODUCTS": 10,
+    "PRICE_TOLERANCE": 0.5,
+    "RATING_TOLERANCE": 0.05
+  }
+}

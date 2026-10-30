@@ -1,0 +1,48 @@
+[
+  {
+    "question_id": "Q-7H7GW2B2",
+    "expected_action": "answer",
+    "question_type": "answer_filter",
+    "acceptable_product_ids": [
+      "SKU-5W0FD1HO",
+      "SKU-6PW6M3FE",
+      "SKU-CJ3N0DJO",
+      "SKU-GZ3JAM3V",
+      "SKU-KCXA35VJ",
+      "SKU-8IOXQHLD",
+      "SKU-8DJAW578",
+      "SKU-IM2C5BRN",
+      "SKU-627ONMPW",
+      "SKU-M02FE2U3",
+      "SKU-P55ZL55V",
+      "SKU-RR7PVSXM",
+      "SKU-VADIOUN2",
+      "SKU-SOB56SVH",
+      "SKU-BIU6P11H",
+      "SKU-7UK5K46U",
+      "SKU-9F2CFADR",
+      "SKU-NTUU2GL8",
+      "SKU-Q6OHKYKH",
+      "SKU-DZWS94XH",
+      "SKU-MLDZ6BNQ"
+    ],
+    "required_facts": [],
+    "clarify_candidate_ids": [],
+    "policy_sections": [],
+    "reference_answer": "Some matching options: Ironnest CloudLoop Natural Rubber Yoga Mat 6 mm - Orange [SKU-5W0FD1HO] — ₹199 (in stock); Shuttlr OrbitSoft PVC Yoga Mat 6 mm - Orange [SKU-6PW6M3FE] — ₹199 (in stock); Shuttlr OrbitSoft PVC Yoga Mat 6 mm - Teal [SKU-CJ3N0DJO] — ₹199 (in stock).",
+    "notes": "Exhaustive filter sub_category=Yoga Mats, thickness_mm=6 returns exactly 21 products (all product IDs captured in acceptable_product_ids). No stock or material constraint was stated in turn 1, so all 6 mm mats are listed, with out-of-stock ones flagged in the answer. This is a browsing request, so required_facts is empty.",
+    "conversation_id": "C-G06XMVBJ",
+    "question_text": "6 mm yoga mat chahiye",
+    "turn": 1,
+    "provenance": {
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "status": "provisional_unreviewed",
+      "official": false
+    },
+    "reference_review": {
+      "reviewer": "Codex orchestrator",
+      "scope": "reference wording/citation review only",
+      "reason": "Replaced uncited price list with three explicitly cited catalogue examples; full acceptable set retained."
+    }
+  }
+]

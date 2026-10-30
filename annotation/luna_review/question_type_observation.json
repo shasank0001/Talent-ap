@@ -1,0 +1,31 @@
+{
+  "issue": "Nonstandard question_type values relative to supplied README taxonomy",
+  "severity": "metadata_only",
+  "scoring_note": "question_type is not a predicted field and does not alter primary score calculations; custom truth uses it for per-type reporting",
+  "rows": [
+    {
+      "question_id": "Q-26Z7YI2S",
+      "question_type": "answer_stock"
+    },
+    {
+      "question_id": "Q-FTJKC20S",
+      "question_type": "answer_stock"
+    },
+    {
+      "question_id": "Q-PNVLFI30",
+      "question_type": "answer_stock"
+    },
+    {
+      "question_id": "Q-TE0UGUZQ",
+      "question_type": "answer_stock"
+    },
+    {
+      "question_id": "Q-UN714T0Z",
+      "question_type": "answer_stock"
+    },
+    {
+      "question_id": "Q-NL6OPBMT",
+      "question_type": "answer_stock"
+    }
+  ]
+}

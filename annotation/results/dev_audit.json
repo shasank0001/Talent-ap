@@ -1,0 +1,18 @@
+{
+  "split": "dev",
+  "rows": 40,
+  "structural_validation": {
+    "valid": true,
+    "rows": 40,
+    "expected_rows": 40,
+    "missing_ids": [],
+    "errors": []
+  },
+  "action_counts": {
+    "clarify": 8,
+    "answer": 22,
+    "refuse": 10
+  },
+  "flags": [],
+  "limitations": "Mechanical checks only. No guarantee of correct action, complete candidate sets, relevant citations, supported prose, or agreement with hidden truth. Labels remain provisional."
+}

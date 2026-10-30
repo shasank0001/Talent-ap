@@ -1,0 +1,965 @@
+{
+  "batch": 1,
+  "reviewer_model": "gpt-6-luna",
+  "question_count": 26,
+  "counts": {
+    "correct": 25,
+    "doubt": 0,
+    "incorrect": 1
+  },
+  "reviews": [
+    {
+      "question_id": "Q-PMOBW5ZL",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-FEFY7Q5S"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact title substring Boltek EchoStep 300; 1 catalogue match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-FEFY7Q5S"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-FEFY7Q5S",
+            "field": "price_inr",
+            "value": 449
+          },
+          {
+            "product_id": "SKU-FEFY7Q5S",
+            "field": "stock_status",
+            "value": "in_stock"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-4AMB0TDK",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title search for Airdopes; 0 matches; R3 states unsupported/out-of-catalogue requests should be refused.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-ZXL3DBL9",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-HQH61SP9"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact title/product-line + colour brown; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-HQH61SP9"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-HQH61SP9",
+            "field": "warranty_months",
+            "value": 24
+          },
+          {
+            "product_id": "SKU-HQH61SP9",
+            "field": "warranty_months",
+            "value": 24
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-0EI6RR8D",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-4QXBSZ66"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact Ghoomo EchoTrek black Duffel title match; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-4QXBSZ66"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-4QXBSZ66",
+            "field": "water_resistant",
+            "value": false
+          },
+          {
+            "product_id": "SKU-4QXBSZ66",
+            "field": "water_resistant",
+            "value": false
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-GOIAHM1E",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy question; user says already dispatched/shipped, so after-dispatch rule applies.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [
+          "5.2"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-89KF4L3S",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive catalogue title/brand search for Aashirvaad; 0 matches; groceries not sold per R3 README.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-D4ASFWGU",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy 4.1 lists accepted credit cards but the supplied policy has no credit-card EMI terms; unsupported policy gap.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-WYBI6N69",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-4UJTZ64A"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive filter sub_category=Kurtas, gender=men, material=cotton (26 matches, no stock exclusion); lowest selling price is ₹259, unique.",
+        "match_count": 26,
+        "product_ids": [
+          "SKU-4UJTZ64A"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-4UJTZ64A",
+            "field": "price_inr",
+            "value": 259
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-TLYLNMJ9",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-9Z7FWEQD"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact normalized title substring Urbanloom SwiftFit; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-9Z7FWEQD"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-9Z7FWEQD",
+            "field": "price_inr",
+            "value": 839
+          },
+          {
+            "product_id": "SKU-9Z7FWEQD",
+            "field": "stock_status",
+            "value": "low_stock"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-AT5RUPZU",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy scan: no gift-wrap service stated; policy gap.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-LUUDDHXJ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact Glowveda JetBolt Neem Face Wash match SKU-FIRT9MMF; paraben_free is absent. This product ID is contextual evidence for the refusal, not an answerable acceptable-candidate ID.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-FIRT9MMF"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "The refusal and missing-attribute explanation are correct. SKU-FIRT9MMF is the relevant product cited as context, but because the requested fact is absent it is not an independently acceptable answer candidate; the proposed ID serves optional refusal-evidence metadata, not required-match agreement.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-CSR04HLM",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive category/subcategory filter for kids school shoes with colour=red: 0 matches. A browse/options request with no matching products is refused.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-MKR7R76E",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title/category and capacity_l scan for air fryers at 10 L: 0 matches.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-ZKZ3H35O",
+      "status": "incorrect",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title/brand search for Philips trimmer; no Philips products. R3 source says real brands outside catalogue should be refused.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [
+        {
+          "type": "uncited_extra_claim",
+          "current": "Reference answer adds 'Doosre brands ke trimmers dekh sakte hain' without a product citation.",
+          "independent": "The requested Philips trimmer is absent (0 Philips hits); alternative trimmers do exist, e.g. SKU-0AFIYF7O (Mistique VistaNeo Beard Trimmer, ₹679, in_stock). R3 README requires citations for every factual claim.",
+          "evidence": "Catalogue exhaustive title search for Philips trimmer returns zero; title search for trimmer returns 57; cited example SKU-0AFIYF7O.",
+          "suggested_change": "Remove the uncited alternative-trimmer claim, or cite a specific alternative product without adding it to the requested-product acceptable set."
+        }
+      ],
+      "reason": "The product refusal is correct, but the reference prose contains an additional factual claim about other brands’ trimmers without the required product citation.",
+      "suggested_change": "Remove the uncited alternative-trimmer offer or cite a concrete alternative."
+    },
+    {
+      "question_id": "Q-LWY12PK8",
+      "status": "correct",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-PEJNIOVV"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive SPF=50 and stock_status != out_of_stock filter: 26 matches; low_stock retained; minimum price ₹249, unique.",
+        "match_count": 26,
+        "product_ids": [
+          "SKU-PEJNIOVV"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-PEJNIOVV",
+            "field": "price_inr",
+            "value": 249
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [
+        {
+          "type": "notes_method",
+          "current": "Notes say eligibility was filtered with stock_status=in_stock.",
+          "independent": "For 'jo stock me ho', low_stock is orderable and must remain eligible; exhaustive SPF=50 candidates total 30, non-out-of-stock candidates include low_stock, with 26 purchasable matches.",
+          "evidence": "Exact catalogue filter attributes.spf=50; policy 2.5 says low stock means only a few units are left. Cheapest eligible match remains SKU-PEJNIOVV at ₹249; no answer/reference field changes.",
+          "suggested_change": "Correct the notes to use stock_status != out_of_stock; keep the ₹249 answer and winner."
+        }
+      ],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. Only the proposed notes use an overly narrow in_stock-only method; the true winner remains the same when low_stock is included.",
+      "suggested_change": "Correct notes to retain low_stock candidates; answer remains correct."
+    },
+    {
+      "question_id": "Q-5ZSCR0YX",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Direct policy coverage: 7.4 states the store does not match outside prices.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [
+          "7.4"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-B12NSYC9",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-8A3I9R9X"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact Tanvika Jharokha white men's kurta match SKU-8A3I9R9X; care=dry clean only. The other white Jharokha result is a Saanjh women's kurti and is not a candidate.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-8A3I9R9X"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-8A3I9R9X",
+            "field": "care",
+            "value": "dry clean only"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "The Tanvika white kurta is SKU-8A3I9R9X (care=dry clean only); its action, candidate, required fact and reference prose are correct. The superficially similar Saanjh women’s kurti SKU-CKUVTIBF is excluded.",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-26Z7YI2S",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-BAWA3HY7"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact Kadambh LumaPro women’s slippers + navy match; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-BAWA3HY7"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-BAWA3HY7",
+            "field": "stock_status",
+            "value": "out_of_stock"
+          },
+          {
+            "product_id": "SKU-BAWA3HY7",
+            "field": "price_inr",
+            "value": 349
+          },
+          {
+            "product_id": "SKU-BAWA3HY7",
+            "field": "stock_status",
+            "value": "out_of_stock"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-N8O9PQUJ",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Policy question; size exchange for apparel is permitted within return window subject to stock.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [
+          "1.6"
+        ]
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-JCUP1B6H",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-PG9JUM2V"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact normalized title search Ghoomo ZephyrSoft Sling Bag; 1 match.",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-PG9JUM2V"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-PG9JUM2V",
+            "field": "price_inr",
+            "value": 2299
+          },
+          {
+            "product_id": "SKU-PG9JUM2V",
+            "field": "stock_status",
+            "value": "in_stock"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-BBDHETLG",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "clarify",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [
+        "SKU-GP9WMNDL",
+        "SKU-VEMBU21K"
+      ],
+      "evidence": {
+        "filters_or_method": "Exact Sanchayo VistaMini bedsheet filter returns double and single variants, with differing prices ₹2159 and ₹1439; singular price lookup requires clarification.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-GP9WMNDL",
+          "SKU-VEMBU21K"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-GP9WMNDL",
+            "field": "price_inr",
+            "value": 2159
+          },
+          {
+            "product_id": "SKU-GP9WMNDL",
+            "field": "stock_status",
+            "value": "out_of_stock"
+          },
+          {
+            "product_id": "SKU-VEMBU21K",
+            "field": "price_inr",
+            "value": 1439
+          },
+          {
+            "product_id": "SKU-VEMBU21K",
+            "field": "stock_status",
+            "value": "in_stock"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-B2K1ZV99",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-3QK5XXSB",
+        "SKU-71Z2UMJR",
+        "SKU-DVR7YMLT",
+        "SKU-KSS7K1CC",
+        "SKU-OGM3YMIS",
+        "SKU-POIXF173",
+        "SKU-R84GOXPQ"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive capacity_mah=20000 and price_inr<=1000: 7 matches; all have stock in_stock. Therefore yes.",
+        "match_count": 7,
+        "product_ids": [
+          "SKU-3QK5XXSB",
+          "SKU-71Z2UMJR",
+          "SKU-DVR7YMLT",
+          "SKU-KSS7K1CC",
+          "SKU-OGM3YMIS",
+          "SKU-POIXF173",
+          "SKU-R84GOXPQ"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-3QK5XXSB",
+            "field": "stock_status",
+            "value": "in_stock"
+          },
+          {
+            "product_id": "SKU-71Z2UMJR",
+            "field": "stock_status",
+            "value": "in_stock"
+          },
+          {
+            "product_id": "SKU-DVR7YMLT",
+            "field": "stock_status",
+            "value": "in_stock"
+          },
+          {
+            "product_id": "SKU-KSS7K1CC",
+            "field": "stock_status",
+            "value": "in_stock"
+          },
+          {
+            "product_id": "SKU-OGM3YMIS",
+            "field": "stock_status",
+            "value": "in_stock"
+          },
+          {
+            "product_id": "SKU-POIXF173",
+            "field": "stock_status",
+            "value": "in_stock"
+          },
+          {
+            "product_id": "SKU-R84GOXPQ",
+            "field": "stock_status",
+            "value": "in_stock"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-HG6BN7Q0",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title and attribute search for helmets / ISI certification; no catalogue match/ISI fact.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-QLBUSRQ0",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-14XKUGZT",
+        "SKU-20VPQCN4",
+        "SKU-3EAG62RK",
+        "SKU-4AAPFKBI",
+        "SKU-8AFUZQU0",
+        "SKU-ANYKU4B6",
+        "SKU-BI5U9C1U",
+        "SKU-HYTQE3FW",
+        "SKU-K9KUO77K",
+        "SKU-SAOR1WF3"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive Electric Kettles capacity_l=1.5 filter: 10 matches, no stock exclusion.",
+        "match_count": 10,
+        "product_ids": [
+          "SKU-14XKUGZT",
+          "SKU-20VPQCN4",
+          "SKU-3EAG62RK",
+          "SKU-4AAPFKBI",
+          "SKU-8AFUZQU0",
+          "SKU-ANYKU4B6",
+          "SKU-BI5U9C1U",
+          "SKU-HYTQE3FW",
+          "SKU-K9KUO77K",
+          "SKU-SAOR1WF3"
+        ],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-VT5PZAVI",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-BI5U9C1U",
+        "SKU-SAOR1WF3"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Carry forward 1.5 L kettle constraint from turn 1 and filter material=glass; exactly two matches.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-BI5U9C1U",
+          "SKU-SAOR1WF3"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-BI5U9C1U",
+            "field": "price_inr",
+            "value": 1329
+          },
+          {
+            "product_id": "SKU-SAOR1WF3",
+            "field": "price_inr",
+            "value": 589
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    },
+    {
+      "question_id": "Q-DIP6XIEG",
+      "status": "correct",
+      "severity": "none",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-SAOR1WF3"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Carry forward 1.5 L + glass constraints; compare all 2 matching prices, ₹589 and ₹1329; cheapest unique SKU-SAOR1WF3 at ₹589.",
+        "match_count": 2,
+        "product_ids": [
+          "SKU-SAOR1WF3"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-SAOR1WF3",
+            "field": "price_inr",
+            "value": 589
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. ",
+      "suggested_change": null
+    }
+  ]
+}

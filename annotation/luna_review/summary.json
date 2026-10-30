@@ -1,0 +1,359 @@
+{
+  "reviewer_model": "gpt-6-luna",
+  "expected_questions": 150,
+  "reviewed_questions": 150,
+  "counts": {
+    "correct": 144,
+    "incorrect": 4,
+    "doubt": 2
+  },
+  "missing_batches": [],
+  "report_errors": [],
+  "protected_files_unchanged": true,
+  "changed_protected_files": [],
+  "batch_reports": [
+    {
+      "batch": 1,
+      "rows": 26,
+      "counts": {
+        "correct": 25,
+        "incorrect": 1
+      },
+      "path": "/home/shasank/shasank/Hackathons/talent ap/annotation/luna_review/batch_01/report.json"
+    },
+    {
+      "batch": 2,
+      "rows": 24,
+      "counts": {
+        "correct": 21,
+        "incorrect": 2,
+        "doubt": 1
+      },
+      "path": "/home/shasank/shasank/Hackathons/talent ap/annotation/luna_review/batch_02/report.json"
+    },
+    {
+      "batch": 3,
+      "rows": 25,
+      "counts": {
+        "correct": 25
+      },
+      "path": "/home/shasank/shasank/Hackathons/talent ap/annotation/luna_review/batch_03/report.json"
+    },
+    {
+      "batch": 4,
+      "rows": 25,
+      "counts": {
+        "correct": 25
+      },
+      "path": "/home/shasank/shasank/Hackathons/talent ap/annotation/luna_review/batch_04/report.json"
+    },
+    {
+      "batch": 5,
+      "rows": 25,
+      "counts": {
+        "correct": 24,
+        "doubt": 1
+      },
+      "path": "/home/shasank/shasank/Hackathons/talent ap/annotation/luna_review/batch_05/report.json"
+    },
+    {
+      "batch": 6,
+      "rows": 25,
+      "counts": {
+        "correct": 24,
+        "incorrect": 1
+      },
+      "path": "/home/shasank/shasank/Hackathons/talent ap/annotation/luna_review/batch_06/report.json"
+    }
+  ],
+  "flagged_questions": [
+    {
+      "batch": 1,
+      "question_id": "Q-ZKZ3H35O",
+      "status": "incorrect",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive title/brand search for Philips trimmer; no Philips products. R3 source says real brands outside catalogue should be refused.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [
+        {
+          "type": "uncited_extra_claim",
+          "current": "Reference answer adds 'Doosre brands ke trimmers dekh sakte hain' without a product citation.",
+          "independent": "The requested Philips trimmer is absent (0 Philips hits); alternative trimmers do exist, e.g. SKU-0AFIYF7O (Mistique VistaNeo Beard Trimmer, ₹679, in_stock). R3 README requires citations for every factual claim.",
+          "evidence": "Catalogue exhaustive title search for Philips trimmer returns zero; title search for trimmer returns 57; cited example SKU-0AFIYF7O.",
+          "suggested_change": "Remove the uncited alternative-trimmer claim, or cite a specific alternative product without adding it to the requested-product acceptable set."
+        }
+      ],
+      "reason": "The product refusal is correct, but the reference prose contains an additional factual claim about other brands’ trimmers without the required product citation.",
+      "suggested_change": "Remove the uncited alternative-trimmer offer or cite a concrete alternative."
+    },
+    {
+      "batch": 2,
+      "question_id": "Q-UP7IZIQF",
+      "status": "incorrect",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exhaustive catalogue scan for brand=nike and running-shoes product; no matching product.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": []
+      },
+      "findings": [
+        "The reference adds “Doosre brands ke running shoes dekh sakte” (“you can see running shoes from other brands”) without naming or citing any matching product. The refusal for Nike is supported by the exhaustive brand= Nike scan (0 matches), but that extra factual suggestion has no product citation."
+      ],
+      "reason": "The reference adds “Doosre brands ke running shoes dekh sakte” (“you can see running shoes from other brands”) without naming or citing any matching product. The refusal for Nike is supported by the exhaustive brand= Nike scan (0 matches), but that extra factual suggestion has no product citation.",
+      "suggested_change": "Remove the unsourced alternative suggestion, or name and cite a grounded running-shoe example."
+    },
+    {
+      "batch": 2,
+      "question_id": "Q-FTJKC20S",
+      "status": "doubt",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-Z64FV2LM"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "brand Saanjh + line Saawan + green colour + kurta",
+        "match_count": 1,
+        "product_ids": [
+          "SKU-Z64FV2LM"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-Z64FV2LM",
+            "field": "stock_status",
+            "value": "low_stock"
+          }
+        ],
+        "policy_sections": [
+          "2.5"
+        ]
+      },
+      "findings": [
+        "The catalogue supports low_stock for SKU-Z64FV2LM. The reference further glosses this as “sirf kuch units bachi hain” (only a few remain), which is the definition in policy 2.5, but policy_sections is empty and no explicit 2.5 citation appears in the reference. This may be covered by the cited stock status plus the supplied policy, but citation completeness is uncertain."
+      ],
+      "reason": "The catalogue supports low_stock for SKU-Z64FV2LM. The reference further glosses this as “sirf kuch units bachi hain” (only a few remain), which is the definition in policy 2.5, but policy_sections is empty and no explicit 2.5 citation appears in the reference. This may be covered by the cited stock status plus the supplied policy, but citation completeness is uncertain.",
+      "suggested_change": "Add policy section 2.5 to policy_sections and cite it alongside the low-stock explanation."
+    },
+    {
+      "batch": 2,
+      "question_id": "Q-741UXCOR",
+      "status": "incorrect",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-W7V6UM60"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive filters: shell=hard, luggage_size=cabin, title contains trolley bag; sort every match by price_inr ascending (11 matches).",
+        "match_count": 11,
+        "product_ids": [
+          "SKU-01K822WP",
+          "SKU-6GH0R5E1",
+          "SKU-89NLDWKF",
+          "SKU-A82ZBDAL",
+          "SKU-AQFP6AAW",
+          "SKU-FZ15NOLY",
+          "SKU-G993Y9FQ",
+          "SKU-PF99H576",
+          "SKU-VVQJ2QO9",
+          "SKU-W7V6UM60",
+          "SKU-X81TVWL2"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-W7V6UM60",
+            "field": "price_inr",
+            "value": 1759
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [
+        "The reference answer correctly identifies SKU-W7V6UM60 at ₹1,759 as the cheapest. The notes incorrectly say SKU-A82ZBDAL at ₹2,079 is the next cheapest; exhaustive price sorting shows SKU-01K822WP at ₹1,859 is second. This is an error in the supporting notes, not in the shopper-facing winner."
+      ],
+      "reason": "The reference answer correctly identifies SKU-W7V6UM60 at ₹1,759 as the cheapest. The notes incorrectly say SKU-A82ZBDAL at ₹2,079 is the next cheapest; exhaustive price sorting shows SKU-01K822WP at ₹1,859 is second. This is an error in the supporting notes, not in the shopper-facing winner.",
+      "suggested_change": "Correct the note to identify SKU-01K822WP at ₹1,859 as the next cheapest."
+    },
+    {
+      "batch": 5,
+      "question_id": "Q-OKUPNJN8",
+      "status": "doubt",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact filter brand Prestige, sub_category=Pressure Cookers, capacity_l=5; zero matches.",
+        "match_count": 0,
+        "product_ids": [
+          "SKU-LTW2KIV3"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-LTW2KIV3",
+            "field": "capacity_l",
+            "value": 5,
+            "context": "optional alternative mentioned in reference"
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [
+        {
+          "field": "reference_answer",
+          "current": "Doosre brands ke 5 L cookers dekh sakte hain.",
+          "independently_established": "A different-brand 5 L cooker exists (Sanchayo JetCore, SKU-LTW2KIV3), but the optional suggestion has no product ID citation in the reference prose.",
+          "evidence": "Exact catalogue record SKU-LTW2KIV3: Sanchayo JetCore Hard Anodised Aluminium Pressure Cooker 5 L, capacity_l=5.",
+          "suggested_change": "Remove the optional alternative suggestion, or cite SKU-LTW2KIV3."
+        }
+      ],
+      "reason": "Exhaustive brand/capacity filter finds no Prestige 5 L pressure cooker, so refuse is correct. A different-brand Sanchayo JetCore 5 L cooker (SKU-LTW2KIV3) exists; the optional alternative suggestion lacks an ID citation, so this is a wording-level doubt.",
+      "suggested_change": "Remove the optional alternative suggestion, or add the matching product ID citation."
+    },
+    {
+      "batch": 6,
+      "question_id": "Q-YCTUW153",
+      "status": "incorrect",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "refuse",
+      "independent_acceptable_product_ids": [],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Catalogue scope/products/categories inspection: no laptops are sold (laptop mentions are sleeves/accessories only); explicit out-of-catalogue product refusal.",
+        "match_count": 0,
+        "product_ids": [],
+        "facts": [],
+        "policy_sections": [],
+        "additional_citation_evidence": [
+          "SKU-0G31RRH9: Jholi LarkDash 30 L Canvas Backpack - Tan, price_inr=1819, stock_status=in_stock"
+        ]
+      },
+      "findings": [
+        {
+          "issue": "The refusal decision is correct, but the reference prose adds “Backpacks aur accessories zaroor dekh sakte hain” without a product citation. This is a factual suggestion and needs an inline cited product ID under the R3 citation rule.",
+          "current_value": "Uncited suggestion that backpacks and accessories are available.",
+          "independently_established_value": "The catalogue contains at least the backpack SKU-0G31RRH9 (Jholi LarkDash 30 L Canvas Backpack - Tan, in stock).",
+          "suggested_change": "Add [SKU-0G31RRH9] to the backpack suggestion, cite another exact catalogue accessory, or remove the suggestion."
+        }
+      ],
+      "reason": "Catalogue scope/products/categories inspection: no laptops are sold (laptop mentions are sleeves/accessories only); explicit out-of-catalogue product refusal. The action and product refusal are correct; the wording issue is limited to the unsupported uncited suggestion.",
+      "suggested_change": "Add [SKU-0G31RRH9] to the backpack suggestion, cite another exact catalogue accessory, or remove the suggestion."
+    }
+  ],
+  "nonblocking_observations": [
+    {
+      "batch": 1,
+      "question_id": "Q-LWY12PK8",
+      "status": "correct",
+      "severity": "wording",
+      "checked": [
+        "action",
+        "candidate_completeness",
+        "required_facts",
+        "reference_prose",
+        "policy",
+        "conversation_context"
+      ],
+      "independent_action": "answer",
+      "independent_acceptable_product_ids": [
+        "SKU-PEJNIOVV"
+      ],
+      "independent_clarify_candidate_ids": [],
+      "evidence": {
+        "filters_or_method": "Exact exhaustive SPF=50 and stock_status != out_of_stock filter: 26 matches; low_stock retained; minimum price ₹249, unique.",
+        "match_count": 26,
+        "product_ids": [
+          "SKU-PEJNIOVV"
+        ],
+        "facts": [
+          {
+            "product_id": "SKU-PEJNIOVV",
+            "field": "price_inr",
+            "value": 249
+          }
+        ],
+        "policy_sections": []
+      },
+      "findings": [
+        {
+          "type": "notes_method",
+          "current": "Notes say eligibility was filtered with stock_status=in_stock.",
+          "independent": "For 'jo stock me ho', low_stock is orderable and must remain eligible; exhaustive SPF=50 candidates total 30, non-out-of-stock candidates include low_stock, with 26 purchasable matches.",
+          "evidence": "Exact catalogue filter attributes.spf=50; policy 2.5 says low stock means only a few units are left. Cheapest eligible match remains SKU-PEJNIOVV at ₹249; no answer/reference field changes.",
+          "suggested_change": "Correct the notes to use stock_status != out_of_stock; keep the ₹249 answer and winner."
+        }
+      ],
+      "reason": "Independent exhaustive catalogue/policy resolution matches the proposed action, candidate set, required facts and cited reference prose. Only the proposed notes use an overly narrow in_stock-only method; the true winner remains the same when low_stock is included.",
+      "suggested_change": "Correct notes to retain low_stock candidates; answer remains correct."
+    }
+  ],
+  "note": "Reviewer opinions, not official truth. Answers have not been changed by this review.",
+  "subsequent_authorized_changes": {
+    "count": 4,
+    "log": "applied_four_citation_fixes.json",
+    "note": "Original protected-file checks were performed before these authorized changes."
+  }
+}

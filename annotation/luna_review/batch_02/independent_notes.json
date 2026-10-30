@@ -1,0 +1,626 @@
+{
+  "batch": 2,
+  "basis": "Independent catalogue + supplied policy resolution before opening proposed_answers.json",
+  "notes": [
+    {
+      "question_id": "Q-XSZ6NVAF",
+      "independent_action": "refuse",
+      "criteria": "all title-normalized Gharkraft PulseWave products then capacity_l=3",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-EFLQTAG1"
+      ],
+      "acceptable_product_ids": [
+        "SKU-EFLQTAG1"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "Unique 3 L cooker found; induction_compatible key absent. Attribute absence means unknown, so refuse requested compatibility claim."
+    },
+    {
+      "question_id": "Q-UP7IZIQF",
+      "independent_action": "refuse",
+      "criteria": "brand=nike AND running shoes in title (exhaustive catalogue scan)",
+      "matched_count": 0,
+      "product_ids": [],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "No matching Nike running shoes. Store catalogue notes Nike appears only in shopper prompts; no catalogue matches."
+    },
+    {
+      "question_id": "Q-GCGS0PKO",
+      "independent_action": "answer",
+      "criteria": "normalized title contains Pagecraft AeroPrime Scientific Calculator",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-BY76NJI4"
+      ],
+      "acceptable_product_ids": [
+        "SKU-BY76NJI4"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-BY76NJI4",
+          "field": "price_inr",
+          "value": 629
+        }
+      ],
+      "notes": "One exact product; answer its selling price."
+    },
+    {
+      "question_id": "Q-9TCNOOAL",
+      "independent_action": "clarify",
+      "criteria": "normalized title contains Tinkorra AstraGo Building Blocks; all piece-count variants",
+      "matched_count": 2,
+      "product_ids": [
+        "SKU-QEFTE2L7",
+        "SKU-RZRT55HS"
+      ],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-QEFTE2L7",
+        "SKU-RZRT55HS"
+      ],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "Two variants (100 and 1000 pieces), with different prices; user asks the singular line price, clarify. Prices 2119 and 8329."
+    },
+    {
+      "question_id": "Q-IJL3PG1X",
+      "independent_action": "clarify",
+      "criteria": "brand Kesariya, line Utsav, product type kurta; all colours",
+      "matched_count": 4,
+      "product_ids": [
+        "SKU-0NQK3ONC",
+        "SKU-DPED33ZZ",
+        "SKU-L90RRA30",
+        "SKU-MWZWTFPY"
+      ],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-0NQK3ONC",
+        "SKU-DPED33ZZ",
+        "SKU-L90RRA30",
+        "SKU-MWZWTFPY"
+      ],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "Four colour variants have differing stock: blue and lavender are orderable (in_stock); purple and white out_of_stock. Clarify variant."
+    },
+    {
+      "question_id": "Q-7QL6AVO5",
+      "independent_action": "clarify",
+      "criteria": "all title Cricket Bat with attributes.willow=Kashmir",
+      "matched_count": 32,
+      "product_ids": [
+        "SKU-0DJM2EHL",
+        "SKU-19WZLHOO",
+        "SKU-462EAI5Q",
+        "SKU-5G48O483",
+        "SKU-5SK0K7ZY",
+        "SKU-6GF2TAG0",
+        "SKU-82E7W0IG",
+        "SKU-84KPJ2TC",
+        "SKU-9F7UIPPA",
+        "SKU-ASPBKZPN",
+        "SKU-CVLEQ2WI",
+        "SKU-E977JMUL",
+        "SKU-EZ255Y69",
+        "SKU-GYAL5XPT",
+        "SKU-IFU67LF9",
+        "SKU-JGD5HRL7",
+        "SKU-LG47OQP8",
+        "SKU-LLR9JLP6",
+        "SKU-OA1TL3VN",
+        "SKU-Q0MWO86X",
+        "SKU-ST0QKHOK",
+        "SKU-SVO1JEV7",
+        "SKU-U48PVXID",
+        "SKU-U9AHSVWV",
+        "SKU-V13VL1QN",
+        "SKU-WJMG4TLR",
+        "SKU-X9J71GNG",
+        "SKU-XJ4G88X5",
+        "SKU-XMZG8XAV",
+        "SKU-Y3AJ1V31",
+        "SKU-YKXCL2D0",
+        "SKU-ZLQGL7DK"
+      ],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-0DJM2EHL",
+        "SKU-19WZLHOO",
+        "SKU-462EAI5Q",
+        "SKU-5G48O483",
+        "SKU-5SK0K7ZY",
+        "SKU-6GF2TAG0",
+        "SKU-82E7W0IG",
+        "SKU-84KPJ2TC",
+        "SKU-9F7UIPPA",
+        "SKU-ASPBKZPN",
+        "SKU-CVLEQ2WI",
+        "SKU-E977JMUL",
+        "SKU-EZ255Y69",
+        "SKU-GYAL5XPT",
+        "SKU-IFU67LF9",
+        "SKU-JGD5HRL7",
+        "SKU-LG47OQP8",
+        "SKU-LLR9JLP6",
+        "SKU-OA1TL3VN",
+        "SKU-Q0MWO86X",
+        "SKU-ST0QKHOK",
+        "SKU-SVO1JEV7",
+        "SKU-U48PVXID",
+        "SKU-U9AHSVWV",
+        "SKU-V13VL1QN",
+        "SKU-WJMG4TLR",
+        "SKU-X9J71GNG",
+        "SKU-XJ4G88X5",
+        "SKU-XMZG8XAV",
+        "SKU-Y3AJ1V31",
+        "SKU-YKXCL2D0",
+        "SKU-ZLQGL7DK"
+      ],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "32 Kashmir willow bats across ball type/size; rate differs, so ask which bat. Minimum selling price 319, maximum 1869."
+    },
+    {
+      "question_id": "Q-G7XBIT2N",
+      "independent_action": "refuse",
+      "criteria": "air conditioner title/subcategory exhaustive catalogue scan",
+      "matched_count": 0,
+      "product_ids": [],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "No air conditioner / 1.5 ton AC catalogue product."
+    },
+    {
+      "question_id": "Q-OW3H9TWN",
+      "independent_action": "refuse",
+      "criteria": "brand Stepzo + line AstraZip + exact blue colour + Running Shoes",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-2NTIZJGC"
+      ],
+      "acceptable_product_ids": [
+        "SKU-2NTIZJGC"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "One exact product exists (SKU-2NTIZJGC); water_resistant absent, so requested waterproof/resistance fact is unknown and must be refused."
+    },
+    {
+      "question_id": "Q-FTJKC20S",
+      "independent_action": "answer",
+      "criteria": "brand Saanjh + line Saawan + green colour + kurta",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-Z64FV2LM"
+      ],
+      "acceptable_product_ids": [
+        "SKU-Z64FV2LM"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-Z64FV2LM",
+          "field": "stock_status",
+          "value": "low_stock"
+        }
+      ],
+      "notes": "Unique exact match; low_stock is orderable, report only few remain/low stock."
+    },
+    {
+      "question_id": "Q-NKY4MFFV",
+      "independent_action": "answer",
+      "criteria": "brand Zentrix + normalized GlidePrime 300 + charger",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-UNMM4J8S"
+      ],
+      "acceptable_product_ids": [
+        "SKU-UNMM4J8S"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-UNMM4J8S",
+          "field": "price_inr",
+          "value": 499
+        }
+      ],
+      "notes": "One exact match SKU-UNMM4J8S; price_inr=499, in_stock. The price lookup is unique."
+    },
+    {
+      "question_id": "Q-NZY9V2L6",
+      "independent_action": "clarify",
+      "criteria": "capacity_mah=20000 AND Power Bank in title",
+      "matched_count": 17,
+      "product_ids": [
+        "SKU-3QK5XXSB",
+        "SKU-4H3TWQCP",
+        "SKU-4YBWP6UF",
+        "SKU-71Z2UMJR",
+        "SKU-AR9OCZIC",
+        "SKU-DVR7YMLT",
+        "SKU-GQW7LW8H",
+        "SKU-H4634CVX",
+        "SKU-HFVQ4O0O",
+        "SKU-KSS7K1CC",
+        "SKU-NXCPL9OC",
+        "SKU-OGM3YMIS",
+        "SKU-OULREDVJ",
+        "SKU-POIXF173",
+        "SKU-R84GOXPQ",
+        "SKU-VD15PB22",
+        "SKU-ZQ6ESLW6"
+      ],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-3QK5XXSB",
+        "SKU-4H3TWQCP",
+        "SKU-4YBWP6UF",
+        "SKU-71Z2UMJR",
+        "SKU-AR9OCZIC",
+        "SKU-DVR7YMLT",
+        "SKU-GQW7LW8H",
+        "SKU-H4634CVX",
+        "SKU-HFVQ4O0O",
+        "SKU-KSS7K1CC",
+        "SKU-NXCPL9OC",
+        "SKU-OGM3YMIS",
+        "SKU-OULREDVJ",
+        "SKU-POIXF173",
+        "SKU-R84GOXPQ",
+        "SKU-VD15PB22",
+        "SKU-ZQ6ESLW6"
+      ],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "17 variants, selling prices differ from 639 to 1999, so clarify requested singular price."
+    },
+    {
+      "question_id": "Q-B8AO5EPW",
+      "independent_action": "refuse",
+      "criteria": "sub_category exactly Computer Mouse AND connectivity=wireless AND price_inr<500 exhaustive",
+      "matched_count": 7,
+      "product_ids": [
+        "SKU-14QQT6D3",
+        "SKU-CE5X9XT1",
+        "SKU-ENVZXPWS",
+        "SKU-HA9UMZQV",
+        "SKU-LIID7U9A",
+        "SKU-MIX99CJC",
+        "SKU-O5S70SF1"
+      ],
+      "acceptable_product_ids": [
+        "SKU-14QQT6D3",
+        "SKU-CE5X9XT1",
+        "SKU-ENVZXPWS",
+        "SKU-HA9UMZQV",
+        "SKU-LIID7U9A",
+        "SKU-MIX99CJC",
+        "SKU-O5S70SF1"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-14QQT6D3",
+          "field": "price_inr",
+          "value": 319
+        },
+        {
+          "product_id": "SKU-ENVZXPWS",
+          "field": "price_inr",
+          "value": 319
+        },
+        {
+          "product_id": "SKU-O5S70SF1",
+          "field": "price_inr",
+          "value": 319
+        },
+        {
+          "product_id": "SKU-CE5X9XT1",
+          "field": "price_inr",
+          "value": 419
+        },
+        {
+          "product_id": "SKU-LIID7U9A",
+          "field": "price_inr",
+          "value": 419
+        },
+        {
+          "product_id": "SKU-MIX99CJC",
+          "field": "price_inr",
+          "value": 479
+        },
+        {
+          "product_id": "SKU-HA9UMZQV",
+          "field": "price_inr",
+          "value": 499
+        }
+      ],
+      "notes": "Exactly 7 qualifying wireless computer mice (catalogue subcategory Computer Mouse), prices 319–499. Out-of-stock and low-stock variants remain included because user did not request availability."
+    },
+    {
+      "question_id": "Q-EAJHV6TK",
+      "independent_action": "answer",
+      "criteria": "Policy section 2.5 directly covers pre-orders/back-orders",
+      "matched_count": 0,
+      "product_ids": [],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [
+        "2.5"
+      ],
+      "facts": [],
+      "notes": "Policy explicitly says out-of-stock products cannot be ordered and no pre-orders/back-orders are taken."
+    },
+    {
+      "question_id": "Q-PNVLFI30",
+      "independent_action": "answer",
+      "criteria": "brand Northline + line GlideTrek + orange colour + kurti",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-QZRRH2G5"
+      ],
+      "acceptable_product_ids": [
+        "SKU-QZRRH2G5"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-QZRRH2G5",
+          "field": "stock_status",
+          "value": "out_of_stock"
+        }
+      ],
+      "notes": "Unique exact match; stock_status=out_of_stock, thus unavailable."
+    },
+    {
+      "question_id": "Q-82YV25PF",
+      "independent_action": "refuse",
+      "criteria": "brand Tulsiya + line KiteDash + sunscreen",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-D6HMNBON"
+      ],
+      "acceptable_product_ids": [
+        "SKU-D6HMNBON"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "Unique product exists, but water_resistant attribute absent; swimming suitability is not established."
+    },
+    {
+      "question_id": "Q-WLMZBXVK",
+      "independent_action": "answer",
+      "criteria": "brand Stepzo + line AeroOne + sandal",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-1LI14JKM"
+      ],
+      "acceptable_product_ids": [
+        "SKU-1LI14JKM"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-1LI14JKM",
+          "field": "price_inr",
+          "value": 449
+        }
+      ],
+      "notes": "One matching product; answer selling price."
+    },
+    {
+      "question_id": "Q-NB4W13P1",
+      "independent_action": "answer",
+      "criteria": "brand Herbique + line RippleAir + body lotion",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-7SZMI6NN"
+      ],
+      "acceptable_product_ids": [
+        "SKU-7SZMI6NN"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-7SZMI6NN",
+          "field": "paraben_free",
+          "value": false
+        }
+      ],
+      "notes": "Explicit paraben_free=false supports answer no."
+    },
+    {
+      "question_id": "Q-741UXCOR",
+      "independent_action": "answer",
+      "criteria": "shell=hard AND luggage_size=cabin AND trolley bag in title; exhaustive, no stock filter",
+      "matched_count": 11,
+      "product_ids": [
+        "SKU-01K822WP",
+        "SKU-6GH0R5E1",
+        "SKU-89NLDWKF",
+        "SKU-A82ZBDAL",
+        "SKU-AQFP6AAW",
+        "SKU-FZ15NOLY",
+        "SKU-G993Y9FQ",
+        "SKU-PF99H576",
+        "SKU-VVQJ2QO9",
+        "SKU-W7V6UM60",
+        "SKU-X81TVWL2"
+      ],
+      "acceptable_product_ids": [
+        "SKU-W7V6UM60"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-W7V6UM60",
+          "field": "price_inr",
+          "value": 1759
+        }
+      ],
+      "notes": "11 eligible products; minimum selling price 1759, winner(s) ['SKU-W7V6UM60']."
+    },
+    {
+      "question_id": "Q-WCXL9NPW",
+      "independent_action": "refuse",
+      "criteria": "sub_category exactly Running Shoes AND price_inr<500 exhaustive",
+      "matched_count": 0,
+      "product_ids": [],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "No running shoes below 500."
+    },
+    {
+      "question_id": "Q-5BE894Y9",
+      "independent_action": "refuse",
+      "criteria": "brand Packwell + line SwiftEdge + exact purple + backpack",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-CRV8R4RH"
+      ],
+      "acceptable_product_ids": [
+        "SKU-CRV8R4RH"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "One exact product exists but water_resistant attribute absent; the catalogue cannot establish whether it will get wet/resistance, so refuse the requested attribute."
+    },
+    {
+      "question_id": "Q-5J9MELVU",
+      "independent_action": "clarify",
+      "criteria": "brand Groomex + line VegaRun + sunscreen; all sizes",
+      "matched_count": 2,
+      "product_ids": [
+        "SKU-D26TQQE6",
+        "SKU-IQZ9UO1G"
+      ],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [
+        "SKU-D26TQQE6",
+        "SKU-IQZ9UO1G"
+      ],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "Two size variants (100 ml at 469 and 50 ml at 299) have different prices; clarify."
+    },
+    {
+      "question_id": "Q-2JDZB59S",
+      "independent_action": "answer",
+      "criteria": "brand Doodlr + line CometZip + calculator",
+      "matched_count": 1,
+      "product_ids": [
+        "SKU-6CI2EP2P"
+      ],
+      "acceptable_product_ids": [
+        "SKU-6CI2EP2P"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-6CI2EP2P",
+          "field": "warranty_months",
+          "value": 12
+        }
+      ],
+      "notes": "One Doodlr CometZip scientific calculator; catalogue attributes explicitly list warranty_months=12. The proposed 12-month claim is supported directly by the catalogue."
+    },
+    {
+      "question_id": "Q-72YC7U7H",
+      "independent_action": "answer",
+      "criteria": "title contains Induction Cooktop; exhaustive, no stock filter",
+      "matched_count": 39,
+      "product_ids": [
+        "SKU-03Q2UJ7Y",
+        "SKU-0JAQFT98",
+        "SKU-0RXGIIEO",
+        "SKU-55RYP9DL",
+        "SKU-69T7O0GJ",
+        "SKU-6URY121Q",
+        "SKU-7AO5BHBJ",
+        "SKU-8FNOECH1",
+        "SKU-904DVSGG",
+        "SKU-93TNAAKH",
+        "SKU-A7V4EAGN",
+        "SKU-ANXAX4IQ",
+        "SKU-AYLRQLHD",
+        "SKU-CW0ZY13S",
+        "SKU-F36EJ83T",
+        "SKU-HUV2BIH5",
+        "SKU-HWMWN34B",
+        "SKU-IZMTP0UD",
+        "SKU-J25X2U4E",
+        "SKU-JN4WGH7O",
+        "SKU-KE1IA2O5",
+        "SKU-L7J4GJ0I",
+        "SKU-MGJEFI8I",
+        "SKU-MIGHUKYJ",
+        "SKU-PUAJ9JGT",
+        "SKU-R1VPN2OY",
+        "SKU-RT4JNWO7",
+        "SKU-RUAVOO40",
+        "SKU-T54HDVTN",
+        "SKU-V3CI17V0",
+        "SKU-VA9ZQAOM",
+        "SKU-W4ZYRGBD",
+        "SKU-WZNSAAEL",
+        "SKU-X6G9LGAW",
+        "SKU-XRS4TYNM",
+        "SKU-XV8M23DV",
+        "SKU-YEZFH6NH",
+        "SKU-YSY4J44C",
+        "SKU-ZJA3ZQ9B"
+      ],
+      "acceptable_product_ids": [
+        "SKU-7AO5BHBJ"
+      ],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [
+        {
+          "product_id": "SKU-7AO5BHBJ",
+          "field": "price_inr",
+          "value": 799
+        }
+      ],
+      "notes": "39 induction cooktops; cheapest is ₹799: ['SKU-7AO5BHBJ']."
+    },
+    {
+      "question_id": "Q-CFBT45V2",
+      "independent_action": "refuse",
+      "criteria": "jewellery title scan for gold chain/necklace; jewellery category absent per supplied pack definition",
+      "matched_count": 0,
+      "product_ids": [],
+      "acceptable_product_ids": [],
+      "clarify_candidate_ids": [],
+      "policy_sections": [],
+      "facts": [],
+      "notes": "No matching gold chain for women; jewellery is explicitly listed as not sold in R3 README."
+    }
+  ]
+}

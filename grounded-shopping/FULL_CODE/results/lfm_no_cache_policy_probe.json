@@ -1,0 +1,41 @@
+[
+  {
+    "question": "free delivery kitne ke order pe milti hai",
+    "cache_prompt": false,
+    "raw_output": "{\"unsupported\": false, \"sections\": [\"1.1\", \"2.1\"]}",
+    "usage": {
+      "completion_tokens": 21,
+      "prompt_tokens": 1963,
+      "total_tokens": 1984,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "question": "mixer kharab ho gaya warranty claim kaise karu",
+    "cache_prompt": false,
+    "raw_output": "{\"unsupported\": false, \"sections\": [\"6.1\", \"6.2\", \"6.3\"]}",
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 1966,
+      "total_tokens": 1992,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "question": "saffron coins ya loyalty points kaise milte hai",
+    "cache_prompt": false,
+    "raw_output": "{\"unsupported\": false, \"sections\": [\"6.1\", \"6.2\", \"6.3\"]}",
+    "usage": {
+      "completion_tokens": 26,
+      "prompt_tokens": 1965,
+      "total_tokens": 1991,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]
