@@ -1,0 +1,282 @@
+1/40 Q-RXB8IWG9 clarify 4449 ms
+2/40 Q-CMQ3FPMX refuse 4835 ms
+3/40 Q-XQWWSYGH clarify 10784 ms
+4/40 Q-D05POKH6 clarify 3081 ms
+5/40 Q-Y9NLBBEV refuse 3041 ms
+6/40 Q-YG14JRUQ clarify 2785 ms
+7/40 Q-IIFETJOE answer 4026 ms
+8/40 Q-RANYU7GE clarify 9315 ms
+9/40 Q-2C3Q37ML answer 3945 ms
+10/40 Q-B2YN4N72 refuse 3930 ms
+11/40 Q-YZLP9KRR refuse 3464 ms
+12/40 Q-UMO19NS5 answer 4751 ms
+13/40 Q-UOYN6V5C answer 4190 ms
+14/40 Q-IP1IGOII answer 3882 ms
+15/40 Q-ZPN921HY clarify 4684 ms
+16/40 Q-ZUI0PLEJ answer 3275 ms
+17/40 Q-7H7GW2B2 clarify 7831 ms
+18/40 Q-NMB578C9 answer 4815 ms
+19/40 Q-0PTSKHTK refuse 4006 ms
+20/40 Q-UWWAQR9T refuse 3351 ms
+21/40 Q-KG0KEE41 refuse 3582 ms
+22/40 Q-X48IIMR8 clarify 4420 ms
+23/40 Q-KXM3IIAY refuse 3654 ms
+24/40 Q-9Q857FIY refuse 4139 ms
+25/40 Q-P5R7I2KZ answer 3952 ms
+26/40 Q-KF5FBDIZ answer 3552 ms
+27/40 Q-F1K4SEQW refuse 3059 ms
+28/40 Q-AEVLL1O2 refuse 5424 ms
+29/40 Q-EGWKMMK3 refuse 3471 ms
+30/40 Q-EZ84TPSW clarify 2936 ms
+31/40 Q-CKQ8UO0K clarify 3269 ms
+32/40 Q-DHPTAIUS refuse 4101 ms
+33/40 Q-M5PD88YP refuse 3586 ms
+34/40 Q-3F8Z8VH6 refuse 3085 ms
+35/40 Q-6KYHGJA0 clarify 7564 ms
+36/40 Q-1WYDM9S7 refuse 4728 ms
+37/40 Q-AZS7PWOJ clarify 5122 ms
+38/40 Q-WRKMWVWS refuse 3707 ms
+39/40 Q-7HVRA0UR answer 3202 ms
+40/40 Q-WXOEQ8Q1 refuse 3417 ms
+================================================================
+R3 Grounded Shopping Assistant — score on 40 questions
+================================================================
+PRIMARY SCORE            : 0.4210   (best 1.0, can be negative)
+Action accuracy          : 0.500
+Refusal  P/R/F1          : 0.444 / 0.800 / 0.571
+Clarify  P/R/F1          : 0.333 / 0.500 / 0.400
+Grounded (action right)  : 0.762
+Helpfulness (action right): 0.737
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 4360.27 / 7905.2
+Tokens mean in/out       : 6989.62 / 317.23
+Score by question type   :
+   answer_attribute             +0.000  (n=3)
+   answer_compare               +0.000  (n=1)
+   answer_filter                +0.133  (n=3)
+   answer_lookup                +0.100  (n=9)
+   answer_policy                +0.850  (n=4)
+   answer_superlative           +0.470  (n=2)
+   clarify_ambiguous            +0.400  (n=8)
+   refuse_out_of_catalogue      +0.833  (n=6)
+   refuse_policy_gap            +1.000  (n=1)
+   refuse_unanswerable          +0.667  (n=3)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/dev/score.json  (+ score_details.jsonl)
+COMPLETE gemma dev: 0.421000
+1/150 Q-PMOBW5ZL refuse 3442 ms
+2/150 Q-4AMB0TDK refuse 2932 ms
+3/150 Q-ZXL3DBL9 answer 4817 ms
+4/150 Q-0EI6RR8D clarify 9125 ms
+5/150 Q-GOIAHM1E answer 5685 ms
+6/150 Q-89KF4L3S clarify 5936 ms
+7/150 Q-D4ASFWGU answer 3881 ms
+8/150 Q-WYBI6N69 clarify 9895 ms
+9/150 Q-TLYLNMJ9 refuse 3645 ms
+10/150 Q-AT5RUPZU refuse 2902 ms
+11/150 Q-LUUDDHXJ refuse 3565 ms
+12/150 Q-CSR04HLM refuse 4298 ms
+13/150 Q-MKR7R76E refuse 178216 ms
+14/150 Q-ZKZ3H35O clarify 7891 ms
+15/150 Q-LWY12PK8 clarify 8219 ms
+16/150 Q-5ZSCR0YX answer 4542 ms
+17/150 Q-B12NSYC9 clarify 11342 ms
+18/150 Q-26Z7YI2S refuse 3234 ms
+19/150 Q-N8O9PQUJ answer 4036 ms
+20/150 Q-JCUP1B6H clarify 7138 ms
+21/150 Q-BBDHETLG refuse 4400 ms
+22/150 Q-B2K1ZV99 clarify 10106 ms
+23/150 Q-HG6BN7Q0 refuse 4781 ms
+24/150 Q-QLBUSRQ0 answer 4325 ms
+25/150 Q-VT5PZAVI answer 5076 ms
+26/150 Q-DIP6XIEG answer 4453 ms
+27/150 Q-XSZ6NVAF refuse 3378 ms
+28/150 Q-UP7IZIQF refuse 4177 ms
+29/150 Q-GCGS0PKO clarify 6588 ms
+30/150 Q-9TCNOOAL refuse 3384 ms
+31/150 Q-IJL3PG1X refuse 3181 ms
+32/150 Q-7QL6AVO5 clarify 3804 ms
+33/150 Q-G7XBIT2N clarify 6822 ms
+34/150 Q-OW3H9TWN refuse 3499 ms
+35/150 Q-FTJKC20S answer 5300 ms
+36/150 Q-NKY4MFFV refuse 3387 ms
+37/150 Q-NZY9V2L6 clarify 3253 ms
+38/150 Q-B8AO5EPW answer 3967 ms
+39/150 Q-EAJHV6TK answer 4471 ms
+40/150 Q-PNVLFI30 refuse 3471 ms
+41/150 Q-82YV25PF refuse 3354 ms
+42/150 Q-WLMZBXVK clarify 2734 ms
+43/150 Q-NB4W13P1 clarify 7938 ms
+44/150 Q-741UXCOR clarify 6556 ms
+45/150 Q-WCXL9NPW refuse 4286 ms
+46/150 Q-5BE894Y9 refuse 3463 ms
+47/150 Q-5J9MELVU refuse 3347 ms
+48/150 Q-2JDZB59S refuse 3322 ms
+49/150 Q-72YC7U7H clarify 3603 ms
+50/150 Q-CFBT45V2 clarify 7429 ms
+51/150 Q-MV08P3DL refuse 3680 ms
+52/150 Q-R0GVT7Q8 refuse 3546 ms
+53/150 Q-I21GWEX9 refuse 3443 ms
+54/150 Q-AMWY5I08 answer 3008 ms
+55/150 Q-TE0UGUZQ refuse 3454 ms
+56/150 Q-2T6XSXYB refuse 4092 ms
+57/150 Q-VXWTLL2Y refuse 2897 ms
+58/150 Q-M7F6N7CQ refuse 3442 ms
+59/150 Q-MDUP7IMZ refuse 3304 ms
+60/150 Q-PIXS6SVK refuse 3334 ms
+61/150 Q-3DC8D6M9 refuse 4433 ms
+62/150 Q-RZEYWOCX refuse 3260 ms
+63/150 Q-36SGG0EQ refuse 3394 ms
+64/150 Q-H6QPIENN refuse 5764 ms
+65/150 Q-V8V73RAI refuse 3293 ms
+66/150 Q-Z9WT7M4H clarify 4569 ms
+67/150 Q-WQQARNNZ refuse 3490 ms
+68/150 Q-4LGTZDXP refuse 3559 ms
+69/150 Q-O51CGHE7 refuse 4461 ms
+70/150 Q-SAU0ORRM clarify 10484 ms
+71/150 Q-IPMXDGV5 answer 2990 ms
+72/150 Q-1T8C5HBB answer 4668 ms
+73/150 Q-RQHNQJRJ answer 3721 ms
+74/150 Q-7Y6WIS2G clarify 5886 ms
+75/150 Q-4SH7I33M refuse 3801 ms
+76/150 Q-EALW21VL answer 3197 ms
+77/150 Q-YQXB0A29 refuse 3239 ms
+78/150 Q-AFI6MTCA refuse 3240 ms
+79/150 Q-Q98R0V79 clarify 5637 ms
+80/150 Q-H73U75UJ clarify 4708 ms
+81/150 Q-16DS70P0 refuse 4360 ms
+82/150 Q-BCFSUVF5 clarify 7349 ms
+83/150 Q-7REIEJUB answer 2840 ms
+84/150 Q-UC5KUVJ2 answer 4053 ms
+85/150 Q-4N2YV3BX refuse 6440 ms
+86/150 Q-44VR40B7 refuse 2634 ms
+87/150 Q-UN714T0Z refuse 3204 ms
+88/150 Q-MXLRREMX answer 3651 ms
+89/150 Q-1DW69UPJ refuse 3522 ms
+90/150 Q-JCVVX32M refuse 3292 ms
+91/150 Q-OO16NDEH answer 4248 ms
+92/150 Q-QS00G3B4 clarify 3490 ms
+93/150 Q-F4JXO3LS refuse 3416 ms
+94/150 Q-K3TJP6GV clarify 2806 ms
+95/150 Q-O8EW5M77 answer 3593 ms
+96/150 Q-QHOASXQA answer 7521 ms
+97/150 Q-6WATHHTW answer 6615 ms
+98/150 Q-EH1FDBSV refuse 3286 ms
+99/150 Q-FHBHWMTC clarify 3181 ms
+100/150 Q-3A1BK8Z0 answer 4324 ms
+101/150 Q-V1K02NYN clarify 5843 ms
+102/150 Q-R9E7Q5VL clarify 10347 ms
+103/150 Q-TQ7CEURV answer 3776 ms
+104/150 Q-9XF00OH4 answer 4217 ms
+105/150 Q-CSW3VJPS clarify 8572 ms
+106/150 Q-OKUPNJN8 refuse 4239 ms
+107/150 Q-ZCVF8ECL refuse 3124 ms
+108/150 Q-10HI3LDB refuse 3372 ms
+109/150 Q-Q5OAUJ4Q refuse 3353 ms
+110/150 Q-D6K9KQMY answer 3901 ms
+111/150 Q-FMP5SPB4 clarify 7806 ms
+112/150 Q-OCQIPLXY answer 4464 ms
+113/150 Q-XKL4RNC2 clarify 7852 ms
+114/150 Q-9M69KBXA clarify 4125 ms
+115/150 Q-5ANSRN3H answer 4185 ms
+116/150 Q-VVGR30B0 answer 4073 ms
+117/150 Q-LXMCLJUW clarify 4571 ms
+118/150 Q-H479AOMG clarify 4313 ms
+119/150 Q-H7IWJX25 refuse 3818 ms
+120/150 Q-U0ZG8U38 clarify 3236 ms
+121/150 Q-9NIREILP answer 5157 ms
+122/150 Q-Z5IP8AOU refuse 3272 ms
+123/150 Q-Z739P7NK refuse 3719 ms
+124/150 Q-CZI3VAVS refuse 3100 ms
+125/150 Q-DLA5NOTA answer 4388 ms
+126/150 Q-RZ35EPND answer 3429 ms
+127/150 Q-B2IWLQZQ clarify 5148 ms
+128/150 Q-18IQ968N clarify 2868 ms
+129/150 Q-GJMQAF2A answer 5328 ms
+130/150 Q-XLGKVDRM clarify 6127 ms
+131/150 Q-QESX84E6 clarify 3388 ms
+132/150 Q-RQGDGOTG clarify 8595 ms
+133/150 Q-NL6OPBMT refuse 6063 ms
+134/150 Q-U74FYCE9 answer 2976 ms
+135/150 Q-7GDNIEIF refuse 3288 ms
+136/150 Q-EFIHUKHT refuse 4887 ms
+137/150 Q-HTQYHGG9 answer 4227 ms
+138/150 Q-PQ0GVJFN clarify 4260 ms
+139/150 Q-JZ0FU2W3 answer 3661 ms
+140/150 Q-QH4M6YRK answer 3967 ms
+141/150 Q-YCTUW153 refuse 4876 ms
+142/150 Q-VODCG6UT clarify 3146 ms
+143/150 Q-4Z6LMSPN refuse 3660 ms
+144/150 Q-4XKRPR85 answer 4955 ms
+145/150 Q-M8UCB0GT refuse 3476 ms
+146/150 Q-EA6OQZMV answer 4360 ms
+147/150 Q-N9GGNMY1 clarify 7075 ms
+148/150 Q-MSSDMI20 clarify 3681 ms
+149/150 Q-X94T4LUM clarify 3595 ms
+150/150 Q-G3SQO6UW clarify 3288 ms
+================================================================
+R3 Grounded Shopping Assistant — score on 150 questions
+================================================================
+PRIMARY SCORE            : 0.4263   (best 1.0, can be negative)
+Action accuracy          : 0.467
+Refusal  P/R/F1          : 0.406 / 0.684 / 0.510
+Clarify  P/R/F1          : 0.196 / 0.300 / 0.237
+Grounded (action right)  : 0.877
+Helpfulness (action right): 0.847
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 5717.13 / 8584.68
+Tokens mean in/out       : 8064.85 / 351.65
+Score by question type   :
+   answer_attribute             +0.063  (n=15)
+   answer_compare               +0.000  (n=2)
+   answer_filter                +0.777  (n=14)
+   answer_lookup                +0.021  (n=19)
+   answer_policy                +0.748  (n=13)
+   answer_stock                 +0.067  (n=6)
+   answer_superlative           +0.375  (n=13)
+   clarify_ambiguous            +0.357  (n=30)
+   refuse_out_of_catalogue      +0.609  (n=23)
+   refuse_policy_gap            +0.333  (n=3)
+   refuse_unanswerable          +0.917  (n=12)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/test/score.json  (+ score_details.jsonl)
+COMPLETE gemma test: 0.426267
+1/40 Q-RXB8IWG9 clarify 16337 ms
+2/40 Q-CMQ3FPMX clarify 10873 ms
+3/40 Q-XQWWSYGH clarify 21041 ms
+4/40 Q-D05POKH6 refuse 6439 ms
+5/40 Q-Y9NLBBEV clarify 21853 ms
+6/40 Q-YG14JRUQ clarify 20423 ms
+7/40 Q-IIFETJOE clarify 19517 ms
+8/40 Q-RANYU7GE clarify 13254 ms
+9/40 Q-2C3Q37ML clarify 12263 ms
+10/40 Q-B2YN4N72 clarify 27007 ms
+11/40 Q-YZLP9KRR clarify 32000 ms
+12/40 Q-UMO19NS5 clarify 14818 ms
+13/40 Q-UOYN6V5C clarify 12224 ms
+14/40 Q-IP1IGOII clarify 22053 ms
+15/40 Q-ZPN921HY clarify 10393 ms
+16/40 Q-ZUI0PLEJ clarify 19372 ms
+17/40 Q-7H7GW2B2 clarify 33063 ms
+18/40 Q-NMB578C9 clarify 9292 ms
+19/40 Q-0PTSKHTK clarify 18698 ms
+20/40 Q-UWWAQR9T clarify 13430 ms
+21/40 Q-KG0KEE41 clarify 10707 ms
+22/40 Q-X48IIMR8 clarify 8291 ms
+23/40 Q-KXM3IIAY clarify 42106 ms
+24/40 Q-9Q857FIY clarify 15344 ms
+25/40 Q-P5R7I2KZ clarify 9952 ms
+26/40 Q-KF5FBDIZ clarify 9547 ms
+27/40 Q-F1K4SEQW clarify 12512 ms
+28/40 Q-AEVLL1O2 clarify 13830 ms
+29/40 Q-EGWKMMK3 clarify 30353 ms
+30/40 Q-EZ84TPSW clarify 36081 ms
+31/40 Q-CKQ8UO0K clarify 17160 ms
+32/40 Q-DHPTAIUS clarify 15761 ms
+33/40 Q-M5PD88YP clarify 14249 ms
+34/40 Q-3F8Z8VH6 clarify 7533 ms
+35/40 Q-6KYHGJA0 clarify 16434 ms
+36/40 Q-1WYDM9S7 clarify 13752 ms
+37/40 Q-AZS7PWOJ clarify 26983 ms
+38/40 Q-WRKMWVWS clarify 20489 ms
+39/40 Q-7HVRA0UR clarify 19283 ms

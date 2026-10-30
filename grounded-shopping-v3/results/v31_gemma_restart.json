@@ -1,0 +1,24 @@
+{
+  "pid": 415455,
+  "command": [
+    "/home/shasank/.cache/r3-shopping/llama-b11982/llama-b11982/llama-server",
+    "-m",
+    "/home/shasank/.ollama/models/blobs/sha256-3646b4c147cd235a44d91df1546d3b7d8e29b547dbe4e1f80856419aa455e6fd",
+    "--alias",
+    "gemma4-e2b-q4_0",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8091",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "-ngl",
+    "all",
+    "--reasoning",
+    "off",
+    "--no-webui"
+  ],
+  "model_bytes": 3349514112
+}

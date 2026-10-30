@@ -1,0 +1,83 @@
+KEEP completed batch gemma/dev.jsonl
+BATCH COMPLETE gemma/dev.jsonl
+KEEP completed batch gemma/test.jsonl
+BATCH COMPLETE gemma/test.jsonl
+PRESERVED interrupted batch interrupted_attempts/lfm/dev
+1/40 Q-RXB8IWG9 clarify 8600 ms
+2/40 Q-CMQ3FPMX clarify 11809 ms
+3/40 Q-XQWWSYGH clarify 32312 ms
+4/40 Q-D05POKH6 refuse 6020 ms
+5/40 Q-Y9NLBBEV clarify 21825 ms
+6/40 Q-YG14JRUQ answer 12525 ms
+7/40 Q-IIFETJOE refuse 19190 ms
+8/40 Q-RANYU7GE clarify 7785 ms
+9/40 Q-2C3Q37ML clarify 11063 ms
+10/40 Q-B2YN4N72 clarify 28287 ms
+11/40 Q-YZLP9KRR clarify 18421 ms
+12/40 Q-UMO19NS5 clarify 15370 ms
+13/40 Q-UOYN6V5C clarify 11756 ms
+14/40 Q-IP1IGOII clarify 17857 ms
+15/40 Q-ZPN921HY clarify 20647 ms
+16/40 Q-ZUI0PLEJ clarify 10326 ms
+17/40 Q-7H7GW2B2 clarify 33545 ms
+18/40 Q-NMB578C9 clarify 9568 ms
+19/40 Q-0PTSKHTK clarify 17650 ms
+20/40 Q-UWWAQR9T clarify 13297 ms
+21/40 Q-KG0KEE41 clarify 11110 ms
+22/40 Q-X48IIMR8 clarify 6801 ms
+23/40 Q-KXM3IIAY clarify 28511 ms
+24/40 Q-9Q857FIY refuse 6446 ms
+25/40 Q-P5R7I2KZ clarify 7700 ms
+26/40 Q-KF5FBDIZ clarify 9409 ms
+27/40 Q-F1K4SEQW clarify 12161 ms
+28/40 Q-AEVLL1O2 clarify 13659 ms
+29/40 Q-EGWKMMK3 clarify 38312 ms
+30/40 Q-EZ84TPSW clarify 35579 ms
+31/40 Q-CKQ8UO0K clarify 18385 ms
+32/40 Q-DHPTAIUS clarify 10444 ms
+33/40 Q-M5PD88YP clarify 21526 ms
+34/40 Q-3F8Z8VH6 clarify 7325 ms
+35/40 Q-6KYHGJA0 clarify 16253 ms
+36/40 Q-1WYDM9S7 clarify 14156 ms
+37/40 Q-AZS7PWOJ clarify 27573 ms
+38/40 Q-WRKMWVWS clarify 23501 ms
+39/40 Q-7HVRA0UR clarify 31293 ms
+40/40 Q-WXOEQ8Q1 clarify 15843 ms
+================================================================
+R3 Grounded Shopping Assistant — score on 40 questions
+================================================================
+PRIMARY SCORE            : 0.0800   (best 1.0, can be negative)
+Action accuracy          : 0.200
+Refusal  P/R/F1          : 0.000 / 0.000 / 0.000
+Clarify  P/R/F1          : 0.222 / 1.000 / 0.364
+Grounded (action right)  : 0.000
+Helpfulness (action right): 0.000
+Hallucinated prices      : 0  (penalty -0.0 total, -0.0000 on the mean)
+Latency ms mean/p95      : 17096.14 / 33646.62
+Tokens mean in/out       : 22871.25 / 1873.17
+Score by question type   :
+   answer_attribute             +0.000  (n=3)
+   answer_compare               +0.000  (n=1)
+   answer_filter                +0.000  (n=3)
+   answer_lookup                +0.000  (n=9)
+   answer_policy                +0.000  (n=4)
+   answer_superlative           +0.000  (n=2)
+   clarify_ambiguous            +0.400  (n=8)
+   refuse_out_of_catalogue      +0.000  (n=6)
+   refuse_policy_gap            +0.000  (n=1)
+   refuse_unanswerable          +0.000  (n=3)
+
+JSON report written to /home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/lfm/dev/score.json  (+ score_details.jsonl)
+BATCH COMPLETE lfm/dev.jsonl
+1/150 Q-PMOBW5ZL clarify 46247 ms
+2/150 Q-4AMB0TDK clarify 8507 ms
+3/150 Q-ZXL3DBL9 clarify 11300 ms
+4/150 Q-0EI6RR8D clarify 14155 ms
+5/150 Q-GOIAHM1E clarify 15704 ms
+6/150 Q-89KF4L3S clarify 23798 ms
+7/150 Q-D4ASFWGU clarify 14549 ms
+8/150 Q-WYBI6N69 clarify 15087 ms
+9/150 Q-TLYLNMJ9 clarify 16668 ms
+10/150 Q-AT5RUPZU clarify 35381 ms
+11/150 Q-LUUDDHXJ clarify 21845 ms
+12/150 Q-CSR04HLM clarify 10540 ms

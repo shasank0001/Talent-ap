@@ -1,6 +1,6 @@
 # V3.1 update proposal
 
-Status: **documented, not implemented**. Preserve `v2.1-baseline` and `v3.0-experiment`; implement future changes on `v3.1-contract-fixes` in small reversible commits. The selected V2.1 application/submission remains intact. Improvements below are hypotheses to test, not claimed results.
+Status: **candidate implemented; evaluation stopped at user request after 230 completed turns**. See [the implementation record](V3_1_IMPLEMENTATION.md) and `grounded-shopping-v3/results/v31_contracts/` for recorded evidence. Preserve `v2.1-baseline` and `v3.0-experiment`; implement future changes on `v3.1-contract-fixes` in small reversible commits. The selected V2.1 application/submission remains intact. Improvements below are hypotheses to test, not claimed results.
 
 ## Intended execution
 

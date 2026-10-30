@@ -1,0 +1,47 @@
+{
+  "version": "3.1",
+  "utc": "2026-10-30T02:13:25.526607+00:00",
+  "git_commit": "e1b805310fbc2f63d4d5ba9ef55abb0bfd55e115",
+  "runtime_and_data": {
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/run.py": "448e33256bcc3a7e4b6bcab48cb59437b15c9b35eb5a2aec3f31dd000e58f9c5",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/__init__.py": "aca02c52b8fc9e00a9bccb2c9584f069c218a6e01c11c0d8b82adfe238040720",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/agent.py": "cc26565e15af6a648ac72ddfb2f4c37e5bd2e5a90a82fe16ed00cdd73bab0be1",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/catalogue.py": "e7d9eeab35f5c622ee9f0e14933676736b335562c7255a5245ced6e843dfc871",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/model.py": "2bd770a8e5d0209dfe01480cd13169cd7bdb8bd6a4900e0e07989a23e6c55db4",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/prompts.py": "dcbb73fa283fa6837b99b927a7e6f3ec1718e936e83a20744c92663800a9dd61",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/schema.py": "558c442c78a156a084fa829f81e4d4cedbbf762e1e68c8498437762938c50ec8",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/shopagent/tools.py": "32d8b50973947fbfd21cf4ead4e12b6ea7d8241ecee5e7463963a0e866ac8f88",
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/catalogue.jsonl": "575c8f63909650001a1098321118fdd5acd2682f5948cefc702ece8a9a17e2ea",
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/policy.md": "300e0997b4fbdd03a3d19b46f1324266399b4f513be07fa995648a9f446b53c6"
+  },
+  "evaluation_files": {
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev.csv": "7cc88812bf54ff1786f9637fc51a69a88db71d079ec06c082adbd7b9a99ab5ea",
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_test.csv": "07741690f52595e55d8f2d43d3c526367180f5de67ab64675805874ea5216078",
+    "/home/shasank/shasank/Hackathons/talent ap/phase-20261024124600-R3_Grounded_Shopping_Assistant_v1_0/R3_Grounded_Shopping_Assistant/data/questions_dev_truth.jsonl": "cb4ae5d4854442803245c63e1ae72847cf0b5952e297fb7f05aafc0af96b19dc",
+    "/home/shasank/shasank/Hackathons/talent ap/annotation/results/test_provisional_truth.jsonl": "9e4355701181b840faab3505a1b9319f8144c27c6581d56002b4544f0f4a84c9",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/independent_tests/questions.csv": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/independent_tests/expectations.jsonl": "0854e491d64a02f5b3ca4101c05bc30b6e93e1cf9e1993e51059e204a3201bf4",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/heldout_v31/questions.csv": "83a643a718815c331ff934faaabf2fe0cc034819c66016523f5b82c69467857e",
+    "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/heldout_v31/expectations.jsonl": "56b9389db3858b199a57ca3d642f76ca80d65c59aef3c28750048b1fca61f727"
+  },
+  "configs": [
+    "gemma",
+    "lfm",
+    "hybrid"
+  ],
+  "alternate_reviewer": "hybrid_gemma_review on dev and heldout only",
+  "unit_tests_passed": 38,
+  "max_rounds": 6,
+  "max_tools": 12,
+  "max_reviews": 2,
+  "transport_attempts": 2,
+  "max_tokens_per_call": 900,
+  "thinking": false,
+  "temperature": {
+    "gemma": 0,
+    "lfm": 0.1
+  },
+  "provisional_test_reference_is_official": false,
+  "heldout_provenance": "AI-authored before inference; withheld from implementer; AI review, not human evaluation",
+  "preflight": "Iterative smoke probes preceded this freeze; not held-out evidence."
+}

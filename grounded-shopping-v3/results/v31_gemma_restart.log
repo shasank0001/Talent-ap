@@ -1,0 +1,13 @@
+0.00.346.435 I srv  llama_server: initializing ...
+0.00.346.467 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.347.913 I srv  init_listene: The UI is disabled
+0.00.347.918 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.348.041 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.349.838 I srv    load_model: loading model '/home/shasank/.ollama/models/blobs/sha256-3646b4c147cd235a44d91df1546d3b7d8e29b547dbe4e1f80856419aa455e6fd'
+0.01.105.892 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.105.924 W load: control-looking token:     50 '<|tool_response>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.109.607 W load: '</s>' is a normal token here, removing it from EOG list
+0.06.006.052 I cmn          init: llama threadpool init, n_threads = 3
+0.06.089.100 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.06.097.773 I srv  server_run_i: model loaded
+0.06.097.789 I srv  server_on_li: listening on http://127.0.0.1:8091

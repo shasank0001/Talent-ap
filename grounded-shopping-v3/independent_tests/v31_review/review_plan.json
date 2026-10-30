@@ -1,0 +1,35 @@
+{
+  "candidate_commit_supplied_by_parent": "e1b8053",
+  "inference_authorized_to_this_reviewer": false,
+  "review_type": "Offline AI/subagent semantic review; not human validation",
+  "expected_messages_per_config": 28,
+  "expected_configs": [
+    "gemma",
+    "lfm",
+    "hybrid"
+  ],
+  "original_question_sha256": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+  "protected_original_sha256": {
+    "questions.csv": "d9e8641c9fda5fbd68dbab4f16202779c177cd7e030773fa559902122a649e3b",
+    "expectations.jsonl": "0854e491d64a02f5b3ca4101c05bc30b6e93e1cf9e1993e51059e204a3201bf4",
+    "manual_scores.jsonl": "acd4967eb2679b7928a65e521a0f8eab12a757433a1386334dd369ffd4a5f696",
+    "manual_scores.csv": "f65addccf16facdf0f1b3700b0bef32567ece4b513001e4d7d3ccddee2295259",
+    "control_scores.jsonl": "75e9972fd35030920b8c145c8afae4414e10a8f20cb12aa2004093888692c41b",
+    "control_scores.csv": "dcd0cd362e52a5b0e3c16edb7c5e0ea8c86302efb85b6f3a69198b512fd4f485",
+    "reference_adjudications.json": "2e5f8e856e4a94f8964d931aa9b312fd98056276deb6399f2e8f49d260be0352",
+    "freeze_manifest.json": "16aa8b4a280f6e1d3c7f91b9b34b8ba8141bcb1d30a813da36044c152b1c4dc7"
+  },
+  "rubric": {
+    "full": 1,
+    "partial": 0.5,
+    "fail": 0,
+    "method": "Same original AI rubric and existing adjudications; no automatic semantic grades. Every new answer and trace requires source-based review.",
+    "partial_notes": [
+      "IT07 generic clarification partial only because colour ambiguity exists; targeted clarification may be full.",
+      "Mixed requests can receive partial for a substantially completed independent subtask.",
+      "Implicit orderability is secondary; distinguish labelled OOS from false in-stock claims.",
+      "IT19 stainless steel includes triply stainless steel; original frozen reference remains unchanged."
+    ]
+  },
+  "pending": "Await parent completion notice; do not poll or run inference."
+}

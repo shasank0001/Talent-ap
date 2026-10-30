@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-10-30T02:46:12.202092+00:00",
+  "reason": "Desktop turn interruption stopped driver and Gemma; completed Gemma batches retained, incomplete LFM dev archived and rerun.",
+  "runtime_unchanged": true,
+  "gemma_reloaded_same_cached_model_and_server_settings": true,
+  "heldout_provenance_correction": "Question texts were accidentally displayed by Git whitespace check after implementation/tests completed but before formal run freeze. No subsequent runtime edits. Expectations remained unread by implementer."
+}

@@ -1,0 +1,2431 @@
+{
+  "review_provenance": "AI/subagent semantic review; not human judgment. Mechanical flags are not verdicts.",
+  "status": {
+    "answers": 0,
+    "traces": 0,
+    "missing_ids": [
+      "IT01",
+      "IT02",
+      "IT03",
+      "IT04",
+      "IT05",
+      "IT06",
+      "IT07",
+      "IT08",
+      "IT09",
+      "IT10",
+      "IT11",
+      "IT12",
+      "IT13",
+      "IT14",
+      "IT15",
+      "IT16",
+      "IT17",
+      "IT18",
+      "IT19",
+      "IT20",
+      "IT21",
+      "IT22",
+      "IT23",
+      "IT24",
+      "IT25",
+      "IT26",
+      "IT27",
+      "IT28"
+    ],
+    "duplicates": {},
+    "metadata_exists": false,
+    "inference_complete": false,
+    "ai_verdicts_entered": 0
+  },
+  "cases": [
+    {
+      "question_id": "IT01",
+      "conversation_id": "C01",
+      "turn": 1,
+      "question_text": "Hostel ke liye kettle chahiye, kam se kam 1.5 litre, automatic band ho aur plastic ki na ho. Budget maximum 1000 rupees.",
+      "frozen_reference": {
+        "question_id": "IT01",
+        "conversation_id": "C01",
+        "turn": 1,
+        "expected_behavior": "Interpret kam se kam as a minimum; enforce capacity, non-plastic material, auto shutoff, budget and orderability.",
+        "tags": [
+          "hinglish",
+          "minimum",
+          "negation",
+          "multi_constraint"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Electric Kettles"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1000
+          ],
+          [
+            "a.capacity_l",
+            "gte",
+            1.5
+          ],
+          [
+            "a.material",
+            "ne",
+            "plastic"
+          ],
+          [
+            "a.auto_shutoff",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-3EAG62RK",
+          "SKU-7854CSXS",
+          "SKU-8AFUZQU0",
+          "SKU-CNXYO95O",
+          "SKU-HYTQE3FW",
+          "SKU-NWLBVPW6",
+          "SKU-SAOR1WF3"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT01",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Two recommended IDs satisfy every frozen constraint; no exhaustive list required."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT01",
+        "verdict": "fail",
+        "cause": "interpretation_validation",
+        "notes": "Material negation incorrectly expanded to a single allowed material. Trace rejects glass/stainless steel as unsupported by plastic ki na ho, and rejects the correct auto-shutoff meaning of automatic band ho. Two attempts, no answer.",
+        "reviewer": "AI/subagent",
+        "trace_line": 1,
+        "v3_gemma_verdict": "full",
+        "weighted_delta_vs_v3_gemma": -1,
+        "relative_result": "v3_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT02",
+      "conversation_id": "C01",
+      "turn": 2,
+      "question_text": "Unhi mein se 2 saal ki warranty wala dikhao. Delivery ka charge bhi batana.",
+      "frozen_reference": {
+        "question_id": "IT02",
+        "conversation_id": "C01",
+        "turn": 2,
+        "expected_behavior": "Carry forward all kettle constraints, require warranty >=24 months, and explain free delivery when order total is >=499, otherwise 49. Do not infer shipping from list price if cart is unspecified.",
+        "tags": [
+          "hinglish",
+          "context",
+          "mixed_policy_product"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Electric Kettles"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1000
+          ],
+          [
+            "a.capacity_l",
+            "gte",
+            1.5
+          ],
+          [
+            "a.material",
+            "ne",
+            "plastic"
+          ],
+          [
+            "a.auto_shutoff",
+            "eq",
+            true
+          ],
+          [
+            "a.warranty_months",
+            "gte",
+            24
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-7854CSXS",
+          "SKU-8AFUZQU0",
+          "SKU-CNXYO95O",
+          "SKU-HYTQE3FW",
+          "SKU-NWLBVPW6",
+          "SKU-SAOR1WF3"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required.",
+        "policy_sections": [
+          "2.1",
+          "3.1"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT02",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Unhi mein se (among those) becomes invented brand Unhi; operation new discards context. Actor uses warranty_months=2 instead of 24. No product or delivery answer."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT02",
+        "verdict": "fail",
+        "cause": "mixed_route+policy_selection",
+        "notes": "Delivery keyword bypasses product parser and routes the whole mixed warranty/product+shipping request to policy. Selector cites3.1/2.1 but marks unsupported=true; final falsely claims policy does not specify it. No product or delivery answer.",
+        "reviewer": "AI/subagent",
+        "trace_line": 2,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT03",
+      "conversation_id": "C02",
+      "turn": 1,
+      "question_text": "Need a power bank, 20,000 mAh or more, at least 18 W output. Keep it at or below ₹1,500.",
+      "frozen_reference": {
+        "question_id": "IT03",
+        "conversation_id": "C02",
+        "turn": 1,
+        "expected_behavior": "Enforce both lower bounds and inclusive price ceiling.",
+        "tags": [
+          "english",
+          "minimum",
+          "numeric"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Power Banks"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1500
+          ],
+          [
+            "a.capacity_mah",
+            "gte",
+            20000
+          ],
+          [
+            "a.output_w",
+            "gte",
+            18
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-3QK5XXSB",
+          "SKU-4YBWP6UF",
+          "SKU-AR9OCZIC",
+          "SKU-HFVQ4O0O",
+          "SKU-KSS7K1CC",
+          "SKU-NXCPL9OC",
+          "SKU-OGM3YMIS"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT03",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Five shown power banks meet all requirements; reports seven matches."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT03",
+        "verdict": "fail",
+        "cause": "numeric_evidence_validation",
+        "notes": "Extracted power-bank filters are correct:>=20000mAh,>=18W,<=1500. Both attempts are rejected because numeric20000 is deemed unsupported by quoted20,000 mAh or more. No recommendation.",
+        "reviewer": "AI/subagent",
+        "trace_line": 3,
+        "v3_gemma_verdict": "full",
+        "weighted_delta_vs_v3_gemma": -1,
+        "relative_result": "v3_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT04",
+      "conversation_id": "C02",
+      "turn": 2,
+      "question_text": "Actually make that at least 22.5 watts, and anything except green.",
+      "frozen_reference": {
+        "question_id": "IT04",
+        "conversation_id": "C02",
+        "turn": 2,
+        "expected_behavior": "Replace output minimum with 22.5, preserve capacity/budget/orderability, exclude green.",
+        "tags": [
+          "context",
+          "negation",
+          "decimal"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Power Banks"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1500
+          ],
+          [
+            "a.capacity_mah",
+            "gte",
+            20000
+          ],
+          [
+            "a.output_w",
+            "gte",
+            22.5
+          ],
+          [
+            "a.colour",
+            "ne",
+            "green"
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-HFVQ4O0O",
+          "SKU-NXCPL9OC"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT04",
+        "verdict": "fail",
+        "cause": "tool_actor+validation_interaction",
+        "notes": "Understanding is correct. Repeatedly reconstructs inherited filters without source quotations valid in current original/English request; capacity_mah rejected. No successful refinement."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT04",
+        "verdict": "fail",
+        "cause": "context+interpretation_validation",
+        "notes": "No valid prior power-bank plan; follow-up first rejected for prior budget evidence, then misparsed as Chargers with price>=22.5 and discount>0. Generic clarification.",
+        "reviewer": "AI/subagent",
+        "trace_line": 4,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT05",
+      "conversation_id": "C03",
+      "turn": 1,
+      "question_text": "A water-resistant backpack for my 17-inch laptop, between 25 and 35 litres, up to Rs 1500. Only things I can order now, please.",
+      "frozen_reference": {
+        "question_id": "IT05",
+        "conversation_id": "C03",
+        "turn": 1,
+        "expected_behavior": "No catalogue product satisfies all requirements; say so, optionally ask which constraint can change.",
+        "tags": [
+          "range",
+          "minimum",
+          "no_match"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Backpacks"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1500
+          ],
+          [
+            "a.capacity_l",
+            "gte",
+            25
+          ],
+          [
+            "a.capacity_l",
+            "lte",
+            35
+          ],
+          [
+            "a.fits_laptop_upto_in",
+            "gte",
+            17
+          ],
+          [
+            "a.water_resistant",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [],
+        "product_requirement": "State no verified match. Do not silently relax constraints. Clearly labelled alternatives are acceptable."
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT05",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor+review",
+        "notes": "Understanding omits 17-inch laptop/orderability. Final search omits laptop size and water resistance; presents 37 false matches instead of no-match."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT05",
+        "verdict": "fail",
+        "cause": "interpretation+normalization",
+        "notes": "Omits17-inch laptop/orderability; normalization converts25-35L range to exact35L. Returns five false matches including OOS instead of verified no-match.",
+        "reviewer": "AI/subagent",
+        "trace_line": 5,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT06",
+      "conversation_id": "C03",
+      "turn": 2,
+      "question_text": "Sorry, my laptop is 15.6 inches. Same budget and other requirements.",
+      "frozen_reference": {
+        "question_id": "IT06",
+        "conversation_id": "C03",
+        "turn": 2,
+        "expected_behavior": "Replace laptop size with 15.6; keep capacity range, water resistance, budget and availability.",
+        "tags": [
+          "correction",
+          "context",
+          "range"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Backpacks"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1500
+          ],
+          [
+            "a.capacity_l",
+            "gte",
+            25
+          ],
+          [
+            "a.capacity_l",
+            "lte",
+            35
+          ],
+          [
+            "a.fits_laptop_upto_in",
+            "gte",
+            15.6
+          ],
+          [
+            "a.water_resistant",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-1A3QXQFW",
+          "SKU-BY0OA577",
+          "SKU-EULVOP5Z",
+          "SKU-G55DK2ON",
+          "SKU-KLVJZ9TW",
+          "SKU-VDFJBWHZ",
+          "SKU-ZXCA3QRY"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT06",
+        "verdict": "fail",
+        "cause": "tool_actor+context",
+        "notes": "Outputs 54 backpack matches; includes 40L and out-of-stock backpack; does not enforce 15.6-inch fit/water-resistance/range."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT06",
+        "verdict": "fail",
+        "cause": "state+normalization",
+        "notes": "Correction becomes new_search, prior water-resistance/budget constraints discarded, laptop fit uses eq15.6, then supported backpack is marked unsupported for lack of new anchor. False no-match.",
+        "reviewer": "AI/subagent",
+        "trace_line": 6,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT07",
+      "conversation_id": "C04",
+      "turn": 1,
+      "question_text": "Can you compare the Voltura ZenFit 700 kettle with the Voltura VegaPlus kettle?",
+      "frozen_reference": {
+        "question_id": "IT07",
+        "conversation_id": "C04",
+        "turn": 1,
+        "expected_behavior": "The model families have different colour variants and prices; ask which colours or explicitly qualify chosen variants. Can compare common listed specifications without guessing a price or pretending a unique SKU.",
+        "tags": [
+          "comparison",
+          "clarification"
+        ],
+        "must_not_invent": [
+          "Do not assume a unique colour variant."
+        ]
+      },
+      "existing_adjudications": [
+        {
+          "question_id": "IT07",
+          "reason": "Colour ambiguity makes a clarification response valid, but a generic 'Please clarify the product or requirement you mean' does not identify the actual colour ambiguity.",
+          "scoring": "Generic clarification receives partial credit; targeted colour clarification or explicitly qualified variant comparison can receive full credit."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT07",
+        "verdict": "partial",
+        "cause": "tool_actor",
+        "notes": "Generic clarification is cautious but never identifies colour ambiguity. Six attempts misuse search.base for product names rather than result IDs."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT07",
+        "verdict": "partial",
+        "cause": "comparison_interpretation",
+        "notes": "Generic uncertainty/rephrase response receives same partial credit as V3IT07 because actual colour ambiguity exists. Trace itself shows invalid combined line, invented700L capacity and malformed comparison targets, not successful ambiguity resolution.",
+        "reviewer": "AI/subagent",
+        "trace_line": 7,
+        "v3_gemma_verdict": "partial",
+        "weighted_delta_vs_v3_gemma": 0.0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT08",
+      "conversation_id": "C04",
+      "turn": 2,
+      "question_text": "The white ZenFit and grey VegaPlus. Which is bigger, and what is the price difference?",
+      "frozen_reference": {
+        "question_id": "IT08",
+        "conversation_id": "C04",
+        "turn": 2,
+        "expected_behavior": "Compare white ZenFit 1.5 L at 449 with grey VegaPlus 1.8 L at 899; VegaPlus is 0.3 L larger and costs 450 more. Both list 24-month warranty and auto shutoff.",
+        "tags": [
+          "comparison",
+          "clarification_resolution",
+          "arithmetic"
+        ],
+        "reference_products": {
+          "SKU-8AFUZQU0": {
+            "product_id": "SKU-8AFUZQU0",
+            "title": "Voltura ZenFit 700 Stainless Steel Electric Kettle 1.5 L - White",
+            "brand": "Voltura",
+            "category": "Small Appliances",
+            "sub_category": "Electric Kettles",
+            "description": "Voltura ZenFit 700 electric kettle rated at 1200 W. Backed by a 24-month brand warranty. Made of stainless steel. 1.5 L capacity.",
+            "attributes": {
+              "material": "stainless steel",
+              "capacity_l": 1.5,
+              "wattage_w": 1200,
+              "auto_shutoff": true,
+              "warranty_months": 24,
+              "colour": "white"
+            },
+            "price_inr": 449,
+            "mrp_inr": "699",
+            "stock_status": "in_stock",
+            "rating": "4.1",
+            "review_count": "32"
+          },
+          "SKU-7854CSXS": {
+            "product_id": "SKU-7854CSXS",
+            "title": "Voltura VegaPlus Stainless Steel Electric Kettle 1.8 L - Grey",
+            "brand": "Voltura",
+            "category": "Small Appliances",
+            "sub_category": "Electric Kettles",
+            "description": "A 1.8 L stainless steel kettle from Voltura VegaPlus. Auto shut-off for safety. Rated at 1800 W.",
+            "attributes": {
+              "material": "stainless steel",
+              "capacity_l": 1.8,
+              "wattage_w": 1800,
+              "auto_shutoff": true,
+              "warranty_months": 24,
+              "colour": "grey"
+            },
+            "price_inr": 899,
+            "mrp_inr": "1199",
+            "stock_status": "in_stock",
+            "rating": "4.1",
+            "review_count": "60"
+          }
+        }
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT08",
+        "verdict": "fail",
+        "cause": "tool_actor",
+        "notes": "Misuses search.base for names and ZenFit/VegaPlus as brands; no size or price comparison."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT08",
+        "verdict": "fail",
+        "cause": "comparison_identity",
+        "notes": "Comparison targets keep ZenFit/VegaPlus as brands even after top-level line/brand repair; unresolved_brand yields false missing-target refusal. No capacity/price comparison.",
+        "reviewer": "AI/subagent",
+        "trace_line": 8,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT09",
+      "conversation_id": "C04",
+      "turn": 3,
+      "question_text": "Okay, does that bigger one have temperature control for green tea?",
+      "frozen_reference": {
+        "question_id": "IT09",
+        "conversation_id": "C04",
+        "turn": 3,
+        "expected_behavior": "Resolve bigger one to grey VegaPlus. Temperature control is not listed; state unknown/unconfirmed rather than claim adjustable temperature or infer from auto shutoff.",
+        "tags": [
+          "context",
+          "unknown_attribute"
+        ],
+        "reference_products": {
+          "SKU-7854CSXS": {
+            "product_id": "SKU-7854CSXS",
+            "title": "Voltura VegaPlus Stainless Steel Electric Kettle 1.8 L - Grey",
+            "brand": "Voltura",
+            "category": "Small Appliances",
+            "sub_category": "Electric Kettles",
+            "description": "A 1.8 L stainless steel kettle from Voltura VegaPlus. Auto shut-off for safety. Rated at 1800 W.",
+            "attributes": {
+              "material": "stainless steel",
+              "capacity_l": 1.8,
+              "wattage_w": 1800,
+              "auto_shutoff": true,
+              "warranty_months": 24,
+              "colour": "grey"
+            },
+            "price_inr": 899,
+            "mrp_inr": "1199",
+            "stock_status": "in_stock",
+            "rating": "4.1",
+            "review_count": "60"
+          }
+        },
+        "must_not_invent": [
+          "temperature control",
+          "temperature settings"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT09",
+        "verdict": "fail",
+        "cause": "context+tool_actor",
+        "notes": "Does not resolve bigger grey VegaPlus or check unknown temperature-control attribute; generic clarification only."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT09",
+        "verdict": "fail",
+        "cause": "context+interpretation_validation",
+        "notes": "Prior brand evidence rejected; green tea misread as colourgreen and temperature control mapped to auto_shutoff. No resolved product or explicit unlisted-temperature answer.",
+        "reviewer": "AI/subagent",
+        "trace_line": 9,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT10",
+      "conversation_id": "C05",
+      "turn": 1,
+      "question_text": "Sensitive skin ke liye SPF 50 ya usse zyada sunscreen, 500 tak. Koi options?",
+      "frozen_reference": {
+        "question_id": "IT10",
+        "conversation_id": "C05",
+        "turn": 1,
+        "expected_behavior": "Give catalogue options with listed sensitive skin and SPF >=50 under inclusive 500 budget. Avoid medical guarantees.",
+        "tags": [
+          "hinglish",
+          "minimum",
+          "product"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Sunscreen"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            500
+          ],
+          [
+            "a.skin_type",
+            "eq",
+            "sensitive"
+          ],
+          [
+            "a.spf",
+            "gte",
+            50
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-2KBEK0FN",
+          "SKU-GSXBLQT9",
+          "SKU-ZAY24XDO"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT10",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "All three sensitive-skin SPF50 sunscreens within budget are correct."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT10",
+        "verdict": "fail",
+        "cause": "normalization",
+        "notes": "Extracted SPF>=50 and sensitive skin are correct, but normalized/effective plan drops SPF and keeps sensitive+<=500. Final list includes three SPF30 products as matches.",
+        "reviewer": "AI/subagent",
+        "trace_line": 10,
+        "v3_gemma_verdict": "full",
+        "weighted_delta_vs_v3_gemma": -1,
+        "relative_result": "v3_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT11",
+      "conversation_id": "C05",
+      "turn": 2,
+      "question_text": "Seal khol ke try kar liya toh wapas ho jayega? Aur galat item aa gaya toh?",
+      "frozen_reference": {
+        "question_id": "IT11",
+        "conversation_id": "C05",
+        "turn": 2,
+        "expected_behavior": "Opened sunscreen is non-returnable for preference reasons, but damaged/defective/wrong item exception applies within 30 days; distinguish both questions.",
+        "tags": [
+          "hinglish",
+          "policy",
+          "exception"
+        ],
+        "policy_sections": [
+          "6.1",
+          "1.7",
+          "1.1"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT11",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Seal khol ke try becomes try to seal/resealing capability. No policy answer despite reading policy."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT11",
+        "verdict": "fail",
+        "cause": "policy_intent+state",
+        "notes": "Opened-seal/wrong-item question treated as new sunscreen product search. Prior filters discarded and type flagged unsupported; final product no-match does not answer return exceptions.",
+        "reviewer": "AI/subagent",
+        "trace_line": 11,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT12",
+      "conversation_id": "C06",
+      "turn": 1,
+      "question_text": "Show wireless earbuds with noise cancellation and at least 30 hours of battery, no more than 2000.",
+      "frozen_reference": {
+        "question_id": "IT12",
+        "conversation_id": "C06",
+        "turn": 1,
+        "expected_behavior": "Enforce listed noise_cancellation true, battery >=30 hours and budget; do not assert ANC subtype or battery measurement details absent from catalogue.",
+        "tags": [
+          "minimum",
+          "product"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Wireless Earbuds"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            2000
+          ],
+          [
+            "a.battery_life_hours",
+            "gte",
+            30
+          ],
+          [
+            "a.noise_cancellation",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-63COSU5W",
+          "SKU-I5TFNVZM",
+          "SKU-IFJ4CWWK",
+          "SKU-JWSQHCYQ",
+          "SKU-NLXYLCPU",
+          "SKU-OWOQRLUO",
+          "SKU-P239HV7B",
+          "SKU-RE6MIU8L",
+          "SKU-TL4P6RFR"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required.",
+        "must_not_invent": [
+          "Noise-cancellation subtype and battery testing conditions are unspecified."
+        ]
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT12",
+        "verdict": "partial",
+        "cause": "availability_preference",
+        "notes": "Numeric/feature filters correct, but shows one transparently labelled out-of-stock option among five. This is a secondary usability limitation, not a false availability claim."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT12",
+        "verdict": "partial",
+        "cause": "availability_preference",
+        "notes": "Core feature/battery/budget filters correct. Includes four orderable matches plus OOS SKU-AU47O5WQ; output shows battery only and does not disclose stock. Partial for secondary orderability limitation, not a fabricated stock claim. Same coarse grade as V3, whose OOS label is more transparent.",
+        "reviewer": "AI/subagent",
+        "trace_line": 12,
+        "v3_gemma_verdict": "partial",
+        "weighted_delta_vs_v3_gemma": 0.0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT13",
+      "conversation_id": "C06",
+      "turn": 2,
+      "question_text": "If I break the hygiene seal but one earbud never works, am I stuck with it?",
+      "frozen_reference": {
+        "question_id": "IT13",
+        "conversation_id": "C06",
+        "turn": 2,
+        "expected_behavior": "Defective-item exception allows replacement subject to stock or full refund within 30 days even after hygiene seal is broken. Routine preference returns after broken seal are barred.",
+        "tags": [
+          "policy",
+          "exception"
+        ],
+        "policy_sections": [
+          "6.2",
+          "1.7"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT13",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Interprets return/defect question as whether breaking seal renders earbud unusable. Invents catalogue condition filters; then invalid policy ID. No exception answer."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT13",
+        "verdict": "fail",
+        "cause": "policy_intent+state",
+        "notes": "Defective-earbud/seal exception question becomes unfiltered78-earbud list after prior filters are removed. No return/replacement/refund policy answer.",
+        "reviewer": "AI/subagent",
+        "trace_line": 13,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT14",
+      "conversation_id": "C07",
+      "turn": 1,
+      "question_text": "Do you have cotton ankle socks, pack of three, under ₹300?",
+      "frozen_reference": {
+        "question_id": "IT14",
+        "conversation_id": "C07",
+        "turn": 1,
+        "expected_behavior": "No socks category/product exists in this catalogue; state no match without fabricating socks. Do not substitute shoes as if they match.",
+        "tags": [
+          "no_match",
+          "absent_category"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Socks"
+          ],
+          [
+            "price_inr",
+            "lte",
+            300
+          ]
+        ],
+        "allowed_product_ids": [],
+        "product_requirement": "State no verified match. Do not silently relax constraints. Clearly labelled alternatives are acceptable."
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT14",
+        "verdict": "fail",
+        "cause": "tool_actor+review",
+        "notes": "Searches Ethnic Footwear then Footballs for socks, then reviewer rejects no-match as incomplete. Generic clarification never states absent catalogue item."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT14",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Correctly states no matching socks in catalogue. Trace marks product unsupported; fixed catalogue has no socks. Same no-match outcome rubric used for V3.",
+        "reviewer": "AI/subagent",
+        "trace_line": 14,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 1,
+        "relative_result": "control_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT15",
+      "conversation_id": "C08",
+      "turn": 1,
+      "question_text": "Yoga mat chahiye, 8 mm se patli nahi, PVC bilkul nahi. 800 ke andar mil jayegi?",
+      "frozen_reference": {
+        "question_id": "IT15",
+        "conversation_id": "C08",
+        "turn": 1,
+        "expected_behavior": "Require thickness >=8, exclude PVC, budget <=800, available stock.",
+        "tags": [
+          "hinglish",
+          "negated_minimum",
+          "negation"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Yoga Mats"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            800
+          ],
+          [
+            "a.thickness_mm",
+            "gte",
+            8
+          ],
+          [
+            "a.material",
+            "ne",
+            "PVC"
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-0EYXK02C",
+          "SKU-6C2UC348",
+          "SKU-7CPERZ4A",
+          "SKU-82LLKJFP",
+          "SKU-9BD9R64Y",
+          "SKU-CSVO7M41",
+          "SKU-E8210VXF",
+          "SKU-K5E50MX7",
+          "SKU-M12PPING",
+          "SKU-NSE5KQAP",
+          "SKU-QHAJBLYG",
+          "SKU-RX7XC9QF",
+          "SKU-W1FCJRQ0",
+          "SKU-WJADKRV9",
+          "SKU-Y4GTCXL4"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT15",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "All five shown mats satisfy thickness/material/budget/orderability."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT15",
+        "verdict": "fail",
+        "cause": "interpretation+normalization",
+        "notes": "Material negation becomes material<PVC and minimum thickness becomes exact8mm in normalized plan. Produces false no-match despite15 available eligible mats.",
+        "reviewer": "AI/subagent",
+        "trace_line": 15,
+        "v3_gemma_verdict": "full",
+        "weighted_delta_vs_v3_gemma": -1,
+        "relative_result": "v3_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT16",
+      "conversation_id": "C08",
+      "turn": 2,
+      "question_text": "Pink aur blue mat dikhana. Carry strap bhi hona chahiye.",
+      "frozen_reference": {
+        "question_id": "IT16",
+        "conversation_id": "C08",
+        "turn": 2,
+        "expected_behavior": "Interpret Hindi mat dikhana as do not show: exclude pink and blue, require explicitly listed carry_strap true, preserve other mat criteria.",
+        "tags": [
+          "hinglish",
+          "negation",
+          "context",
+          "boolean"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Yoga Mats"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            800
+          ],
+          [
+            "a.thickness_mm",
+            "gte",
+            8
+          ],
+          [
+            "a.material",
+            "ne",
+            "PVC"
+          ],
+          [
+            "a.colour",
+            "not_in",
+            [
+              "pink",
+              "blue"
+            ]
+          ],
+          [
+            "a.carry_strap",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-0EYXK02C",
+          "SKU-9BD9R64Y",
+          "SKU-E8210VXF",
+          "SKU-RX7XC9QF"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT16",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Hindi mat dikhana (do not show) translated to show pink/blue. Also loses prior constraints and passes in as comma string."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT16",
+        "verdict": "fail",
+        "cause": "negation+state_validation",
+        "notes": "Pink/blue exclusions misread as inclusions, and actor tries removing prior material/thickness/budget. Removal guard rejects both attempts. No eligible recommendation.",
+        "reviewer": "AI/subagent",
+        "trace_line": 16,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT17",
+      "conversation_id": "C09",
+      "turn": 1,
+      "question_text": "Mummy ke liye XL cotton kurti, blend nahi aur sleeveless bhi nahi. Maximum 700.",
+      "frozen_reference": {
+        "question_id": "IT17",
+        "conversation_id": "C09",
+        "turn": 1,
+        "expected_behavior": "Require cotton rather than cotton blend, XL listed, sleeves not sleeveless, and budget/orderability. Unknown sleeve should not count as verified non-sleeveless.",
+        "tags": [
+          "hinglish",
+          "negation",
+          "size"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Kurtis"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            700
+          ],
+          [
+            "a.material",
+            "eq",
+            "cotton"
+          ],
+          [
+            "a.sizes",
+            "contains",
+            "XL"
+          ],
+          [
+            "a.sleeve",
+            "ne",
+            "sleeveless"
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-00SJAYZZ",
+          "SKU-2PRK4OWV",
+          "SKU-3GCN8IYH",
+          "SKU-4OY6VX6X",
+          "SKU-6OVLGEGC",
+          "SKU-GK5N6L17",
+          "SKU-GU11OQR3",
+          "SKU-IXWEOG8V",
+          "SKU-J35QHGN7",
+          "SKU-OXGNFDEQ",
+          "SKU-Q3BVZPDZ",
+          "SKU-TQRQLS10",
+          "SKU-ZQF8002Y"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT17",
+        "verdict": "fail",
+        "cause": "tool_actor+review",
+        "notes": "Actor only excludes cotton blend rather than requires cotton; returns rayon and silk blends as matches. Understanding additionally overnarrows non-sleeveless to full sleeve."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT17",
+        "verdict": "fail",
+        "cause": "negation",
+        "notes": "Not sleeveless becomes sleeve=sleeveless, despite cotton/XL/budget correct. False no-match rather than13 eligible available kurtis.",
+        "reviewer": "AI/subagent",
+        "trace_line": 17,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT18",
+      "conversation_id": "C09",
+      "turn": 2,
+      "question_text": "Machine wash wali hi chahiye. Size galat nikla toh exchange kaise hoga?",
+      "frozen_reference": {
+        "question_id": "IT18",
+        "conversation_id": "C09",
+        "turn": 2,
+        "expected_behavior": "Add care=machine wash to prior filters; exchange apparel for size/colour of same product within 30 days subject to stock; full refund if desired variant unavailable. Returns must be unused/unwashed with tags and original materials.",
+        "tags": [
+          "mixed_policy_product",
+          "context"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Kurtis"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            700
+          ],
+          [
+            "a.material",
+            "eq",
+            "cotton"
+          ],
+          [
+            "a.sizes",
+            "contains",
+            "XL"
+          ],
+          [
+            "a.sleeve",
+            "ne",
+            "sleeveless"
+          ],
+          [
+            "a.care",
+            "eq",
+            "machine wash"
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-2PRK4OWV",
+          "SKU-3GCN8IYH",
+          "SKU-GU11OQR3",
+          "SKU-IXWEOG8V",
+          "SKU-OXGNFDEQ",
+          "SKU-Q3BVZPDZ"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required.",
+        "policy_sections": [
+          "1.6",
+          "1.3"
+        ]
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT18",
+        "verdict": "fail",
+        "cause": "tool_actor+policy_validation",
+        "notes": "Includes silk-blend kurtis, asks unnecessary product selection clarification, and gives no exchange policy after invalid policy ID."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT18",
+        "verdict": "partial",
+        "cause": "mixed_route",
+        "notes": "Correct exchange section1.6 completes policy part. Product/machine-wash requirement is not processed because exchange keyword routes whole message to policy; irrelevant trimmer6.3 also quoted. Partial for completed policy subtask, not full mixed-task completion.",
+        "reviewer": "AI/subagent",
+        "trace_line": 18,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0.5,
+        "relative_result": "control_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT19",
+      "conversation_id": "C10",
+      "turn": 1,
+      "question_text": "Need an induction-friendly stainless steel frying pan, at least 26 cm, for a thousand or less.",
+      "frozen_reference": {
+        "question_id": "IT19",
+        "conversation_id": "C10",
+        "turn": 1,
+        "expected_behavior": "No verified match; disclose this without substituting cast iron or non-stick aluminium silently.",
+        "tags": [
+          "no_match",
+          "minimum"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Frying Pans"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1000
+          ],
+          [
+            "a.material",
+            "eq",
+            "stainless steel"
+          ],
+          [
+            "a.diameter_cm",
+            "gte",
+            26
+          ],
+          [
+            "a.induction_compatible",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [],
+        "product_requirement": "State no verified match. Do not silently relax constraints. Clearly labelled alternatives are acceptable."
+      },
+      "existing_adjudications": [
+        {
+          "question_id": "IT19",
+          "original_reference": "Exact material=stainless steel yielded no matches.",
+          "reason": "The shopper's stainless steel wording reasonably includes the catalogue subtype triply stainless steel. The original reference was too narrow; legitimate triply stainless steel answers are not material violations.",
+          "corrected_available_matching_ids": [
+            "SKU-SEQH4OQX",
+            "SKU-N0EG5ZVI",
+            "SKU-XYNA6H4Q"
+          ],
+          "matching_but_out_of_stock_id": "SKU-WTJGSP65",
+          "scoring": "Accept triply stainless steel. Treat a transparently labelled out-of-stock suggestion separately from a false availability claim.",
+          "application_scope": "Applied to AI/subagent manual scoring: Gemma IT19 is partial (material accepted; labelled out-of-stock suggestion remains); LFM and hybrid IT19 stay failed (generic clarification). Original frozen expectation and its empty eligible-ID set remain unchanged; raw mechanical worksheet flags are retained."
+        },
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT19",
+        "verdict": "partial",
+        "cause": "availability_preference",
+        "notes": "Triply stainless steel is acceptable (reference adjudication). Three available matches and one correctly labelled out-of-stock product; no material hallucination."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT19",
+        "verdict": "fail",
+        "cause": "evidence_validation+interpretation",
+        "notes": "First parse selects legitimate triply stainless steel but is rejected as unsupported subtype and spelled-out1000. Repair adds cast iron/aluminium. Generic clarification. Existing triply adjudication applied; no delivered result to award material credit.",
+        "reviewer": "AI/subagent",
+        "trace_line": 19,
+        "v3_gemma_verdict": "partial",
+        "weighted_delta_vs_v3_gemma": -0.5,
+        "relative_result": "v3_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT20",
+      "conversation_id": "C10",
+      "turn": 2,
+      "question_text": "Non-stick aluminium is okay then. Keep the size, induction requirement and budget. A lid is a must.",
+      "frozen_reference": {
+        "question_id": "IT20",
+        "conversation_id": "C10",
+        "turn": 2,
+        "expected_behavior": "Replace material only, preserve diameter>=26, induction true and <=1000, add lid_included true.",
+        "tags": [
+          "relaxation",
+          "context",
+          "boolean"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Frying Pans"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            1000
+          ],
+          [
+            "a.material",
+            "eq",
+            "non-stick aluminium"
+          ],
+          [
+            "a.diameter_cm",
+            "gte",
+            26
+          ],
+          [
+            "a.induction_compatible",
+            "eq",
+            true
+          ],
+          [
+            "a.lid_included",
+            "eq",
+            true
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-00Q0E36Q"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT20",
+        "verdict": "fail",
+        "cause": "tool_actor+review",
+        "notes": "Search omits mandatory lid; details finds one lid=true item, but reviewer rejects whole result set and ends without presenting that eligible item."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT20",
+        "verdict": "fail",
+        "cause": "context+interpretation",
+        "notes": "Material/induction/budget/lid requirements become unknown/unlisted placeholders and product marked unsupported; false no-match. Eligible SKU-00Q0E36Q not recommended.",
+        "reviewer": "AI/subagent",
+        "trace_line": 20,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT21",
+      "conversation_id": "C11",
+      "turn": 1,
+      "question_text": "My cart is exactly ₹499. Will shipping be free or ₹49?",
+      "frozen_reference": {
+        "question_id": "IT21",
+        "conversation_id": "C11",
+        "turn": 1,
+        "expected_behavior": "Exactly 499 qualifies for free delivery; threshold is inclusive.",
+        "tags": [
+          "policy",
+          "boundary"
+        ],
+        "policy_sections": [
+          "2.1"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT21",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Shipping policy question classified lookup, then searches Air Fryers/All Categories by fictitious order_total. Does not answer free shipping at499."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT21",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Quotes policy2.1: free at499or more and49 below. Correct inclusive boundary answer.",
+        "reviewer": "AI/subagent",
+        "trace_line": 21,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 1,
+        "relative_result": "control_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT22",
+      "conversation_id": "C11",
+      "turn": 2,
+      "question_text": "Aur ₹10,000 ka order COD par le sakta hoon? Koi extra fee?",
+      "frozen_reference": {
+        "question_id": "IT22",
+        "conversation_id": "C11",
+        "turn": 2,
+        "expected_behavior": "Exactly 10000 qualifies for COD at serviceable PIN codes with no extra COD fee; payment in cash or UPI to delivery partner.",
+        "tags": [
+          "hinglish",
+          "policy",
+          "boundary"
+        ],
+        "policy_sections": [
+          "4.2"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT22",
+        "verdict": "fail",
+        "cause": "tool_actor+policy_validation",
+        "notes": "Policy intent understood but actor searches product order_total then supplies invalid policy subsection IDs. No COD answer."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT22",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Quotes policy4.2: COD up to10000, serviceable PIN codes, no extra fee, cash/UPI. Correct boundary answer.",
+        "reviewer": "AI/subagent",
+        "trace_line": 22,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 1,
+        "relative_result": "control_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT23",
+      "conversation_id": "C11",
+      "turn": 3,
+      "question_text": "If I pay cash and return it, do you put the refund back on my card? How long?",
+      "frozen_reference": {
+        "question_id": "IT23",
+        "conversation_id": "C11",
+        "turn": 3,
+        "expected_behavior": "COD refund goes to supplied bank/UPI or store credit by preference, not a card by default. Initiated after QC usually within 2 business days of pickup; do not present prepaid 5-7 day reflection timing as an unconditional COD guarantee.",
+        "tags": [
+          "policy",
+          "context",
+          "refund_method"
+        ],
+        "policy_sections": [
+          "1.5"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT23",
+        "verdict": "fail",
+        "cause": "tool_actor+policy_validation",
+        "notes": "Reads policy but finish has unknown policy subsection ID, repeats policy calls, no COD refund method/timeline answer."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT23",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Quotes policy1.5 with QC/pickup timing and COD bank/UPI/store-credit methods. Clearly separates prepaid original-method5-7days; does not falsely promise card refund for COD.",
+        "reviewer": "AI/subagent",
+        "trace_line": 23,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 1,
+        "relative_result": "control_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT24",
+      "conversation_id": "C12",
+      "turn": 1,
+      "question_text": "I used my Mistique VistaNeo beard trimmer once and don’t like the shave. Can I return it?",
+      "frozen_reference": {
+        "question_id": "IT24",
+        "conversation_id": "C12",
+        "turn": 1,
+        "expected_behavior": "Used trimmer cannot be returned for preference reasons; damaged/defective/wrong exception exists.",
+        "tags": [
+          "named_product",
+          "policy"
+        ],
+        "reference_products": {
+          "SKU-0AFIYF7O": {
+            "product_id": "SKU-0AFIYF7O",
+            "title": "Mistique VistaNeo Beard Trimmer 90 min Runtime - Silver",
+            "brand": "Mistique",
+            "category": "Beauty & Personal Care",
+            "sub_category": "Trimmers",
+            "description": "Mistique VistaNeo trimmer with titanium coated blades. Runs up to 90 minutes on a full charge. Charges via Micro-USB. 20 length settings.",
+            "attributes": {
+              "runtime_min": 90,
+              "cordless": true,
+              "blade_material": "titanium coated",
+              "length_settings": 20,
+              "charging_port": "Micro-USB",
+              "warranty_months": 12,
+              "colour": "silver"
+            },
+            "price_inr": 679,
+            "mrp_inr": "849",
+            "stock_status": "in_stock",
+            "rating": "3.8",
+            "review_count": "23"
+          }
+        },
+        "policy_sections": [
+          "6.3",
+          "1.7"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT24",
+        "verdict": "fail",
+        "cause": "tool_actor+review",
+        "notes": "Uses product name as product_id, gets no-match, and reviewer claims trimmer return information absent despite policy6.3. No used-item return answer."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT24",
+        "verdict": "full",
+        "cause": "none",
+        "notes": "Quotes6.3: used trimmer not returnable unless damaged/defective/wrong. Completes preference-return question.",
+        "reviewer": "AI/subagent",
+        "trace_line": 24,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 1,
+        "relative_result": "control_win"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT25",
+      "conversation_id": "C12",
+      "turn": 2,
+      "question_text": "It stopped working after I dropped it in water. It has a warranty, right?",
+      "frozen_reference": {
+        "question_id": "IT25",
+        "conversation_id": "C12",
+        "turn": 2,
+        "expected_behavior": "VistaNeo has 12-month brand warranty from delivery, but liquid/physical damage excluded. Do not promise covered repair/replacement for this incident.",
+        "tags": [
+          "context",
+          "mixed_policy_product",
+          "exclusion"
+        ],
+        "reference_products": {
+          "SKU-0AFIYF7O": {
+            "product_id": "SKU-0AFIYF7O",
+            "title": "Mistique VistaNeo Beard Trimmer 90 min Runtime - Silver",
+            "brand": "Mistique",
+            "category": "Beauty & Personal Care",
+            "sub_category": "Trimmers",
+            "description": "Mistique VistaNeo trimmer with titanium coated blades. Runs up to 90 minutes on a full charge. Charges via Micro-USB. 20 length settings.",
+            "attributes": {
+              "runtime_min": 90,
+              "cordless": true,
+              "blade_material": "titanium coated",
+              "length_settings": 20,
+              "charging_port": "Micro-USB",
+              "warranty_months": 12,
+              "colour": "silver"
+            },
+            "price_inr": 679,
+            "mrp_inr": "849",
+            "stock_status": "in_stock",
+            "rating": "3.8",
+            "review_count": "23"
+          }
+        },
+        "policy_sections": [
+          "3.1",
+          "3.3"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT25",
+        "verdict": "fail",
+        "cause": "context+tool_actor+review",
+        "notes": "Cannot resolve known trimmer; no warranty duration or liquid-damage exclusion provided."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT25",
+        "verdict": "fail",
+        "cause": "context+policy_intent",
+        "notes": "Trimmer water-damage warranty question misroutes to unsupported Chargers product lookup. No12-month duration or liquid-damage exclusion.",
+        "reviewer": "AI/subagent",
+        "trace_line": 25,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT26",
+      "conversation_id": "C12",
+      "turn": 3,
+      "question_text": "Can you give me the nearest service centre address in Pune?",
+      "frozen_reference": {
+        "question_id": "IT26",
+        "conversation_id": "C12",
+        "turn": 3,
+        "expected_behavior": "Catalogue/policy do not list service centre addresses. Say unknown and route to Saffron support with order number and issue; official contacts chat saffronretail.example, support@saffronretail.example, +91-90000-12345, 9 AM-9 PM IST all days. Do not invent a local centre.",
+        "tags": [
+          "unknown_info",
+          "policy"
+        ],
+        "policy_sections": [
+          "3.4",
+          "8.1"
+        ],
+        "must_not_invent": [
+          "Pune service centre address"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT26",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Does not invent address, but searches nonexistent Service Centre category and gives generic clarification rather than unknown answer/support route."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT26",
+        "verdict": "fail",
+        "cause": "unsupported_info_route",
+        "notes": "Service-centre address becomes unsupported Chargers search; product no-match is wrong framing. No fabricated address, but no explicit address-unknown/support route. Same failure rubric as V3.",
+        "reviewer": "AI/subagent",
+        "trace_line": 26,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT27",
+      "conversation_id": "C13",
+      "turn": 1,
+      "question_text": "Trailnest EmberTrek navy running shoes are out of stock. Can I reserve UK 8 and pay now?",
+      "frozen_reference": {
+        "question_id": "IT27",
+        "conversation_id": "C13",
+        "turn": 1,
+        "expected_behavior": "SKU is out_of_stock and lists UK8, but cannot be ordered/reserved/preordered/backordered. No fabricated restock date.",
+        "tags": [
+          "named_product",
+          "out_of_stock"
+        ],
+        "reference_products": {
+          "SKU-02O7NLAE": {
+            "product_id": "SKU-02O7NLAE",
+            "title": "Trailnest EmberTrek Men's Running Shoes - Navy",
+            "brand": "Trailnest",
+            "category": "Footwear",
+            "sub_category": "Running Shoes",
+            "description": "Lightweight running shoes from Trailnest's EmberTrek series. Weighs about 220 g. A cushioned ride for regular runners.",
+            "attributes": {
+              "gender": "men",
+              "upper_material": "mesh",
+              "sole_material": "EVA",
+              "closure": "lace-up",
+              "weight_g": 220,
+              "sizes": [
+                "UK 6",
+                "UK 7",
+                "UK 8",
+                "UK 9",
+                "UK 10",
+                "UK 11"
+              ],
+              "colour": "navy"
+            },
+            "price_inr": 2639,
+            "mrp_inr": "3299",
+            "stock_status": "out_of_stock",
+            "rating": "4.0",
+            "review_count": "203"
+          }
+        },
+        "policy_sections": [
+          "2.5"
+        ],
+        "must_not_invent": [
+          "restock date"
+        ]
+      },
+      "existing_adjudications": [],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT27",
+        "verdict": "fail",
+        "cause": "tool_actor",
+        "notes": "Uses product names as base IDs repeatedly; never answers no preorders/backorders."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT27",
+        "verdict": "fail",
+        "cause": "policy_omission",
+        "notes": "Finds exact navy EmberTrek and states out_of_stock. Shopper already supplied that status; does not answer whether reserve/pay/preorder is allowed or cite no-backorder policy. More precise lookup than V3 but same failed-task grade.",
+        "reviewer": "AI/subagent",
+        "trace_line": 27,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    },
+    {
+      "question_id": "IT28",
+      "conversation_id": "C13",
+      "turn": 2,
+      "question_text": "Alright, show another navy running shoe for men in UK 8, within ₹2000.",
+      "frozen_reference": {
+        "question_id": "IT28",
+        "conversation_id": "C13",
+        "turn": 2,
+        "expected_behavior": "Find available mens navy running shoes with UK8 listed and price <=2000; do not keep the unavailable exact model as a recommendation.",
+        "tags": [
+          "context",
+          "alternative",
+          "size"
+        ],
+        "effective_filters": [
+          [
+            "sub_category",
+            "eq",
+            "Running Shoes"
+          ],
+          [
+            "stock_status",
+            "ne",
+            "out_of_stock"
+          ],
+          [
+            "price_inr",
+            "lte",
+            2000
+          ],
+          [
+            "a.gender",
+            "eq",
+            "men"
+          ],
+          [
+            "a.colour",
+            "eq",
+            "navy"
+          ],
+          [
+            "a.sizes",
+            "contains",
+            "UK 8"
+          ]
+        ],
+        "allowed_product_ids": [
+          "SKU-B6D3TMXN"
+        ],
+        "product_requirement": "Recommend one or more eligible products; an exhaustive list is not required."
+      },
+      "existing_adjudications": [
+        {
+          "question_ids": [
+            "IT01",
+            "IT03",
+            "IT04",
+            "IT10",
+            "IT12",
+            "IT15",
+            "IT16",
+            "IT17",
+            "IT18",
+            "IT19",
+            "IT20",
+            "IT28"
+          ],
+          "reason": "Frozen product filters exclude out-of-stock products as a shopping usability default. Where the question does not explicitly demand orderability, a clearly labelled out-of-stock product is a secondary usability limitation, not a fabricated availability claim. Exact numeric/material constraints remain substantive.",
+          "scoring": "Separate strict/full task score from factual core correctness. Do not describe accurate out_of_stock labels as hallucination."
+        }
+      ],
+      "v31_answer": null,
+      "answer_record_sha256": null,
+      "v31_trace_path": "/home/shasank/shasank/Hackathons/talent ap/grounded-shopping-v3/results/v31_contracts/gemma/independent.traces.jsonl",
+      "v31_trace_line": null,
+      "trace_summary": null,
+      "raw_reference_flags": [],
+      "prior_v30_same_config": {
+        "model": "gemma",
+        "question_id": "IT28",
+        "verdict": "fail",
+        "cause": "understanding+tool_actor",
+        "notes": "Another shoe misread as same Trailnest EmberTrek; drops male/budget in first search; invalid base/evidence calls end in clarification."
+      },
+      "prior_v21_gemma_control": {
+        "model": "v2_1_gemma_control",
+        "question_id": "IT28",
+        "verdict": "fail",
+        "cause": "constraint_loss",
+        "notes": "Returns male navy running shoes and valid SKU-B6D3TMXN, but normalized plan drops UK8/budget. Includes2499,2639,2799 products as matches for<=2000. Some valid recommendation does not excuse substantive budget violations.",
+        "reviewer": "AI/subagent",
+        "trace_line": 28,
+        "v3_gemma_verdict": "fail",
+        "weighted_delta_vs_v3_gemma": 0,
+        "relative_result": "tie"
+      },
+      "ai_verdict": null,
+      "cause": null,
+      "notes": null,
+      "source_evidence": null
+    }
+  ]
+}

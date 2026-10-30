@@ -2,7 +2,7 @@
 
 R3 conversational shopping assistant: local small models interpret shopper requests; catalogue operations and copied facts are verified in Python. This research repository preserves the selected V2.1 application and the separate V3 agentic experiment, including predictions, traces, evaluation reports and provisional annotation provenance.
 
-**V2.1 Gemma remains the selected baseline. V3.0 is experimental and is not promoted.** No V3.1 application changes are included in the initial checkpoints.
+**V2.1 Gemma remains the selected baseline. V3.0 is experimental and is not promoted.** V3.1 is implemented as a separate candidate on `v3.1-contract-fixes`; its frozen comparison is recorded under `grounded-shopping-v3/results/v31_contracts/`. See [the implementation record](docs/V3_1_IMPLEMENTATION.md) and [completed results](docs/V3_1_RESULTS.md). The long evaluation was stopped at the user’s request after 230 completed turns. Initial checkpoint tags retain the original source unchanged.
 
 ## Versions and recovery
 
@@ -11,7 +11,7 @@ R3 conversational shopping assistant: local small models interpret shopper reque
 | `v2.1-baseline` | Preserved V2.1 code, historical results, selected submission and shared evaluation/annotation tools. |
 | `v3.0-experiment` | Adds the frozen V3 experiment, complete recorded evaluation and the V3.1 proposal. |
 | `main` | Initial checkpoint containing both application folders and reports. |
-| `v3.1-contract-fixes` | Starting branch for future V3.1 work, initially identical to `v3.0-experiment`. |
+| `v3.1-contract-fixes` | V3.1 candidate and its evaluation; started from `v3.0-experiment`. |
 
 Inspect a checkpoint without changing your working branch:
 

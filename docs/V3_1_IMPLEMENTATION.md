@@ -1,6 +1,6 @@
 # V3.1 candidate implementation
 
-The candidate is implemented on `v3.1-contract-fixes`; evaluation results are recorded separately after its runtime freeze. V2.1 source and selected submission remain untouched. V3.0 code/results are preserved by `v3.0-experiment`.
+The candidate is implemented on `v3.1-contract-fixes`; see [measured results](V3_1_RESULTS.md). The user stopped the long evaluation after 230 completed turns; the full matrix below was planned, not completed. V2.1 source and selected submission remain untouched. V3.0 code/results are preserved by `v3.0-experiment`.
 
 ## Implemented contracts
 

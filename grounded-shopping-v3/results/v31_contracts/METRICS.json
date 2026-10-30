@@ -1,0 +1,113 @@
+[
+  {
+    "config": "gemma",
+    "split": "dev",
+    "n": 40,
+    "score": 0.421,
+    "exact_actions": 19,
+    "full_credit": 12,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 4360.27,
+      "p50": 3937.55,
+      "p95": 7905.2,
+      "max": 10783.74
+    },
+    "tokens": {
+      "mean_in": 6989.62,
+      "mean_out": 317.23,
+      "total_in": 279585,
+      "total_out": 12689
+    },
+    "calls_per_question": 3.7,
+    "calls_by_stage": {
+      "understand": 40,
+      "decide": 73,
+      "review": 35
+    },
+    "call_errors": 5,
+    "turn_errors": 2,
+    "budget_exhausted": 4,
+    "completion_reviews_rejected": 1,
+    "failure_stages": {
+      "understanding/tool selection/candidate coverage": 22,
+      "agent budget exhausted": 4,
+      "model/API/schema error": 2
+    }
+  },
+  {
+    "config": "gemma",
+    "split": "test",
+    "n": 150,
+    "score": 0.426267,
+    "exact_actions": 67,
+    "full_credit": 51,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 5717.13,
+      "p50": 3933.77,
+      "p95": 8584.68,
+      "max": 178216.41
+    },
+    "tokens": {
+      "mean_in": 8064.85,
+      "mean_out": 351.65,
+      "total_in": 1209728,
+      "total_out": 52747
+    },
+    "calls_per_question": 4.013333333333334,
+    "calls_by_stage": {
+      "understand": 151,
+      "decide": 314,
+      "review": 137
+    },
+    "call_errors": 26,
+    "turn_errors": 11,
+    "budget_exhausted": 25,
+    "completion_reviews_rejected": 22,
+    "failure_stages": {
+      "understanding/tool selection/candidate coverage": 58,
+      "completion review/correction": 2,
+      "agent budget exhausted": 25,
+      "policy support or relevance": 3,
+      "model/API/schema error": 11
+    }
+  },
+  {
+    "config": "lfm",
+    "split": "dev",
+    "n": 40,
+    "score": 0.08,
+    "exact_actions": 8,
+    "full_credit": 0,
+    "unsupported_prices": 0,
+    "latency_ms": {
+      "mean": 17096.14,
+      "p50": 14763.27,
+      "p95": 33646.62,
+      "max": 38312.14
+    },
+    "tokens": {
+      "mean_in": 22871.25,
+      "mean_out": 1873.17,
+      "total_in": 914850,
+      "total_out": 74927
+    },
+    "calls_per_question": 6.575,
+    "calls_by_stage": {
+      "understand": 57,
+      "decide": 180,
+      "review": 26
+    },
+    "call_errors": 34,
+    "turn_errors": 11,
+    "budget_exhausted": 25,
+    "completion_reviews_rejected": 22,
+    "failure_stages": {
+      "agent budget exhausted": 25,
+      "understanding/tool selection/candidate coverage": 3,
+      "completion review/correction": 1,
+      "model/API/schema error": 11
+    }
+  }
+]

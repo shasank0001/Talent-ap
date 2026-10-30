@@ -1,0 +1,275 @@
+{
+  "runtime_and_data_match_freeze": true,
+  "evaluation_files_match_freeze": true,
+  "candidate_turns": 230,
+  "v3_baseline_turns": 0,
+  "price_claims": 218,
+  "fact_claims": 329,
+  "mismatches": [],
+  "runs": [
+    {
+      "file": "gemma/dev.jsonl",
+      "n": 40,
+      "price_claims": 41,
+      "fact_claims": 56,
+      "actions": {
+        "clarify": 12,
+        "refuse": 18,
+        "answer": 10
+      },
+      "mean_ms": 4360.274375,
+      "p95_ms": 7831.005,
+      "mean_tokens_in": 6989.625,
+      "mean_tokens_out": 317.225,
+      "stages": {
+        "understand": 40,
+        "decide": 68,
+        "tool": 65,
+        "proposed_finish": 35,
+        "review": 35,
+        "state_commit": 34,
+        "budget_exhausted": 4,
+        "state_rollback": 6,
+        "handled_error": 2
+      },
+      "review_outcomes": {
+        "clarify": 6,
+        "no_match": 18,
+        "answer": 10,
+        "revise": 1
+      },
+      "budget_reasons": {
+        "decision_budget": 4
+      },
+      "top_errors": [
+        [
+          "Identical tool call already attempted this turn. Use its evidence or change strategy without relaxing requirements.",
+          11
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': None}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          7
+        ],
+        [
+          "Unknown filter field 'line' for 'Storage Containers'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ],
+        [
+          "Unknown filter field 'power_rating' for 'Chargers'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ],
+        [
+          "Unknown filter field 'line' for 'Bluetooth Speakers'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ],
+        [
+          "Unknown filter field 'line' for 'Face Wash'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ],
+        [
+          "Unknown filter field 'line' for 'Lunch Boxes'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ],
+        [
+          "Unknown filter field 'line' for 'Computer Mouse'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ]
+      ],
+      "turn_errors": 2,
+      "call_errors": 5,
+      "state_commits": 34,
+      "source_changed": false,
+      "question_ids_unique": true,
+      "prediction_trace_ids_match": true,
+      "score": 0.421
+    },
+    {
+      "file": "gemma/test.jsonl",
+      "n": 150,
+      "price_claims": 157,
+      "fact_claims": 150,
+      "actions": {
+        "refuse": 64,
+        "answer": 40,
+        "clarify": 46
+      },
+      "mean_ms": 5717.128086666667,
+      "p95_ms": 8594.938,
+      "mean_tokens_in": 8064.8533333333335,
+      "mean_tokens_out": 351.64666666666665,
+      "stages": {
+        "understand": 149,
+        "decide": 289,
+        "tool": 264,
+        "proposed_finish": 136,
+        "review": 136,
+        "state_commit": 114,
+        "finish_error": 8,
+        "budget_exhausted": 25,
+        "state_rollback": 36,
+        "handled_error": 11,
+        "state_edit_error": 2
+      },
+      "review_outcomes": {
+        "no_match": 64,
+        "answer": 40,
+        "revise": 22,
+        "clarify": 10
+      },
+      "budget_reasons": {
+        "decision_budget": 13,
+        "semantic_repair_failed": 12
+      },
+      "top_errors": [
+        [
+          "Identical tool call already attempted this turn. Use its evidence or change strategy without relaxing requirements.",
+          54
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': None}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          21
+        ],
+        [
+          "Unknown result handle 'r1'. Use a result_id, not a product SKU. Valid handles: []",
+          7
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'mrp_inr', 'op': 'lt', 'value': None}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          5
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'stock_status', 'op': 'eq', 'value': 'available'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          4
+        ],
+        [
+          "Unknown filter field 'product_name' for 'Flour/Atta'. Inspect schema; unsupported facts belong in fields, not filters.",
+          2
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'title', 'op': 'eq', 'value': 'iphone 15'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          2
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'gt', 'value': None}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          2
+        ],
+        [
+          "Unknown filter field 'line' for 'Kadai & Woks'. Inspect schema; unsupported facts belong in fields, not filters.",
+          2
+        ],
+        [
+          "Constraint goal must refer to a current task index",
+          2
+        ],
+        [
+          "Unknown filter field 'line' for 'Fans'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ],
+        [
+          "Unknown filter field 'line' for 'Duffel Bags'. Inspect schema; unsupported facts belong in fields, not filters.",
+          1
+        ]
+      ],
+      "turn_errors": 11,
+      "call_errors": 26,
+      "state_commits": 114,
+      "source_changed": false,
+      "question_ids_unique": true,
+      "prediction_trace_ids_match": true,
+      "score": 0.426267
+    },
+    {
+      "file": "lfm/dev.jsonl",
+      "n": 40,
+      "price_claims": 20,
+      "fact_claims": 123,
+      "actions": {
+        "clarify": 36,
+        "refuse": 3,
+        "answer": 1
+      },
+      "mean_ms": 17096.141325,
+      "p95_ms": 33544.893,
+      "mean_tokens_in": 22871.25,
+      "mean_tokens_out": 1873.175,
+      "stages": {
+        "understand": 33,
+        "decide": 154,
+        "tool": 151,
+        "budget_exhausted": 25,
+        "state_rollback": 36,
+        "proposed_finish": 26,
+        "review": 26,
+        "state_commit": 4,
+        "state_edit_error": 16,
+        "handled_error": 11
+      },
+      "review_outcomes": {
+        "revise": 22,
+        "unknown_fact": 3,
+        "answer": 1
+      },
+      "budget_reasons": {
+        "decision_budget": 15,
+        "semantic_repair_failed": 10
+      },
+      "top_errors": [
+        [
+          "Identical tool call already attempted this turn. Use its evidence or change strategy without relaxing requirements.",
+          25
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'stock_status', 'op': 'lt', 'value': None}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          7
+        ],
+        [
+          "Supply a product category or explicit identity; an empty search cannot establish support for an unknown type",
+          6
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': None}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          6
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': '[budget]'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          4
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': \"original_budget phrase? none given. So maybe no filter? But we need to preserve original filters: none. The example says: 'One independent product request is ONE task containing all its filters. Do not split individual filters into tasks.' Here there are multiple implicit filters: category empty, brand silver? Not sure. Let's parse the input carefully.\"}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          4
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': '[?]'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          4
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'stock_status', 'op': 'in', 'value': 'available/unavailable (not specified)'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          3
+        ],
+        [
+          "price_inr needs a numeric JSON value",
+          3
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': '[budget phrase? not given]'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          3
+        ],
+        [
+          "Task contract c1 requires filter {'field': 'price_inr', 'op': 'lt', 'value': '[budget] (not specified?)'}; preserve its meaning or explicitly resolve the conflicting interpretation.",
+          3
+        ],
+        [
+          "price_inr needs a numeric value",
+          3
+        ]
+      ],
+      "turn_errors": 11,
+      "call_errors": 34,
+      "state_commits": 4,
+      "source_changed": false,
+      "question_ids_unique": true,
+      "prediction_trace_ids_match": true,
+      "score": 0.08
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "stopped_at_user_request",
+  "utc": "2026-10-30T03:03:20.856068+00:00",
+  "reason": "User requested faster completion or stopping once implementation was done. Remaining evaluation matrix cancelled.",
+  "completed_batches": {
+    "gemma_dev": 40,
+    "gemma_test": 150,
+    "lfm_dev": 40
+  },
+  "completed_turns": 230,
+  "partial_batches_not_scored": {
+    "lfm_test": 12,
+    "earlier_interrupted_lfm_dev": 39
+  },
+  "not_completed": [
+    "hybrid full regression",
+    "hybrid_gemma_review",
+    "existing 28-message challenge",
+    "new 24-message challenge",
+    "tagged V3.0 paired new-challenge baseline"
+  ],
+  "runtime_unchanged_since_freeze": true,
+  "gpu_peak_observed_mib": 3792,
+  "source_audit": "SOURCE_AUDIT.partial.json",
+  "selected_version": "V2.1 Gemma"
+}
